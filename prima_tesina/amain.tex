@@ -1,0 +1,1156 @@
+% =====================================================================
+% Modello LaTeX (classe book) per tesina di Business Intelligence
+% Analisi dei dati con Qlik, Tableau e Power BI -- progetto di gruppo
+%
+% Il documento contiene SOLO indicazioni su come usare il modello.
+% Compilare con pdflatex (due volte, per indici e riferimenti).
+% Per la versione finale: vedere il capitolo "Come usare questo modello".
+% =====================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+% ---------------------------------------------------------------------
+% 1. METADATI -- DA PERSONALIZZARE
+% ---------------------------------------------------------------------
+\newcommand{\titolo}{Business Intelligence applicata ai dati xxx: analisi con Qlik, Tableau e Power~BI}
+\newcommand{\titolocorto}{Business Intelligence: Qlik, Tableau e Power BI}
+\newcommand{\sottotitolo}{Progetto del corso di Project Management e Business Intelligence}
+\newcommand{\istituzione}{Universit\`a Politecnica delle Marche}
+\newcommand{\dipartimento}{Laurea Magistrale in Ingegneria Informatica e dell'Automazione}
+\newcommand{\corso}{Project Management e Business Intelligence}
+\newcommand{\autoreA}{Lucrezia Letizia Mulieri}
+\newcommand{\matricolaA}{matricola 1115277}
+\newcommand{\autoreB}{Alessandro Stella}
+\newcommand{\matricolaB}{matricola 1137420}
+\newcommand{\autoreC}{Israa Zitouni}
+\newcommand{\matricolaC}{matricola 0000000}
+\newcommand{\docente}{Prof.\ Domenico Ursino}
+\newcommand{\assistente}{Dott.ssa\ Federica Parlapiano}
+\newcommand{\annoaccademico}{2026/2027}
+
+% Interruttore: \istruzionitrue mostra le indicazioni, \istruzionifalse le nasconde
+\newif\ifistruzioni
+\istruzionitrue
+
+% ---------------------------------------------------------------------
+% 2. PACCHETTI
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.8cm,bottom=2.5cm,left=2.7cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{microtype}
+\usepackage{xspace}
+
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator={.}, output-decimal-marker={,}}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+
+\usepackage[most]{tcolorbox}
+\usepackage{comment}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\titolo}, pdfauthor={\autoreA, \autoreB, \autoreC}}
+
+% ---------------------------------------------------------------------
+% 3. COLORI
+% ---------------------------------------------------------------------
+\definecolor{primario}{HTML}{1F3A5F}
+\definecolor{secondario}{HTML}{2A9D8F}
+\definecolor{accento}{HTML}{E76F51}
+\definecolor{grigiochiaro}{HTML}{F2F4F7}
+\definecolor{grigioscuro}{HTML}{4A5568}
+% Colori distintivi dei tre strumenti
+\definecolor{qlik}{HTML}{009845}
+\definecolor{tableau}{HTML}{4E79A7}
+\definecolor{powerbi}{HTML}{C99700}
+% Colore della parte corrente (cambia con \nuovaparte)
+\colorlet{colparte}{primario}
+
+% ---------------------------------------------------------------------
+% 4. COMANDI E AMBIENTI DEL MODELLO
+% ---------------------------------------------------------------------
+% Nomi degli strumenti, con il colore distintivo
+\newcommand{\qlik}{\textcolor{qlik}{\textbf{Qlik}}\xspace}
+\newcommand{\tableau}{\textcolor{tableau}{\textbf{Tableau}}\xspace}
+\newcommand{\powerbi}{\textcolor{powerbi}{\textbf{Power~BI}}\xspace}
+
+% Nuova parte con colore: \nuovaparte{colore}{Titolo}
+\newcommand{\nuovaparte}[2]{\colorlet{colparte}{#1}\part{#2}}
+
+% Autore del capitolo: \redattoda{Nome}
+\newcommand{\redattoda}[1]{\noindent{\small\color{grigioscuro}\textit{Redatto da:} #1}\par\medskip}
+
+% Evidenza e criticit\`a
+\newtcolorbox{evidenza}[1][]{
+  enhanced, breakable, colback=grigiochiaro, colframe=primario,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, title={#1}, coltitle=primario, colbacktitle=grigiochiaro,
+  attach title to upper={\par\smallskip}
+}
+\newtcolorbox{criticita}[1][]{
+  enhanced, breakable, colback=accento!8, colframe=accento,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, title={#1}, coltitle=accento!80!black, colbacktitle=accento!8,
+  attach title to upper={\par\smallskip}
+}
+
+% Scheda KPI: \kpi{valore}{etichetta}{nota}
+\newcommand{\kpi}[3]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=primario!30, boxrule=0.6pt,
+    arc=2pt, width=\linewidth, halign=center, top=4pt, bottom=4pt]
+    {\Large\bfseries\color{primario}#1}\\[-1pt]
+    {\small\color{grigioscuro}#2}\\[-1pt]
+    {\footnotesize #3}
+  \end{tcolorbox}}
+
+% Screenshot con segnaposto automatico: \screenshot{file}{didascalia}{etichetta}
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{#1}}{%
+      \begin{tcolorbox}[enhanced, frame hidden, colback=grigiochiaro, arc=2pt,
+        height=5.5cm, valign=center, halign=center,
+        overlay={\draw[dashed, grigioscuro!60, line width=0.6pt]
+          (frame.south west) rectangle (frame.north east);}]
+        \color{grigioscuro}\small Segnaposto screenshot\\[2pt]\texttt{\detokenize{#1}}
+      \end{tcolorbox}}%
+    \caption{#2}\label{#3}
+  \end{figure}}
+
+% Riquadro "Come usare questa sezione" (nascosto con \istruzionifalse)
+\ifistruzioni
+  \specialcomment{istruzioni}{%
+    \begin{tcolorbox}[enhanced, breakable, colback=secondario!8, colframe=secondario,
+      boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+      title={Come usare questa sezione}, fonttitle=\bfseries,
+      coltitle=secondario!70!black, colbacktitle=secondario!8,
+      attach title to upper={\par\smallskip}]}{\end{tcolorbox}}
+\else
+  \excludecomment{istruzioni}
+\fi
+
+% Scorciatoia per scrivere i comandi nelle istruzioni
+\newcommand{\cmd}[1]{\texttt{\textbackslash #1}}
+
+% ---------------------------------------------------------------------
+% 5. FORMATTAZIONE
+% ---------------------------------------------------------------------
+\captionsetup{font=small, labelfont={bf,color=primario}, labelsep=period}
+\renewcommand{\arraystretch}{1.2}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize, language={},
+  keywordstyle=\color{primario}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{accento!80!black}, numbers=left, numberstyle=\tiny\color{gray},
+  backgroundcolor=\color{grigiochiaro}, frame=none, breaklines=true,
+  showstringspaces=false, xleftmargin=1.5em
+}
+
+% Titoli
+\titleformat{\part}[display]
+  {\normalfont\centering\bfseries\color{colparte}}
+  {\Large\partname\ \thepart}{1em}{\Huge}[\vspace{1em}{\color{colparte}\titlerule[2pt]}]
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{colparte}}
+  {\Large\chaptertitlename\ \thechapter}{0.4em}{\Huge}[\vspace{0.3em}{\color{colparte}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-20pt}{26pt}
+\titleformat{\section}{\Large\bfseries\color{primario}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{secondario}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{grigioscuro}}{\thesubsubsection}{0.8em}{}
+
+% Intestazione e pi\`e di pagina
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primario!40}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancyhead[L]{\small\color{grigioscuro}\titolocorto}
+\fancyhead[R]{\small\color{grigioscuro}\leftmark}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+% =====================================================================
+\begin{document}
+\frontmatter
+
+% ---------------------------------------------------------------------
+% FRONTESPIZIO
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setlength{\parindent}{0pt}
+  % Fascia colorata in alto (due compilazioni per posizionarla)
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[primario] (current page.north west) rectangle ([yshift=-6.4cm]current page.north east);
+    \fill[secondario] ([yshift=-6.4cm]current page.north west) rectangle ([yshift=-6.55cm]current page.north east);
+  \end{tikzpicture}
+  % Testo e logo nella fascia
+  {\color{white}
+   \begin{minipage}[t]{0.68\textwidth}
+     {\large\bfseries\istituzione\par}\vspace{4pt}
+     {\small\dipartimento\par}\vspace{3pt}
+     {\small Corso di \corso\par}
+   \end{minipage}\hfill
+   \begin{minipage}[t]{0.28\textwidth}\raggedleft
+     %\IfFileExists{figure/logo.png}{\colorbox{white}{\includegraphics[height=2.2cm]{figure/logo.png}}}{}
+   \end{minipage}}\par
+  \vspace{2.6cm}
+  {\small\bfseries\color{secondario}DATA SCIENCE\ \ \textbullet\ \ BUSINESS INTELLIGENCE\ \ \textbullet\ \ DATA VISUALIZATION\par}
+  \vspace{0.5cm}
+  {\raggedright\hyphenpenalty=10000\huge\bfseries\color{primario}\titolo\par}
+  \vspace{0.4cm}
+  {\Large\color{grigioscuro}\sottotitolo\par}
+  \vspace{0.5cm}
+  {\color{secondario}\rule{0.25\textwidth}{2.5pt}}
+  \vspace{0.3cm}
+  % Motivo grafico: istogramma con linea di tendenza
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \y in {1,2,3,4}{\draw[gray!30, line width=0.4pt] (-0.1,\y) -- (15.7,\y);}
+    \foreach \h [count=\i from 0] in {1.2,1.7,1.5,2.2,2.6,2.3,3.0,3.4,3.1,3.7,3.3,4.0,4.3,3.9,4.5,4.7}{
+      \pgfmathtruncatemacro{\p}{\i*100/15}
+      \fill[secondario!\p!primario!88!white, rounded corners=1pt] (\i*0.98,0) rectangle (\i*0.98+0.7,\h);
+    }
+    \draw[primario, line width=0.8pt] (-0.1,0) -- (15.7,0);
+    \draw[accento, line width=1.4pt, line cap=round, line join=round] plot[smooth] coordinates
+      {(0.35,1.6) (1.33,1.9) (2.31,2.0) (3.29,2.4) (4.27,2.7) (5.25,2.8) (6.23,3.2) (7.21,3.4)
+       (8.19,3.5) (9.17,3.8) (10.15,3.8) (11.13,4.1) (12.11,4.3) (13.09,4.4) (14.07,4.6) (15.05,4.9)};
+    \foreach \x/\y in {0.35/1.6, 2.31/2.0, 4.27/2.7, 6.23/3.2, 8.19/3.5, 10.15/3.8, 12.11/4.3, 15.05/4.9}{
+      \filldraw[fill=white, draw=accento, line width=1pt] (\x,\y) circle (0.1);
+    }
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.2cm}
+  \begin{center}\large
+    \textcolor{qlik}{$\bullet$}\ \qlik \quad
+    \textcolor{tableau}{$\bullet$}\ \tableau \quad
+    \textcolor{powerbi}{$\bullet$}\ \powerbi
+  \end{center}
+  \vfill
+  \noindent{\color{primario}\rule{\textwidth}{0.6pt}}\\[6pt]
+  \noindent\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+    Studenti:          & \autoreA\ (\matricolaA) \\
+                     & \autoreB\ (\matricolaB) \\
+                     & \autoreC\ (\matricolaC) \\[4pt]
+    \textbf{Docente:} & \docente \\
+                      & \assistente \\[4pt]
+    Anno accademico: & \annoaccademico
+  \end{tabularx}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+% COME USARE QUESTO MODELLO (da eliminare nella versione finale)
+% ---------------------------------------------------------------------
+\ifistruzioni
+\chapter*{Come usare questo modello}
+\markboth{Come usare questo modello}{}
+\addcontentsline{toc}{chapter}{Come usare questo modello}
+
+Questo capitolo spiega come usare il modello e scompare dalla versione finale
+(vedere la Sezione~\textit{Versione finale}). Il documento non contiene testo
+della tesina: ogni sezione ha solo indicazioni su che cosa scrivere.
+
+\section*{Struttura del documento}
+Il modello \`e organizzato in quattro parti, pi\`u un capitolo conclusivo:
+\begin{enumerate}
+  \item \textbf{Introduzione ai dataset}: contesto, obiettivi, organizzazione del lavoro, fonti, qualit\`a dei dati e metodo comune.
+  \item \textbf{Analisi con \qlik}: caricamento e modello dei dati, le tre dashboard, risultati.
+  \item \textbf{Analisi con \tableau}: stessa struttura della parte su \qlik.
+  \item \textbf{Analisi con \powerbi}: stessa struttura della parte su \qlik.
+  \item \textbf{Confronto e conclusioni}: confronto tra gli strumenti e considerazioni finali.
+\end{enumerate}
+Le tre parti sugli strumenti hanno volutamente la stessa struttura, cos\`i da
+rendere il confronto finale diretto. Ogni parte ha un colore distintivo
+(verde per \qlik, azzurro per \tableau, oro per \powerbi).
+
+\section*{Compilazione}
+Compilare con \texttt{pdflatex} \emph{due volte} (la seconda serve per indici e
+riferimenti incrociati). Su Overleaf scegliere come compilatore pdfLaTeX e
+TeX Live 2022 o successivo. Pacchetti usati: \texttt{tcolorbox},
+\texttt{titlesec}, \texttt{fancyhdr}, \texttt{comment}, \texttt{listings},
+\texttt{siunitx}, \texttt{booktabs}, \texttt{tabularx}, \texttt{enumitem}.
+
+\section*{Personalizzazione iniziale}
+\begin{itemize}
+  \item Modificare i metadati in cima al file: titolo, autori, matricole, docente, anno accademico, dipartimento.
+  \item Facoltativo: salvare il logo come \texttt{figure/logo.png}; compare automaticamente nel frontespizio.
+  \item Copiare la cartella \texttt{figure/} accanto al file \texttt{.tex} per le immagini.
+  \item Il frontespizio usa i metadati e disegna da solo fascia colorata e grafico a barre con TikZ: non servono immagini. Per cambiare i colori, modificare \texttt{primario}, \texttt{secondario} e \texttt{accento} nella sezione Colori.
+\end{itemize}
+
+\section*{Comandi e ambienti disponibili}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{7cm} X@{}}
+  \toprule
+  \textbf{Comando} & \textbf{Uso} \\
+  \midrule
+  \cmd{nuovaparte}\texttt{\{colore\}\{Titolo\}} & Apre una nuova parte con il colore indicato (\texttt{primario}, \texttt{qlik}, \texttt{tableau}, \texttt{powerbi}). \\
+  \cmd{redattoda}\texttt{\{Nome\}} & Indica chi ha scritto il capitolo; utile per documentare il contributo di ciascuno. \\
+  \cmd{screenshot}\texttt{\{file\}\{testo\}\{etichetta\}} & Inserisce uno screenshot (\texttt{testo} \`e la didascalia) a larghezza piena; se il file non esiste mostra un segnaposto. \\
+  \texttt{evidenza} & Riquadro blu per un risultato chiave. \\
+  \texttt{criticita} & Riquadro arancio per un problema, limite o anomalia. \\
+  \cmd{kpi}\texttt{\{valore\}\{etichetta\}\{nota\}} & Scheda con un indicatore; si possono affiancare tre schede con \texttt{minipage}. \\
+  \cmd{qlik}, \cmd{tableau}, \cmd{powerbi} & Scrivono il nome dello strumento con il suo colore. \\
+  \texttt{istruzioni} & Riquadro verde ``Come usare questa sezione'': \`e quello che state leggendo. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{evidenza}[Esempio di riquadro di evidenza]
+Qui si riporta in una frase il risultato chiave di una sezione, con il numero
+che lo supporta.
+\end{evidenza}
+\medskip
+\begin{criticita}[Esempio di riquadro di criticit\`a]
+Qui si segnala un limite dei dati o dello strumento che il lettore deve conoscere.
+\end{criticita}
+
+\screenshot{figure/esempio.png}{Esempio di segnaposto: quando il file esiste, l'immagine viene inserita al suo posto.}{fig:esempio}
+
+\section*{Lavorare in gruppo}
+\begin{itemize}
+  \item Per scrivere in parallelo senza conflitti, creare una cartella \texttt{capitoli/} con un file per capitolo (per esempio \texttt{qlik.tex}) e includerlo con \cmd{input}\texttt{\{capitoli/qlik\}}. Ognuno lavora sui propri file.
+  \item Su Overleaf, condividere il progetto con i compagni; con Git, committare i file \texttt{.tex} e non quelli generati (\texttt{.aux}, \texttt{.log}, \texttt{.pdf}).
+  \item Ogni capitolo inizia con \cmd{redattoda}: concordare chi firma che cosa e lasciarlo aggiornato.
+  \item Concordare all'inizio i nomi di KPI, dimensioni e colori, in modo che le tre analisi siano confrontabili.
+\end{itemize}
+
+\section*{Figure, tabelle e riferimenti}
+\begin{itemize}
+  \item Salvare gli screenshot in \texttt{figure/} con nomi parlanti (\texttt{qlik\_dashboard\_1.png}, \texttt{qlik\_dashboard\_2.png}, \dots), in PNG o PDF, con buona risoluzione e testo leggibile.
+  \item Ogni figura e tabella ha didascalia e \cmd{label} con prefisso: \texttt{fig:}, \texttt{tab:}, \texttt{sec:}, \texttt{cap:}. Nel testo citare sempre con \texttt{Figura\textasciitilde\textbackslash ref\{fig:\dots\}}.
+  \item Tabelle con \texttt{booktabs} (\cmd{toprule}, \cmd{midrule}, \cmd{bottomrule}), senza linee verticali.
+  \item Numeri con \cmd{num}\texttt{\{12450\}} e percentuali con \cmd{SI}\texttt{\{3.2\}\{\textbackslash percent\}}: separatori e virgola decimale sono gi\`a in formato italiano.
+  \item Codice e script nelle appendici con \texttt{lstlisting}, con didascalia e etichetta.
+  \item Bibliografia e sitografia in fondo: citare con \cmd{cite}\texttt{\{chiave\}}, ad esempio~\cite{esempio1}.
+\end{itemize}
+
+\section*{Versione finale}
+\begin{enumerate}
+  \item Impostare \cmd{istruzionifalse} nei metadati: nasconde tutti i riquadri verdi e questo capitolo.
+  \item Sostituire i segnaposto (\texttt{\textbackslash dots}, screenshot, celle delle tabelle).
+  \item Compilare due volte e controllare che non restino riferimenti non definiti (\texttt{??}).
+  \item Controllare indice, elenco delle figure e delle tabelle, intestazioni e numerazione.
+  \item Esportare il PDF e rileggere le prime pagine, in particolare il frontespizio.
+\end{enumerate}
+\fi
+
+% ---------------------------------------------------------------------
+% SINTESI
+% ---------------------------------------------------------------------
+\chapter*{Sintesi}
+\markboth{Sintesi}{}
+\addcontentsline{toc}{chapter}{Sintesi}
+\begin{istruzioni}
+Scrivere questa sezione \emph{per ultima}, in 200--300 parole: problema
+affrontato, dataset usati, i tre strumenti confrontati, principali risultati
+analitici e conclusione sul confronto. Non inserire figure e riferimenti
+bibliografici.
+\end{istruzioni}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+
+% =====================================================================
+% PARTE I -- INTRODUZIONE AI DATASET
+% =====================================================================
+\nuovaparte{primario}{Introduzione ai dataset}
+
+% ---------------------------------------------------------------------
+\chapter{Contesto e obiettivi del progetto}
+\label{cap:contesto}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Capitolo introduttivo di 3--5 pagine: deve permettere a chi non conosce il
+progetto di capire che cosa si analizza, perch\'e e con quale organizzazione.
+Evitare in questo capitolo i dettagli tecnici degli strumenti, che hanno la
+loro parte.
+\end{istruzioni}
+
+\section{Contesto e motivazione}
+\begin{istruzioni}
+Descrivere il fenomeno studiato (ad esempio incendi e andamento delle
+temperature nel territorio pugliese), perch\'e \`e rilevante e quale decisione
+o conoscenza l'analisi vuole supportare. Indicare brevemente che cosa \`e la
+Business Intelligence e perch\'e si confrontano tre strumenti.
+\end{istruzioni}
+
+\section{Obiettivi e domande di analisi}
+\label{sec:obiettivi}
+\begin{istruzioni}
+Elencare 4--8 domande di analisi, ognuna con un identificativo (D1, D2, \dots)
+e il tipo: \emph{descrittiva} (che cosa \`e successo?) o \emph{diagnostica}
+(perch\'e \`e successo?). Le stesse domande verranno riprese nelle tre parti
+sugli strumenti e nelle conclusioni: scriverle una volta sola e citarle per ID.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Domande di analisi del progetto.}
+  \label{tab:domande}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Tipo} & \textbf{Domanda} \\
+    \midrule
+    D1 & Descrittiva & \dots \\
+    D2 & Descrittiva & \dots \\
+    D3 & Diagnostica & \dots \\
+    D4 & Diagnostica & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Organizzazione del lavoro}
+\label{sec:organizzazione}
+\begin{istruzioni}
+Sezione di Project Management: documenta come avete lavorato in gruppo.
+Includere le tre parti seguenti, di una o due pagine in tutto.
+\end{istruzioni}
+
+\subsection{Ruoli e responsabilit\`a}
+\begin{istruzioni}
+Dire chi si \`e occupato di che cosa (parti, strumenti, revisione) e come avete
+coordinato il lavoro (riunioni, strumenti di condivisione).
+\end{istruzioni}
+
+\subsection{Pianificazione}
+\begin{istruzioni}
+Riportare le attivit\`a principali con responsabile, scadenza e stato.
+Se utile, aggiungere una scomposizione del lavoro o un diagramma di Gantt come figura.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Piano delle attivit\`a.}
+  \label{tab:piano}
+  \begin{tabularx}{\textwidth}{@{}X l l l@{}}
+    \toprule
+    \textbf{Attivit\`a} & \textbf{Responsabile} & \textbf{Scadenza} & \textbf{Stato} \\
+    \midrule
+    \dots & \dots & \dots & \dots \\
+    \dots & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Rischi e gestione}
+\begin{istruzioni}
+Indicare 3--5 rischi del progetto (ad esempio dati incompleti, licenze degli
+strumenti, tempi) con probabilit\`a, impatto e azione di mitigazione, e dire
+come sono andate le cose.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{I dataset}
+\label{cap:dataset}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Presentare tutti i dataset una sola volta, qui: le tre parti sugli strumenti
+rimanderanno a questo capitolo senza ripetere le descrizioni.
+\end{istruzioni}
+
+\section{Fonti e perimetro}
+\begin{istruzioni}
+Per ogni dataset (ad esempio incendi, temperature, altri dati territoriali)
+indicare: ente che lo pubblica, link o riferimento in bibliografia, periodo
+coperto, granularit\`a temporale e territoriale, numero di record e di variabili,
+formato del file, licenza. Una breve tabella riassuntiva con una riga per
+dataset aiuta il lettore.
+\end{istruzioni}
+
+\section{Dizionario delle variabili}
+\label{sec:dizionario}
+\begin{istruzioni}
+Una tabella per dataset con nome della variabile, tipo, unit\`a di misura e
+descrizione. Inserire solo le variabili effettivamente usate nell'analisi.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili del dataset \dots}
+  \label{tab:dizionario}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    \dots & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Qualit\`a e preparazione dei dati}
+\begin{istruzioni}
+Riportare i problemi trovati (valori mancanti, duplicati, anomalie, formati di
+data o unit\`a diversi, nomi di comuni scritti in modo differente) e come sono
+stati trattati. La preparazione svolta \emph{prima} di caricare i dati negli
+strumenti va descritta qui; quella fatta \emph{dentro} lo strumento va nella
+parte dedicata.
+\end{istruzioni}
+
+\section{Integrazione dei dataset}
+\label{sec:integrazione}
+\begin{istruzioni}
+Spiegare come i dataset si collegano tra loro: chiavi comuni (ad esempio
+comune o provincia e data), eventuale aggregazione a una granularit\`a comune,
+problemi di corrispondenza. Inserire uno schema del modello dei dati come
+figura, valido per tutti e tre gli strumenti.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{Metodo di analisi comune}
+\label{cap:metodo}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Capitolo breve (2--3 pagine) che fissa le regole condivise dalle tre analisi,
+in modo che il confronto tra strumenti sia equo.
+\end{istruzioni}
+
+\section{Indicatori e misure}
+\begin{istruzioni}
+Definire gli indicatori (KPI) usati, con formula e unit\`a di misura. Usare gli
+stessi nomi e le stesse definizioni in tutte e tre le parti.
+\end{istruzioni}
+
+\section{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Spiegare come sono state impostate le due analisi: quale tipo di visualizzazione
+risponde a quale domanda tra quelle della Tabella~\ref{tab:domande}, e con
+quali tecniche si cercano le cause (confronti tra periodi e territori,
+correlazioni, scomposizioni, filtri incrociati).
+\end{istruzioni}
+
+\section{Le tre dashboard}
+\label{sec:dashboard}
+\begin{istruzioni}
+Presentare le tre dashboard previste per ciascuno strumento: titolo, scopo,
+domande della Tabella~\ref{tab:domande} a cui rispondono e indicatori mostrati.
+Se le tre dashboard sono le stesse nei tre strumenti, descriverle qui una sola
+volta: i capitoli dei singoli strumenti ne mostreranno la realizzazione. Se
+differiscono, indicare qui le differenze.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Le tre dashboard previste per ciascuno strumento.}
+  \label{tab:dashboard}
+  \begin{tabularx}{\textwidth}{@{}l X X l@{}}
+    \toprule
+    \textbf{ID} & \textbf{Titolo} & \textbf{Scopo} & \textbf{Domande} \\
+    \midrule
+    Dashboard 1 & \dots & \dots & \dots \\
+    Dashboard 2 & \dots & \dots & \dots \\
+    Dashboard 3 & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Criteri di confronto tra gli strumenti}
+\label{sec:criteri}
+\begin{istruzioni}
+Elencare i criteri con cui valuterete \qlik, \tableau e \powerbi (ad esempio
+curva di apprendimento, preparazione dei dati, qualit\`a delle visualizzazioni,
+interattivit\`a, prestazioni, condivisione, costi). Gli stessi criteri verranno
+usati nel confronto del Capitolo~\ref{cap:conclusioni}.
+\end{istruzioni}
+
+% =====================================================================
+% PARTE II -- QLIK
+% =====================================================================
+\nuovaparte{qlik}{Analisi con Qlik}
+
+\chapter{Qlik: caricamento e modello dei dati}
+\label{cap:qlik-dati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Descrivere come i dati sono stati portati dentro \qlik e organizzati. Non
+ripetere le descrizioni dei dataset del Capitolo~\ref{cap:dataset}.
+\end{istruzioni}
+
+\section{Connessione e caricamento}
+\begin{istruzioni}
+Indicare quale prodotto e versione avete usato (ad esempio Qlik Sense), come
+sono stati caricati i file (editor di caricamento dati o gestore dati) e quali
+problemi sono emersi. Lo script di caricamento va nell'Appendice~\ref{app:script}.
+\end{istruzioni}
+
+\section{Trasformazioni}
+\begin{istruzioni}
+Descrivere le trasformazioni fatte nello script (pulizia, calcolo di campi,
+calendario). Mostrare un breve estratto di script solo se serve a capire una
+scelta.
+\end{istruzioni}
+
+\section{Modello dei dati}
+\begin{istruzioni}
+\qlik associa le tabelle tramite i campi con lo stesso nome: spiegare quali
+campi collegano i dataset e come avete evitato chiavi sintetiche e riferimenti
+circolari. Inserire una schermata del visualizzatore del modello dati.
+\end{istruzioni}
+
+\screenshot{figure/qlik_modello_dati.png}{Modello dei dati in \qlik.}{fig:qlik-modello}
+
+% ---------------------------------------------------------------------
+\chapter{Qlik: dashboard e visualizzazioni}
+\label{cap:qlik-dashboard}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Il capitolo presenta le tre dashboard realizzate con \qlik. Prima la struttura
+generale, poi una sezione per ciascuna dashboard con screenshot, scopo, domande
+e analisi. Collegare ogni dashboard alle domande della Tabella~\ref{tab:domande}
+e alle dashboard previste nella Sezione~\ref{sec:dashboard}.
+\end{istruzioni}
+
+\section{Struttura generale}
+\begin{istruzioni}
+Descrivere i fogli dell'app (uno per dashboard, pi\`u un'eventuale pagina iniziale), la logica di navigazione tra le tre dashboard e le scelte
+grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
+come figura.
+\end{istruzioni}
+
+\screenshot{figure/qlik_panoramica.png}{Panoramica dell'applicazione in \qlik.}{fig:qlik-panoramica}
+
+\section{Dashboard 1: [titolo]}
+\label{sec:qlik-dash1}
+\begin{istruzioni}
+Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
+segue la stessa struttura: scopo e domande, visualizzazioni e scelte
+progettuali, analisi. Usare titoli e ordine coerenti con la
+Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli strumenti.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare gli elementi principali riutilizzati tra i fogli (dimensioni e misure).
+\end{istruzioni}
+
+\screenshot{figure/qlik_dashboard_1.png}{Dashboard 1 in \qlik: [titolo].}{fig:qlik-dash1}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come le selezioni e i filtri incrociati di \qlik permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 2: [titolo]}
+\label{sec:qlik-dash2}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare gli elementi principali riutilizzati tra i fogli (dimensioni e misure).
+\end{istruzioni}
+
+\screenshot{figure/qlik_dashboard_2.png}{Dashboard 2 in \qlik: [titolo].}{fig:qlik-dash2}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come le selezioni e i filtri incrociati di \qlik permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 3: [titolo]}
+\label{sec:qlik-dash3}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare gli elementi principali riutilizzati tra i fogli (dimensioni e misure).
+\end{istruzioni}
+
+\screenshot{figure/qlik_dashboard_3.png}{Dashboard 3 in \qlik: [titolo].}{fig:qlik-dash3}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come le selezioni e i filtri incrociati di \qlik permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{Qlik: risultati e considerazioni}
+\label{cap:qlik-risultati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Principali risultati}
+\begin{istruzioni}
+Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \qlik.
+Citare i numeri e rimandare alle figure.
+\end{istruzioni}
+
+\section{Punti di forza e limiti dello strumento}
+\begin{istruzioni}
+Valutare \qlik con i criteri della Sezione~\ref{sec:criteri}, basandosi su
+quanto avete effettivamente sperimentato. Usare il riquadro \texttt{criticita}
+per i limiti pi\`u rilevanti.
+\end{istruzioni}
+
+% =====================================================================
+% PARTE III -- TABLEAU
+% =====================================================================
+\nuovaparte{tableau}{Analisi con Tableau}
+
+\chapter{Tableau: connessione e modello dei dati}
+\label{cap:tableau-dati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Stessa struttura della parte su \qlik. Descrivere come i dati sono stati
+collegati a \tableau e organizzati, senza ripetere i dataset del
+Capitolo~\ref{cap:dataset}.
+\end{istruzioni}
+
+\section{Connessione ai dati}
+\begin{istruzioni}
+Indicare prodotto e versione usati (ad esempio Tableau Desktop o Public),
+il tipo di connessione (file, estratto o connessione dal vivo) e le eventuali
+difficolt\`a.
+\end{istruzioni}
+
+\section{Preparazione e campi calcolati}
+\begin{istruzioni}
+Descrivere pulizia, cambi di tipo di dato, gerarchie, campi calcolati e
+parametri creati. Mostrare un esempio di calcolo solo se rilevante.
+\end{istruzioni}
+
+\section{Modello dei dati}
+\begin{istruzioni}
+Spiegare come sono state collegate le tabelle (relazioni, join o unioni nella
+scheda dell'origine dati) e con quali chiavi. Inserire una schermata del modello.
+\end{istruzioni}
+
+\screenshot{figure/tableau_modello_dati.png}{Origine dati e relazioni in \tableau.}{fig:tableau-modello}
+
+% ---------------------------------------------------------------------
+\chapter{Tableau: dashboard e visualizzazioni}
+\label{cap:tableau-dashboard}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Il capitolo presenta le tre dashboard realizzate con \tableau. Prima la struttura
+generale, poi una sezione per ciascuna dashboard con screenshot, scopo, domande
+e analisi. Collegare ogni dashboard alle domande della Tabella~\ref{tab:domande}
+e alle dashboard previste nella Sezione~\ref{sec:dashboard}.
+\end{istruzioni}
+
+\section{Struttura generale}
+\begin{istruzioni}
+Descrivere i fogli di lavoro e le tre dashboard (ed eventuali storie), la logica di navigazione tra le tre dashboard e le scelte
+grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
+come figura.
+\end{istruzioni}
+
+\screenshot{figure/tableau_panoramica.png}{Panoramica delle dashboard in \tableau.}{fig:tableau-panoramica}
+
+\section{Dashboard 1: [titolo]}
+\label{sec:tableau-dash1}
+\begin{istruzioni}
+Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
+segue la stessa struttura: scopo e domande, visualizzazioni e scelte
+progettuali, analisi. Usare titoli e ordine coerenti con la
+Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli strumenti.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
+\end{istruzioni}
+
+\screenshot{figure/tableau_dashboard_1.png}{Dashboard 1 in \tableau: [titolo].}{fig:tableau-dash1}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le azioni, i parametri e il drill-down di \tableau permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 2: [titolo]}
+\label{sec:tableau-dash2}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
+\end{istruzioni}
+
+\screenshot{figure/tableau_dashboard_2.png}{Dashboard 2 in \tableau: [titolo].}{fig:tableau-dash2}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le azioni, i parametri e il drill-down di \tableau permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 3: [titolo]}
+\label{sec:tableau-dash3}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
+\end{istruzioni}
+
+\screenshot{figure/tableau_dashboard_3.png}{Dashboard 3 in \tableau: [titolo].}{fig:tableau-dash3}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le azioni, i parametri e il drill-down di \tableau permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{Tableau: risultati e considerazioni}
+\label{cap:tableau-risultati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Principali risultati}
+\begin{istruzioni}
+Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \tableau,
+con numeri e rimandi alle figure.
+\end{istruzioni}
+
+\section{Punti di forza e limiti dello strumento}
+\begin{istruzioni}
+Valutare \tableau con i criteri della Sezione~\ref{sec:criteri}, sulla base
+dell'esperienza diretta.
+\end{istruzioni}
+
+% =====================================================================
+% PARTE IV -- POWER BI
+% =====================================================================
+\nuovaparte{powerbi}{Analisi con Power BI}
+
+\chapter{Power BI: trasformazione e modello dei dati}
+\label{cap:powerbi-dati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Stessa struttura delle parti precedenti. Descrivere come i dati sono stati
+importati in \powerbi e organizzati, senza ripetere i dataset del
+Capitolo~\ref{cap:dataset}.
+\end{istruzioni}
+
+\section{Importazione dei dati}
+\begin{istruzioni}
+Indicare prodotto e versione usati (ad esempio Power BI Desktop), le fonti
+importate e la modalit\`a di connessione.
+\end{istruzioni}
+
+\section{Trasformazioni}
+\begin{istruzioni}
+Descrivere i passaggi di pulizia e trasformazione svolti con Power Query:
+tipi di dato, colonne aggiunte, unioni e aggregazioni.
+\end{istruzioni}
+
+\section{Modello dei dati e misure}
+\begin{istruzioni}
+Descrivere le relazioni tra le tabelle (chiavi, cardinalit\`a, direzione dei
+filtri), la eventuale tabella calendario e le misure DAX create. Riportare
+le formule pi\`u significative nell'Appendice~\ref{app:script}.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_modello_dati.png}{Vista modello dei dati in \powerbi.}{fig:powerbi-modello}
+
+% ---------------------------------------------------------------------
+\chapter{Power BI: dashboard e visualizzazioni}
+\label{cap:powerbi-dashboard}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Il capitolo presenta le tre dashboard realizzate con \powerbi. Prima la struttura
+generale, poi una sezione per ciascuna dashboard con screenshot, scopo, domande
+e analisi. Collegare ogni dashboard alle domande della Tabella~\ref{tab:domande}
+e alle dashboard previste nella Sezione~\ref{sec:dashboard}.
+\end{istruzioni}
+
+\section{Struttura generale}
+\begin{istruzioni}
+Descrivere le pagine del report (una per dashboard, pi\`u un'eventuale pagina iniziale), la logica di navigazione tra le tre dashboard e le scelte
+grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
+come figura.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_panoramica.png}{Panoramica del report in \powerbi.}{fig:powerbi-panoramica}
+
+\section{Dashboard 1: [titolo]}
+\label{sec:powerbi-dash1}
+\begin{istruzioni}
+Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
+segue la stessa struttura: scopo e domande, visualizzazioni e scelte
+progettuali, analisi. Usare titoli e ordine coerenti con la
+Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli strumenti.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare le misure DAX usate e i filtri o gli slicer presenti.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_dashboard_1.png}{Dashboard 1 in \powerbi: [titolo].}{fig:powerbi-dash1}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le interazioni tra visualizzazioni e il drill-through di \powerbi permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 2: [titolo]}
+\label{sec:powerbi-dash2}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare le misure DAX usate e i filtri o gli slicer presenti.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_dashboard_2.png}{Dashboard 2 in \powerbi: [titolo].}{fig:powerbi-dash2}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le interazioni tra visualizzazioni e il drill-through di \powerbi permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 3: [titolo]}
+\label{sec:powerbi-dash3}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare le misure DAX usate e i filtri o gli slicer presenti.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_dashboard_3.png}{Dashboard 3 in \powerbi: [titolo].}{fig:powerbi-dash3}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le interazioni tra visualizzazioni e il drill-through di \powerbi permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{Power BI: risultati e considerazioni}
+\label{cap:powerbi-risultati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Principali risultati}
+\begin{istruzioni}
+Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \powerbi,
+con numeri e rimandi alle figure.
+\end{istruzioni}
+
+\section{Punti di forza e limiti dello strumento}
+\begin{istruzioni}
+Valutare \powerbi con i criteri della Sezione~\ref{sec:criteri}, sulla base
+dell'esperienza diretta.
+\end{istruzioni}
+
+% =====================================================================
+% CONFRONTO E CONCLUSIONI
+% =====================================================================
+\colorlet{colparte}{primario}
+\chapter{Confronto tra gli strumenti e conclusioni}
+\label{cap:conclusioni}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Capitolo finale che chiude il lavoro: non introdurre nuovi risultati, ma
+metterli a confronto e trarre le conclusioni. Dato che segue la quarta parte,
+non ha una parte propria.
+\end{istruzioni}
+
+\section{Confronto tra \qlik, \tableau e \powerbi}
+\begin{istruzioni}
+Compilare la tabella con i criteri della Sezione~\ref{sec:criteri}, usando
+una scala (ad esempio da 1 a 5) o un breve giudizio, e commentare le differenze
+pi\`u significative.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Confronto tra gli strumenti.}
+  \label{tab:confronto}
+  \begin{tabularx}{\textwidth}{@{}X c c c@{}}
+    \toprule
+    \textbf{Criterio} & \qlik & \tableau & \powerbi \\
+    \midrule
+    Curva di apprendimento & \dots & \dots & \dots \\
+    Preparazione e modellazione dei dati & \dots & \dots & \dots \\
+    Qualit\`a delle visualizzazioni & \dots & \dots & \dots \\
+    Interattivit\`a e analisi diagnostica & \dots & \dots & \dots \\
+    Realizzazione delle tre dashboard & \dots & \dots & \dots \\
+    Condivisione e costi & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Risposte alle domande di analisi}
+\begin{istruzioni}
+Rispondere a ciascuna domanda della Tabella~\ref{tab:domande} in una o due frasi,
+dicendo se i tre strumenti portano alle stesse conclusioni.
+\end{istruzioni}
+
+\section{Considerazioni di project management}
+\begin{istruzioni}
+Fare un bilancio dell'organizzazione del lavoro (Sezione~\ref{sec:organizzazione}):
+che cosa ha funzionato, che cosa cambiereste, difficolt\`a incontrate.
+\end{istruzioni}
+
+\section{Limiti e sviluppi futuri}
+\begin{istruzioni}
+Indicare i limiti dell'analisi (qualit\`a e copertura dei dati, scelte
+metodologiche) e possibili sviluppi, come nuove fonti di dati o analisi predittive.
+\end{istruzioni}
+
+% =====================================================================
+% APPENDICI E BIBLIOGRAFIA
+% =====================================================================
+\appendix
+\colorlet{colparte}{primario}
+
+\chapter{Script e codice}
+\label{app:script}
+\begin{istruzioni}
+Raccogliere qui script di caricamento, formule e calcoli citati nel testo, uno
+per strumento, con didascalia e riferimento alla sezione in cui sono commentati.
+\end{istruzioni}
+
+\begin{lstlisting}[caption={Esempio di blocco di codice con didascalia.},label={lst:esempio}]
+// Incollare qui lo script o la formula, sostituendo questo testo.
+\end{lstlisting}
+
+\chapter{Materiale aggiuntivo}
+\begin{istruzioni}
+Inserire screenshot aggiuntivi, tabelle estese e link al repository o ai file
+delle applicazioni. Evitare materiale che non viene citato nel testo.
+\end{istruzioni}
+
+\backmatter
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Bibliografia e sitografia}
+\bibitem{esempio1}
+Cognome, N., \emph{Titolo dell'opera}, Editore, Anno.
+\bibitem{esempio2}
+Ente, \emph{Titolo del dataset o della pagina}, URL, data di consultazione.
+\end{thebibliography}
+
+\end{document}
