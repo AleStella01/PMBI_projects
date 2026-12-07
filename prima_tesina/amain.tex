@@ -516,6 +516,10 @@ Sono stati riscontrati alcuni problemi di qualità dei dati e sono state necessa
     \item Posizione dei Comuni: in alcuni casi, lo strumento \qlik, nonostante l'indicazione di latitudine e longitudine, collocava i Comuni in maniera errata;
 \end{itemize}
 
+Per risolvere il problema relativo alla provincia BAT, è stato necessario sostituire all'interno del dataset la sigla BAT con la dicitura "Barletta-Andria-Trani", come mostrato in figura \ref{fig:correzione_bat}. In questo modo, lo strumento \qlik è stato in grado di riconoscere la posizione geografica corretta della Provincia. 
+
+\screenshot{figure/correzione_bat.png}{Correzione della provincia BAT su \qlik}{fig:correzione_bat}
+
 Per risolvere i problemi relativi alle posizioni geografiche, è stata necessario importare il tipo di posizione relativo alle Province come "Area amministrativa (livello 2)" e per i Comuni come "Area amministrativa (livello 3)". In questo modo, lo strumento \qlik è stato in grado di collocare correttamente le province e i comuni sulla mappa.
 
 \subsection{Integrazione dei dataset}

@@ -470,6 +470,10 @@ INPUT ./comment.cut
 INPUT ./comment.cut
 INPUT comment.cut
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm
+INPUT ./figure/correzione_bat.png
+INPUT ./figure/correzione_bat.png
+INPUT ./figure/correzione_bat.png
+INPUT ./figure/correzione_bat.png
 OUTPUT comment.cut
 INPUT ./comment.cut
 INPUT ./comment.cut

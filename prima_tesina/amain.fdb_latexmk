@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796645135.85469 "/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/PMBI_projects/prima_tesina/amain.tex" "amain.pdf" "amain" 1796645137.62508 0
-  "/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/PMBI_projects/prima_tesina/amain.tex" 1796645135.67033 50756 d85a39a5678315334588676cf5cc38e9 ""
+["pdflatex"] 1796646358.76677 "/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/PMBI_projects/prima_tesina/amain.tex" "amain.pdf" "amain" 1796646360.54132 0
+  "/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/PMBI_projects/prima_tesina/amain.tex" 1796646358.57805 51191 db77addf0b54bcddac1ef2822d5ce453 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1202520719 2840 216e6e45ad352e2456e1149f28885bee ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
@@ -242,13 +242,14 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1772273493 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1772273450 3345739 cc1fb1cf25d3e64d33deb859a756a75f ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "amain.aux" 1796645137.54113 22838 d20a6ee129090972ad8f4dd87b134c21 "pdflatex"
-  "amain.lof" 1796645137.54335 2840 a6d6bfae31da8c68c66307ab97d38487 "pdflatex"
-  "amain.lot" 1796645137.54337 961 9a8c626b8706849c8a0791079d4b01c1 "pdflatex"
-  "amain.out" 1796645137.54293 18505 f571800bc8ca29417c71afce1ae6492f "pdflatex"
-  "amain.tex" 1796645135.67033 50756 d85a39a5678315334588676cf5cc38e9 ""
-  "amain.toc" 1796645137.54329 8675 f27963a9d7d65aa92b77b76db52ec7b3 "pdflatex"
-  "comment.cut" 1796645137.52787 148 2551cb23de0b96baa08b4f1588e048cf "pdflatex"
+  "amain.aux" 1796646360.45709 23140 9fc73a7bf521d2f3c7050ae1bf78060d "pdflatex"
+  "amain.lof" 1796646360.45906 2996 c5c9e3019dafc6db6183b93f8b000732 "pdflatex"
+  "amain.lot" 1796646360.45907 961 380ca7e5a70ef10e0c61d90bf1fefe63 "pdflatex"
+  "amain.out" 1796646360.45883 18505 c93cc3298a18bca41bbc53444e3530c4 "pdflatex"
+  "amain.tex" 1796646358.57805 51191 db77addf0b54bcddac1ef2822d5ce453 ""
+  "amain.toc" 1796646360.45901 8675 43118814a9334314d30cd68c740efb73 "pdflatex"
+  "comment.cut" 1796646360.44336 148 2551cb23de0b96baa08b4f1588e048cf "pdflatex"
+  "figure/correzione_bat.png" 1796646110.27046 45185 3c8a1480b688160821d3253469b3b9e1 ""
   (generated)
   "amain.aux"
   "amain.lof"

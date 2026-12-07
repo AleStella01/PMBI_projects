@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.28)  7 DEC 2026 13:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.28)  7 DEC 2026 13:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1065,14 +1065,16 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 [3]
 Capitolo 2.
-Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
+<figure/correzione_bat.png, id=645, 769.87625pt x 44.165pt>
+File: figure/correzione_bat.png Graphic file (type png)
+<use figure/correzione_bat.png>
+Package pdftex.def Info: figure/correzione_bat.png  used on input line 521.
+(pdftex.def)             Requested size: 449.5711pt x 25.79024pt.
 
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 [4
 
-]
+ <./figure/correzione_bat.png>]
 
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
@@ -1081,7 +1083,10 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[5]
+[5] Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
@@ -1510,7 +1515,7 @@ Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 1145.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 1149.
 
 
 [35
@@ -1535,21 +1540,21 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `amain.out' has not changed.
-(rerunfilecheck)             Checksum: F571800BC8CA29417C71AFCE1AE6492F;18505.
+(rerunfilecheck)             Checksum: C93CC3298A18BCA41BBC53444E3530C4;18505.
  ) 
 Here is how much of TeX's memory you used:
- 38377 strings out of 473190
- 788854 string characters out of 5715800
- 1207266 words of memory out of 5000000
- 60549 multiletter control sequences out of 15000+600000
- 649262 words of font info for 180 fonts, out of 8000000 for 9000
+ 38390 strings out of 473190
+ 789160 string characters out of 5715800
+ 1207334 words of memory out of 5000000
+ 60557 multiletter control sequences out of 15000+600000
+ 649439 words of font info for 182 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,12n,101p,1124b,1276s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,12n,101p,1124b,1270s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on amain.pdf (47 pages, 327164 bytes).
+Output written on amain.pdf (47 pages, 352161 bytes).
 PDF statistics:
- 917 PDF objects out of 1000 (max. 8388607)
- 813 compressed objects within 9 object streams
- 180 named destinations out of 1000 (max. 500000)
- 53653 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 925 PDF objects out of 1000 (max. 8388607)
+ 819 compressed objects within 9 object streams
+ 181 named destinations out of 1000 (max. 500000)
+ 53658 words of extra memory for PDF output out of 61914 (max. 10000000)
 
