@@ -468,50 +468,57 @@ come sono andate le cose.
 \label{cap:dataset}
 \redattoda{\autoreA, \autoreB\ e \autoreC}
 
-\begin{istruzioni}
-Presentare tutti i dataset una sola volta, qui: le tre parti sugli strumenti
-rimanderanno a questo capitolo senza ripetere le descrizioni.
-\end{istruzioni}
+\section{Il dataset \textit{Eventi incendi 2017 - 2024}}
 
-\section{Fonti e perimetro}
-\begin{istruzioni}
-Per ogni dataset (ad esempio incendi, temperature, altri dati territoriali)
-indicare: ente che lo pubblica, link o riferimento in bibliografia, periodo
-coperto, granularit\`a temporale e territoriale, numero di record e di variabili,
-formato del file, licenza. Una breve tabella riassuntiva con una riga per
-dataset aiuta il lettore.
-\end{istruzioni}
+\subsection{Fonti e perimetro}
+Il dataset è pubblicato dalla Regione Puglia e l'ente autore del dataset è la Protezione Civile, reperibile al seguente indirizzo: \url{https://www.regione.puglia.it/web/ambiente-e-territorio/eventi-incendi-2017-2024},
+ e ricopre il periodo dal 2017 al 2024. La granularità temporale è giornaliera, mentre quella territoriale è al livello dei Comuni della Regione. 
+ In particolare, il dataset contiene 3853 record e 9 variabili, ed è fornito in formato CSV. La licenza del dataset è aperta e consente l'uso per scopi di analisi e ricerca.
+ Questo particolare dataset contiene informazioni dettagliate relative agli incendi che si sono verificati sul territorio regionale a partire dall'anno 2017 fino all'anno 2024, con riferimento alla scala colore relativa alla gravità degli incendi, al comune interessato (indicandone anche la località) e la tipologia di incendio (ad esempio: incendio di macchia, di canneto, di bosco).
 
-\section{Dizionario delle variabili}
+\subsection{Dizionario delle variabili}
 \label{sec:dizionario}
-\begin{istruzioni}
-Una tabella per dataset con nome della variabile, tipo, unit\`a di misura e
-descrizione. Inserire solo le variabili effettivamente usate nell'analisi.
-\end{istruzioni}
 
 \begin{table}[htbp]
   \centering
-  \caption{Dizionario delle variabili del dataset \dots}
+  \caption{Dizionario delle variabili del dataset \textit{Eventi incendi 2017 - 2024}}
   \label{tab:dizionario}
   \begin{tabularx}{\textwidth}{@{}l l l X@{}}
     \toprule
     \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
     \midrule
-    \dots & \dots & \dots & \dots \\
+    Data & Temporale & Data e ora & Contiene l'indicazione della data in cui si è verificato l'incendio \\
+    \midrule
+    Comune & Testo & \dots & Contiene l'indicazione del comune in cui si è verificato l'incendio \\
+    \midrule
+    Località & Testo & \dots & Contiene l'indicazione della località relativa al comune in cui si è verificato l'incendio \\
+    \midrule
+    Lat & Geografico & \dots & Contiene l'indicazione della latitudine del punto in cui si è verificato l'incendio \\
+    \midrule
+    Long & Geografico & \dots & Contiene l'indicazione della longitudine del punto in cui si è verificato l'incendio \\
+    \midrule
+    Tipologia & Testo & \dots & Contiene l'indicazione della tipologia di incendio (ad esempio: incendio di macchia, di canneto, di bosco, \dots) \\
+    \midrule
+    Codice col & Testo & \dots & Contiene l'indicazione del codice colore relativo alla gravità dell'incendio (Giallo, Arancione, Rosso)\\
+    \midrule
+    Prov & Testo & \dots & Contiene l'indicazione della provincia in cui si è verificato l'incendio \\
+    \midrule
+    Anno & Numero & Anno & Contiene l'indicazione dell'anno in cui si è verificato l'incendio \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{Qualit\`a e preparazione dei dati}
-\begin{istruzioni}
-Riportare i problemi trovati (valori mancanti, duplicati, anomalie, formati di
-data o unit\`a diversi, nomi di comuni scritti in modo differente) e come sono
-stati trattati. La preparazione svolta \emph{prima} di caricare i dati negli
-strumenti va descritta qui; quella fatta \emph{dentro} lo strumento va nella
-parte dedicata.
-\end{istruzioni}
+\subsection{Qualit\`a e preparazione dei dati}
+Sono stati riscontrati alcuni problemi di qualità dei dati e sono state necessarie alcune operazioni di preparazione dei dati per garantire l'accuratezza e la coerenza dell'analisi. In particolare, sono stati identificati i seguenti problemi:
+\begin{itemize}
+    \item Provincia BAT: all'interno del dataset, la provincia di Barletta-Andria-Trani viene indicata come BAT;
+    \item Provincia Bari: lo strumento \qlik, senza apposita indicazione, colloca la provincia di Bari in Somalia, a causa di un'omonimia;
+    \item Posizione dei Comuni: in alcuni casi, lo strumento \qlik, nonostante l'indicazione di latitudine e longitudine, collocava i Comuni in maniera errata;
+\end{itemize}
 
-\section{Integrazione dei dataset}
+Per risolvere i problemi relativi alle posizioni geografiche, è stata necessario importare il tipo di posizione relativo alle Province come "Area amministrativa (livello 2)" e per i Comuni come "Area amministrativa (livello 3)". In questo modo, lo strumento \qlik è stato in grado di collocare correttamente le province e i comuni sulla mappa.
+
+\subsection{Integrazione dei dataset}
 \label{sec:integrazione}
 \begin{istruzioni}
 Spiegare come i dataset si collegano tra loro: chiavi comuni (ad esempio
@@ -519,6 +526,8 @@ comune o provincia e data), eventuale aggregazione a una granularit\`a comune,
 problemi di corrispondenza. Inserire uno schema del modello dei dati come
 figura, valido per tutti e tre gli strumenti.
 \end{istruzioni}
+
+Il dataset \textit{Eventi incendi 2017 - 2024} e le analisi fatte su di esso, tramite lo strumento \qlik, hanno riguardato esclusivamente l'unica tabella presente nel dataset, per cui non è stata necessaria alcuna integrazione con altri dataset.
 
 % ---------------------------------------------------------------------
 \chapter{Metodo di analisi comune}

@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.28)  29 OCT 2026 11:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.28)  7 DEC 2026 13:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/amain.tex
-(/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/amain.tex
+**/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/PMBI_projects/prima_tesina/amain.tex
+(/Users/alessandrostella/Documents/univpm/project_management-business_intelligence/prima_tesina/PMBI_projects/prima_tesina/amain.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
 (/usr/local/texlive/2025/texmf-dist/tex/latex/base/book.cls
@@ -1068,18 +1068,6 @@ Capitolo 2.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 [4
@@ -1094,6 +1082,15 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
 [5]
+
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 21.99997pt, for example:
+(fancyhdr)                \setlength{\headheight}{21.99997pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
+
+[6]
 Capitolo 3.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1109,7 +1106,7 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[6
+[7
 
 ] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1123,9 +1120,9 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[7]
+[8]
 
-[8
+[9
 
 ]
 Capitolo 4.
@@ -1143,7 +1140,7 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[9
+[10
 
 ]
 
@@ -1154,7 +1151,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[10]
+[11]
 Capitolo 5.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1170,30 +1167,9 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[11
+[12
 
 ] Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
-
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 21.99997pt, for example:
-(fancyhdr)                \setlength{\headheight}{21.99997pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
-
-[12] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
@@ -1220,6 +1196,12 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 
@@ -1229,7 +1211,22 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[14]
+[14] Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
+
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 21.99997pt, for example:
+(fancyhdr)                \setlength{\headheight}{21.99997pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
+
+[15]
 Capitolo 6.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1239,11 +1236,11 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[15
+[16
 
 ]
 
-[16
+[17
 
 ]
 Capitolo 7.
@@ -1261,7 +1258,7 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[17
+[18
 
 ]
 
@@ -1272,7 +1269,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[18]
+[19]
 Capitolo 8.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1288,30 +1285,9 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[19
+[20
 
 ] Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
-
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 21.99997pt, for example:
-(fancyhdr)                \setlength{\headheight}{21.99997pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
-
-[20] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
@@ -1338,6 +1314,12 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 
@@ -1347,7 +1329,22 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[22]
+[22] Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
+
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 21.99997pt, for example:
+(fancyhdr)                \setlength{\headheight}{21.99997pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
+
+[23]
 Capitolo 9.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1357,11 +1354,11 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[23
+[24
 
 ]
 
-[24
+[25
 
 ]
 Capitolo 10.
@@ -1379,7 +1376,7 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[25
+[26
 
 ]
 
@@ -1390,7 +1387,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[26]
+[27]
 Capitolo 11.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1406,30 +1403,9 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[27
+[28
 
 ] Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
-
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 21.99997pt, for example:
-(fancyhdr)                \setlength{\headheight}{21.99997pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
-
-[28] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
@@ -1456,6 +1432,12 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 
@@ -1465,7 +1447,22 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[30]
+[30] Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+\openout4 = `comment.cut'.
+
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
+
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 21.99997pt, for example:
+(fancyhdr)                \setlength{\headheight}{21.99997pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
+
+[31]
 Capitolo 12.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1475,7 +1472,7 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[31
+[32
 
 ]
 Capitolo 13.
@@ -1493,7 +1490,7 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[32
+[33
 
 ] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1507,16 +1504,16 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
-[33]
+[34]
 Appendice A.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 1136.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 1145.
 
 
-[34
+[35
 
 ]
 Appendice B.
@@ -1525,11 +1522,11 @@ Processing 'istruzioni' comment.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
-[35
+[36
 
 ]
 
-[36
+[37
 
 
 ] (./amain.aux)
@@ -1538,21 +1535,21 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `amain.out' has not changed.
-(rerunfilecheck)             Checksum: FEC7138917DC58945836D483D48362F3;18219.
+(rerunfilecheck)             Checksum: F571800BC8CA29417C71AFCE1AE6492F;18505.
  ) 
 Here is how much of TeX's memory you used:
- 38375 strings out of 473190
- 788715 string characters out of 5715800
- 1207223 words of memory out of 5000000
- 60550 multiletter control sequences out of 15000+600000
- 644560 words of font info for 175 fonts, out of 8000000 for 9000
+ 38377 strings out of 473190
+ 788854 string characters out of 5715800
+ 1207266 words of memory out of 5000000
+ 60549 multiletter control sequences out of 15000+600000
+ 649262 words of font info for 180 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,12n,101p,1097b,1270s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
-Output written on amain.pdf (46 pages, 307384 bytes).
+ 98i,12n,101p,1124b,1276s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on amain.pdf (47 pages, 327164 bytes).
 PDF statistics:
- 900 PDF objects out of 1000 (max. 8388607)
- 800 compressed objects within 8 object streams
- 178 named destinations out of 1000 (max. 500000)
- 51597 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 917 PDF objects out of 1000 (max. 8388607)
+ 813 compressed objects within 9 object streams
+ 180 named destinations out of 1000 (max. 500000)
+ 53653 words of extra memory for PDF output out of 61914 (max. 10000000)
 

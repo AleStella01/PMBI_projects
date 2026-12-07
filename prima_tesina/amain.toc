@@ -11,86 +11,87 @@
 \contentsline {subsection}{\numberline {1.3.2}Pianificazione}{3}{subsection.1.3.2}%
 \contentsline {subsection}{\numberline {1.3.3}Rischi e gestione}{3}{subsection.1.3.3}%
 \contentsline {chapter}{\numberline {2}I dataset}{4}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Fonti e perimetro}{4}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Dizionario delle variabili}{4}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Qualit\`a e preparazione dei dati}{4}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Integrazione dei dataset}{5}{section.2.4}%
-\contentsline {chapter}{\numberline {3}Metodo di analisi comune}{6}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Indicatori e misure}{6}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Analisi descrittiva e diagnostica}{6}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Le tre dashboard}{6}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Criteri di confronto tra gli strumenti}{7}{section.3.4}%
-\contentsline {part}{II\hspace {1em}Analisi con Qlik}{8}{part.2}%
-\contentsline {chapter}{\numberline {4}Qlik: caricamento e modello dei dati}{9}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Connessione e caricamento}{9}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Trasformazioni}{9}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Modello dei dati}{9}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Qlik: dashboard e visualizzazioni}{11}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Struttura generale}{11}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Dashboard 1: [titolo]}{11}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Scopo e domande}{12}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Visualizzazioni e scelte progettuali}{12}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Analisi descrittiva e diagnostica}{12}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Dashboard 2: [titolo]}{12}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Scopo e domande}{13}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Visualizzazioni e scelte progettuali}{13}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Analisi descrittiva e diagnostica}{13}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Dashboard 3: [titolo]}{13}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Scopo e domande}{14}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Visualizzazioni e scelte progettuali}{14}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Analisi descrittiva e diagnostica}{14}{subsection.5.4.3}%
-\contentsline {chapter}{\numberline {6}Qlik: risultati e considerazioni}{15}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Principali risultati}{15}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Punti di forza e limiti dello strumento}{15}{section.6.2}%
-\contentsline {part}{III\hspace {1em}Analisi con Tableau}{16}{part.3}%
-\contentsline {chapter}{\numberline {7}Tableau: connessione e modello dei dati}{17}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Connessione ai dati}{17}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Preparazione e campi calcolati}{17}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Modello dei dati}{17}{section.7.3}%
-\contentsline {chapter}{\numberline {8}Tableau: dashboard e visualizzazioni}{19}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Struttura generale}{19}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Dashboard 1: [titolo]}{19}{section.8.2}%
-\contentsline {subsection}{\numberline {8.2.1}Scopo e domande}{20}{subsection.8.2.1}%
-\contentsline {subsection}{\numberline {8.2.2}Visualizzazioni e scelte progettuali}{20}{subsection.8.2.2}%
-\contentsline {subsection}{\numberline {8.2.3}Analisi descrittiva e diagnostica}{20}{subsection.8.2.3}%
-\contentsline {section}{\numberline {8.3}Dashboard 2: [titolo]}{20}{section.8.3}%
-\contentsline {subsection}{\numberline {8.3.1}Scopo e domande}{21}{subsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.3.2}Visualizzazioni e scelte progettuali}{21}{subsection.8.3.2}%
-\contentsline {subsection}{\numberline {8.3.3}Analisi descrittiva e diagnostica}{21}{subsection.8.3.3}%
-\contentsline {section}{\numberline {8.4}Dashboard 3: [titolo]}{21}{section.8.4}%
-\contentsline {subsection}{\numberline {8.4.1}Scopo e domande}{22}{subsection.8.4.1}%
-\contentsline {subsection}{\numberline {8.4.2}Visualizzazioni e scelte progettuali}{22}{subsection.8.4.2}%
-\contentsline {subsection}{\numberline {8.4.3}Analisi descrittiva e diagnostica}{22}{subsection.8.4.3}%
-\contentsline {chapter}{\numberline {9}Tableau: risultati e considerazioni}{23}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Principali risultati}{23}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Punti di forza e limiti dello strumento}{23}{section.9.2}%
-\contentsline {part}{IV\hspace {1em}Analisi con Power BI}{24}{part.4}%
-\contentsline {chapter}{\numberline {10}Power BI: trasformazione e modello dei dati}{25}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Importazione dei dati}{25}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Trasformazioni}{25}{section.10.2}%
-\contentsline {section}{\numberline {10.3}Modello dei dati e misure}{25}{section.10.3}%
-\contentsline {chapter}{\numberline {11}Power BI: dashboard e visualizzazioni}{27}{chapter.11}%
-\contentsline {section}{\numberline {11.1}Struttura generale}{27}{section.11.1}%
-\contentsline {section}{\numberline {11.2}Dashboard 1: [titolo]}{27}{section.11.2}%
-\contentsline {subsection}{\numberline {11.2.1}Scopo e domande}{28}{subsection.11.2.1}%
-\contentsline {subsection}{\numberline {11.2.2}Visualizzazioni e scelte progettuali}{28}{subsection.11.2.2}%
-\contentsline {subsection}{\numberline {11.2.3}Analisi descrittiva e diagnostica}{28}{subsection.11.2.3}%
-\contentsline {section}{\numberline {11.3}Dashboard 2: [titolo]}{28}{section.11.3}%
-\contentsline {subsection}{\numberline {11.3.1}Scopo e domande}{29}{subsection.11.3.1}%
-\contentsline {subsection}{\numberline {11.3.2}Visualizzazioni e scelte progettuali}{29}{subsection.11.3.2}%
-\contentsline {subsection}{\numberline {11.3.3}Analisi descrittiva e diagnostica}{29}{subsection.11.3.3}%
-\contentsline {section}{\numberline {11.4}Dashboard 3: [titolo]}{29}{section.11.4}%
-\contentsline {subsection}{\numberline {11.4.1}Scopo e domande}{30}{subsection.11.4.1}%
-\contentsline {subsection}{\numberline {11.4.2}Visualizzazioni e scelte progettuali}{30}{subsection.11.4.2}%
-\contentsline {subsection}{\numberline {11.4.3}Analisi descrittiva e diagnostica}{30}{subsection.11.4.3}%
-\contentsline {chapter}{\numberline {12}Power BI: risultati e considerazioni}{31}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Principali risultati}{31}{section.12.1}%
-\contentsline {section}{\numberline {12.2}Punti di forza e limiti dello strumento}{31}{section.12.2}%
-\contentsline {chapter}{\numberline {13}Confronto tra gli strumenti e conclusioni}{32}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Confronto tra \textcolor {qlik}{\textbf {Qlik}}\xspace , \textcolor {tableau}{\textbf {Tableau}}\xspace e \textcolor {powerbi}{\textbf {Power~BI}}\xspace }{32}{section.13.1}%
-\contentsline {section}{\numberline {13.2}Risposte alle domande di analisi}{32}{section.13.2}%
-\contentsline {section}{\numberline {13.3}Considerazioni di project management}{33}{section.13.3}%
-\contentsline {section}{\numberline {13.4}Limiti e sviluppi futuri}{33}{section.13.4}%
-\contentsline {chapter}{\numberline {A}Script e codice}{34}{appendix.Alph1}%
-\contentsline {chapter}{\numberline {B}Materiale aggiuntivo}{35}{appendix.Alph2}%
-\contentsline {chapter}{Bibliografia e sitografia}{36}{appendix*.27}%
+\contentsline {section}{\numberline {2.1}Il dataset \textit {Eventi incendi 2017 - 2024}}{4}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Fonti e perimetro}{4}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Dizionario delle variabili}{4}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Qualit\`a e preparazione dei dati}{4}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Integrazione dei dataset}{6}{subsection.2.1.4}%
+\contentsline {chapter}{\numberline {3}Metodo di analisi comune}{7}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Indicatori e misure}{7}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Analisi descrittiva e diagnostica}{7}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Le tre dashboard}{7}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Criteri di confronto tra gli strumenti}{8}{section.3.4}%
+\contentsline {part}{II\hspace {1em}Analisi con Qlik}{9}{part.2}%
+\contentsline {chapter}{\numberline {4}Qlik: caricamento e modello dei dati}{10}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Connessione e caricamento}{10}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Trasformazioni}{10}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Modello dei dati}{10}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Qlik: dashboard e visualizzazioni}{12}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Struttura generale}{12}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Dashboard 1: [titolo]}{12}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Scopo e domande}{13}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Visualizzazioni e scelte progettuali}{13}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Analisi descrittiva e diagnostica}{13}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Dashboard 2: [titolo]}{13}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Scopo e domande}{14}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Visualizzazioni e scelte progettuali}{14}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Analisi descrittiva e diagnostica}{14}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Dashboard 3: [titolo]}{14}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Scopo e domande}{15}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Visualizzazioni e scelte progettuali}{15}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Analisi descrittiva e diagnostica}{15}{subsection.5.4.3}%
+\contentsline {chapter}{\numberline {6}Qlik: risultati e considerazioni}{16}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Principali risultati}{16}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Punti di forza e limiti dello strumento}{16}{section.6.2}%
+\contentsline {part}{III\hspace {1em}Analisi con Tableau}{17}{part.3}%
+\contentsline {chapter}{\numberline {7}Tableau: connessione e modello dei dati}{18}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Connessione ai dati}{18}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Preparazione e campi calcolati}{18}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Modello dei dati}{18}{section.7.3}%
+\contentsline {chapter}{\numberline {8}Tableau: dashboard e visualizzazioni}{20}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Struttura generale}{20}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Dashboard 1: [titolo]}{20}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Scopo e domande}{21}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Visualizzazioni e scelte progettuali}{21}{subsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.2.3}Analisi descrittiva e diagnostica}{21}{subsection.8.2.3}%
+\contentsline {section}{\numberline {8.3}Dashboard 2: [titolo]}{21}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Scopo e domande}{22}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Visualizzazioni e scelte progettuali}{22}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Analisi descrittiva e diagnostica}{22}{subsection.8.3.3}%
+\contentsline {section}{\numberline {8.4}Dashboard 3: [titolo]}{22}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}Scopo e domande}{23}{subsection.8.4.1}%
+\contentsline {subsection}{\numberline {8.4.2}Visualizzazioni e scelte progettuali}{23}{subsection.8.4.2}%
+\contentsline {subsection}{\numberline {8.4.3}Analisi descrittiva e diagnostica}{23}{subsection.8.4.3}%
+\contentsline {chapter}{\numberline {9}Tableau: risultati e considerazioni}{24}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Principali risultati}{24}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Punti di forza e limiti dello strumento}{24}{section.9.2}%
+\contentsline {part}{IV\hspace {1em}Analisi con Power BI}{25}{part.4}%
+\contentsline {chapter}{\numberline {10}Power BI: trasformazione e modello dei dati}{26}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Importazione dei dati}{26}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Trasformazioni}{26}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Modello dei dati e misure}{26}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Power BI: dashboard e visualizzazioni}{28}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Struttura generale}{28}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Dashboard 1: [titolo]}{28}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}Scopo e domande}{29}{subsection.11.2.1}%
+\contentsline {subsection}{\numberline {11.2.2}Visualizzazioni e scelte progettuali}{29}{subsection.11.2.2}%
+\contentsline {subsection}{\numberline {11.2.3}Analisi descrittiva e diagnostica}{29}{subsection.11.2.3}%
+\contentsline {section}{\numberline {11.3}Dashboard 2: [titolo]}{29}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}Scopo e domande}{30}{subsection.11.3.1}%
+\contentsline {subsection}{\numberline {11.3.2}Visualizzazioni e scelte progettuali}{30}{subsection.11.3.2}%
+\contentsline {subsection}{\numberline {11.3.3}Analisi descrittiva e diagnostica}{30}{subsection.11.3.3}%
+\contentsline {section}{\numberline {11.4}Dashboard 3: [titolo]}{30}{section.11.4}%
+\contentsline {subsection}{\numberline {11.4.1}Scopo e domande}{31}{subsection.11.4.1}%
+\contentsline {subsection}{\numberline {11.4.2}Visualizzazioni e scelte progettuali}{31}{subsection.11.4.2}%
+\contentsline {subsection}{\numberline {11.4.3}Analisi descrittiva e diagnostica}{31}{subsection.11.4.3}%
+\contentsline {chapter}{\numberline {12}Power BI: risultati e considerazioni}{32}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Principali risultati}{32}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Punti di forza e limiti dello strumento}{32}{section.12.2}%
+\contentsline {chapter}{\numberline {13}Confronto tra gli strumenti e conclusioni}{33}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Confronto tra \textcolor {qlik}{\textbf {Qlik}}\xspace , \textcolor {tableau}{\textbf {Tableau}}\xspace e \textcolor {powerbi}{\textbf {Power~BI}}\xspace }{33}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Risposte alle domande di analisi}{33}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Considerazioni di project management}{34}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Limiti e sviluppi futuri}{34}{section.13.4}%
+\contentsline {chapter}{\numberline {A}Script e codice}{35}{appendix.Alph1}%
+\contentsline {chapter}{\numberline {B}Materiale aggiuntivo}{36}{appendix.Alph2}%
+\contentsline {chapter}{Bibliografia e sitografia}{37}{appendix*.27}%
