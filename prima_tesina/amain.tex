@@ -18,7 +18,7 @@
 \newcommand{\dipartimento}{Laurea Magistrale in Ingegneria Informatica e dell'Automazione}
 \newcommand{\corso}{Project Management e Business Intelligence}
 \newcommand{\autoreA}{Lucrezia Letizia Mulieri}
-\newcommand{\matricolaA}{matricola 1115277}
+\newcommand{\matricolaA}{matricola 1140665}
 \newcommand{\autoreB}{Alessandro Stella}
 \newcommand{\matricolaB}{matricola 1137420}
 \newcommand{\autoreC}{Israa Zitouni}
@@ -52,6 +52,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{xltabular}
 \usepackage{array}
 \usepackage{float}
 \usepackage{caption}
@@ -532,6 +533,582 @@ figura, valido per tutti e tre gli strumenti.
 \end{istruzioni}
 
 Il dataset \textit{Eventi incendi 2017 - 2024} e le analisi fatte su di esso, tramite lo strumento \qlik, hanno riguardato esclusivamente l'unica tabella presente nel dataset, per cui non è stata necessaria alcuna integrazione con altri dataset.
+
+
+\section{Il dataset \textit{Temperatura e precipitazione dei comuni capoluogo di provincia - Anno 2023 e serie storica 2006-2023}}
+
+\subsection{Fonti e perimetro}
+Il dataset è pubblicato dall'ISTAT e reperibile al seguente indirizzo: \url{https://www.istat.it/tavole-di-dati/temperatura-e-precipitazione-dei-comuni-capoluogo-di-provincia-anno-2023-e-serie-storica-2006-2023/}, e ricopre il periodo dal 2006 al 2023. 
+La granularità temporale è annuale, mentre quella territoriale è al livello delle province del territorio italiano e in particolare relativo ai capoluoghi di regione. Per tutti i capoluoghi gli indicatori annuali sono confrontati con i valori medi del decennio 2006-2015, 
+invece, per i capoluoghi di regione gli indicatori sono confrontati anche con i valori medi del trentennio 1981-2010, di cui sono calcolate anche le anomalie climatiche. 
+Nel dataset sono riportati i valori secondo gli indici di estremi meteoclimatici, definiti dall'Organizzazione Meteorologica Mondiale (WMO) per la descrizione di particolari fenomeni. 
+Essi sono espressi in termini fisici (gradi Celsius, millimetri numero di giorni) e classificati sulla base del fenomeno osservato, relativo alla temperature oppure alla precipitazione. 
+Nel presente dataset sono riportati i seguenti indici di estremi meteoclimatici:
+
+
+\noindent\textbf{A. Indici di estremi di precipitazione:}
+\begin{itemize}
+  \item \textbf{Giorni senza pioggia (indice R0):} giorni nell'anno senza precipitazione.
+  \item \textbf{Giorni con pioggia (indice R1):} giorni nell'anno con precipitazione giornaliera $\ge 1$\,mm.
+  \item \textbf{Giorni con pioggia (indice R10):} giorni nell'anno con precipitazione giornaliera $\ge 10$\,mm.
+  \item \textbf{Numero di giorni con precipitazione molto intensa (indice R20):} giorni nell'anno con precipitazione giornaliera $\ge 20$\,mm.
+  \item \textbf{Numero di giorni con precipitazione estremamente intensa (indice R50):} giorni nell'anno con precipitazione giornaliera $\ge 50$\,mm.
+  \item \textbf{Giorni consecutivi senza pioggia (indice CDD -- \textit{Consecutive Dry Days}):} numero massimo di giorni con precipitazione giornaliera $< 1$\,mm.
+  \item \textbf{Giorni piovosi consecutivi (indice CWD -- \textit{Consecutive Wet Days}):} numero massimo di giorni con precipitazione giornaliera $\ge 1$\,mm.
+  \item \textbf{Intensità di pioggia giornaliera (SDII):} totale annuale di precipitazione diviso per il numero di giorni piovosi nell'anno (definiti come giorni con precipitazione $\ge 1$\,mm).
+  \item \textbf{Precipitazione nei giorni molto piovosi (indice R95P):} giorni molto piovosi -- somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile.
+\end{itemize}
+
+\medskip
+
+\noindent\textbf{B. Indici di estremi di temperatura:}
+\begin{itemize}
+  \item \textbf{Giorni con gelo (indice FD0):} numero dei giorni nell'anno con temperatura minima $< 0\,^\circ\mathrm{C}$.
+  \item \textbf{Giorni estivi (indice SU25):} numero di giorni nell'anno con temperatura massima $> 25\,^\circ\mathrm{C}$.
+  \item \textbf{Notti tropicali (indice TR20):} numero di giorni con temperatura minima $> 20\,^\circ\mathrm{C}$.
+  \item \textbf{Minimo delle temperature minime (indice TNn):} valore minimo mensile delle temperature minime giornaliere.
+  \item \textbf{Massimo delle temperature minime (indice TNx):} valore massimo mensile delle temperature minime giornaliere.
+  \item \textbf{Minimo delle temperature massime (indice TXn):} valore minimo mensile delle temperature massime giornaliere.
+  \item \textbf{Massimo delle temperature massime (indice TXx):} valore massimo mensile delle temperature massime giornaliere.
+  \item \textbf{Indice di durata dei periodi di caldo (indice WSDI, \textit{Warm Spell Duration Index}):} numero di giorni nell'anno in cui la temperatura massima è superiore al $90^\circ$ percentile per almeno 6 giorni consecutivi.
+  \item \textbf{Notti calde (indice TN90p):} numero di giorni in cui la temperatura minima giornaliera è superiore al $90^\circ$ percentile.
+  \item \textbf{Giorni caldi (indice TX90P):} numero di giorni in cui la temperatura massima giornaliera è superiore al $90^\circ$ percentile.
+  \item \textbf{Notti fredde (indice TN10p):} numero di giorni in cui la temperatura minima giornaliera è inferiore al $10^\circ$ percentile.
+  \item \textbf{Giorni freddi (indice TX10P):} numero di giorni in cui la temperatura massima giornaliera è inferiore al $10^\circ$ percentile.
+\end{itemize}
+
+Inoltre, il dataset tiene riferimento della normale climatologica, in base a quanto  nel 1935 dalla World Meteorological Organization (WMO) delle Nazioni Unite (UN), le medie climatologiche di riferimento sono calcolate in tutto il mondo su un intervallo di 30 anni, denominato Normale Climatologica (CLImaticNOrmal CLINO).
+I valori medi di riferimento vengono chiamati valori normali o valori climatici. Nel presente dataset, gli indicatoti annuali vengono confrontati 
+con i valori climatici delle Normali Climatologiche 1971-2000 e 1981-2010.
+
+\subsection{Dizionario delle variabili}
+\label{sec:dizionario2}
+Le tavole presenti nel dataset sono 15 e sono le seguenti: 
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}
+  l
+  >{\hsize=1.6\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.8\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.6\hsize\raggedright\arraybackslash}X
+@{}}
+  % --- Intestazione prima pagina ---
+  \caption{Dizionario delle tavole del dataset \textit{Temperatura e precipitazione dei comuni capoluogo di provincia -- Anno 2023 e serie storica 2006--2023}}
+  \label{tab:descrizione_tavole} \\
+  \toprule
+  \textbf{Tavola} & \textbf{Descrizione} & \textbf{Anno di riferimento} & \textbf{Unità di misura} \\
+  \midrule
+  \endfirsthead
+
+  % --- Intestazione pagine successive ---
+  \multicolumn{4}{@{}l}{\footnotesize\textit{Continua dalla pagina precedente}} \\
+  \toprule
+  \textbf{Tavola} & \textbf{Descrizione} & \textbf{Anno di riferimento} & \textbf{Unità di misura} \\
+  \midrule
+  \endhead
+
+  % --- Piè di tabella intermedio ---
+  \midrule
+  \multicolumn{4}{r@{}}{\footnotesize\textit{Continua nella pagina successiva}} \\
+  \endfoot
+
+  % --- Chiusura finale ---
+  \bottomrule
+  \endlastfoot
+
+  % --- Contenuto ---
+  Tavola 1 & Temperatura media annua per comune capoluogo di provincia. & Anni 2006--2023 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 2 & Precipitazione totale annua per comune capoluogo di provincia. & Anni 2006--2023 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 3 & Differenza della temperatura media annua 2023 dal valore medio del periodo 2006--2015 e rispettive anomalie dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anno 2023, periodo 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 4 & Differenza della temperatura media annua per gli anni 2016--2023 dal valore medio del periodo 2006--2015 e rispettive anomalie\textsuperscript{(a)} dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anni 2016--2023, periodo 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 5 & Differenza della precipitazione totale annua 2023 dal valore medio del periodo 2006--2015 e rispettive anomalie dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anno 2023, valore medio 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 6 & Differenza della precipitazione totale annua per gli anni 2016--2023 dal valore medio del periodo 2006--2015 e rispettive anomalie\textsuperscript{(a)} dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anni 2016--2023, valore medio periodo 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 7 & Indici di estremi di temperatura calcolati su valori soglia per comune capoluogo di provincia. & Anno 2023, valore medio periodo 2006--2015 & Valori assoluti in gradi Celsius e numero di giorni o notti \\
+  \addlinespace
+  Tavola 8 & Indici di estremi di precipitazione calcolati su valori soglia e basati sui percentili per comune capoluogo di provincia. & Anno 2023, valore medio periodo 2006--2015 & Valori assoluti in numero di giorni e millimetri \\
+  \addlinespace
+  Tavola 9 & Temperatura media, Temperatura massima e Temperatura minima annue per comune capoluogo di regione (NUTS2). & Anni 2006--2023 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 10 & Precipitazione totale annua per comune capoluogo di regione (NUTS2). & Anni 2006--2023 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 11 & Indici di estremi di temperatura calcolati su valori soglia per comune capoluogo di regione (NUTS2). Anomalie 2016--2023 dal valore climatico 1981--2010 e 1971--2000. & Anni 2016--2023 & Valori assoluti in gradi Celsius e numero di giorni \\
+  \addlinespace
+  Tavola 12 & Indici di estremi di temperatura di durata basati sui percentili\textsuperscript{(a)} per comune capoluogo di regione (NUTS2). & Anno 2023, differenza 2023 dal valore medio 2006--2015 e valore medio dell'indice 2006--2015 & Valori assoluti in numero di giorni \\
+  \addlinespace
+  Tavola 13 & Indici di estremi di temperatura di durata basati sui percentili\textsuperscript{(a)} per comune capoluogo di regione (NUTS2). & Anomalie 2016--2023 dal valore climatico 1971--2000 e 1981--2010 & Valori assoluti in numero di giorni \\
+  \addlinespace
+  Tavola 14 & Indici di estremi di precipitazione calcolati su valori soglia per comune capoluogo di regione (NUTS2). Anomalie 2016--2023 dal valore climatico 1971--2000 e 1981--2010. & Anni 2016--2023 & Valori assoluti in numero di giorni \\
+  \addlinespace
+  Tavola 15 & Indici di estremi di precipitazione calcolati su valori soglia basati sui percentili per comune capoluogo di regione (NUTS2). Anomalie 2016--2023 dal valore climatico 1971--2000 e 1981--2010. & Anni 2016--2023 & Valori assoluti in numero di giorni e millimetri \\
+\end{xltabular}
+}
+
+\subsubsection{Tavola 1}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 1 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-1}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Temperatura media annua & Numero decimale & \dots & Contiene il valore della temperatura media annua \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 2}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 2 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-2}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Precipitazione totale annua & Numero decimale & \dots & Contiene il valore della precipitazione totale annua \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 3}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 3 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-3}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  Differenza 2023 dal valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore della differenza della temperatura media annua 2023 dal valore medio del periodo 2006--2015 \\
+  \midrule
+  valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore della temperatura media annua del periodo 2006--2015 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore dell'anomalia della temperatura media annua 2023 dal valore climatico 1981--2010 \\
+  \midrule
+  valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore della temperatura media annua del periodo 1981--2010 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore dell'anomalia della temperatura media annua 2023 dal valore climatico 1971--2000 \\
+  \midrule
+  valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore della temperatura media annua del periodo 1971--2000 \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 4}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 4 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-4}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura (109 comuni; i valori climatici e le relative anomalie sono riferiti ai 21 comuni capoluogo di regione NUTS2). \\
+    \addlinespace
+    Valore medio 2006--2015 & Decimale & Gradi Celsius & Valore medio della temperatura media annua nel periodo di riferimento 2006--2015. \\
+    \addlinespace
+    Differenze 2016--2023 dal valore medio 2006--2015 & Decimale & Gradi Celsius & 8 variabili annuali (2016, 2017, \dots, 2023) con la differenza della temperatura media annua rispetto al valore medio del periodo 2006--2015. \\
+    \addlinespace
+    Valore climatico 1981--2010\textsuperscript{(a)} & Decimale & Gradi Celsius & Valore normale di riferimento della temperatura media annua nel trentennio climatico 1981--2010 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1981--2010 & Decimale & Gradi Celsius & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della temperatura media annua rispetto al trentennio 1981--2010. \\
+    \addlinespace
+    Valore climatico 1971--2000\textsuperscript{(a)} & Decimale & Gradi Celsius & Valore normale di riferimento della temperatura media annua nel trentennio climatico 1971--2000 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1971--2000 & Decimale & Gradi Celsius & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della temperatura media annua rispetto al trentennio 1971--2000. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 5}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 5 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-5}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  differenza 2023 dal valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore della differenza della precipitazione totale annua 2023 dal valore medio del periodo 2006--2015 \\
+  \midrule
+  valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore medio della precipitazione totale annua del periodo 2006--2015 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore dell'anomalia della precipitazione totale annua 2023 dal valore climatico 1981--2010 \\
+  \midrule
+  valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore climatico della precipitazione totale annua del periodo 1981--2010 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore dell'anomalia della precipitazione totale annua 2023 dal valore climatico 1971--2000 \\
+  \midrule
+  valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore climatico della precipitazione totale annua del periodo 1971--2000 \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 6}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 6 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-6}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura (109 comuni; i valori climatici e le relative anomalie sono riferiti ai 21 comuni capoluogo di regione NUTS2). \\
+    \addlinespace
+    Valore medio 2006--2015 & Decimale & Millimetri & Valore medio della precipitazione totale annua nel periodo di riferimento 2006--2015. \\
+    \addlinespace
+    Differenze 2016--2023 dal valore medio 2006--2015 & Decimale & Millimetri & 8 variabili annuali (2016, 2017, \dots, 2023) con la differenza della precipitazione totale annua rispetto al valore medio del periodo 2006--2015. \\
+    \addlinespace
+    Valore climatico 1981--2010\textsuperscript{(a)} & Decimale & Millimetri & Valore normale di riferimento della precipitazione totale annua nel trentennio climatico 1981--2010 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1981--2010 & Decimale & Millimetri & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della precipitazione totale annua rispetto al trentennio 1981--2010. \\
+    \addlinespace
+    Valore climatico 1971--2000\textsuperscript{(a)} & Decimale & Millimetri & Valore normale di riferimento della precipitazione totale annua nel trentennio climatico 1971--2000 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1971--2000 & Decimale & Millimetri & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della precipitazione totale annua rispetto al trentennio 1971--2000. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 7}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 7 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-7}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura. \\
+    \addlinespace
+    Minimo delle temperature minime (TNn) & Numero decimale & Gradi Celsius & Valore minimo mensile delle temperature minime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Massimo delle temperature minime (TNx) & Numero decimale & Gradi Celsius & Valore massimo mensile delle temperature minime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Minimo delle temperature massime (TXn) & Numero decimale & Gradi Celsius & Valore minimo mensile delle temperature massime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Massimo delle temperature massime (TXx) & Numero decimale & Gradi Celsius & Valore massimo mensile delle temperature massime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con gelo (FD0) & Numero & Giorni & Giorni nell'anno con temperatura minima $< 0\,^\circ\mathrm{C}$ (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni estivi (SU25) & Numero & Giorni & Giorni nell'anno con temperatura massima $> 25\,^\circ\mathrm{C}$ (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Notti tropicali (TR20) & Numero & Notti & Giorni nell'anno con temperatura minima $> 20\,^\circ\mathrm{C}$ (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+ 
+\subsubsection{Tavola 8}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 8 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-8}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura. \\
+    \addlinespace
+    Giorni senza pioggia (R0) & Numero & Giorni & Giorni nell'anno senza precipitazione (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 1 mm (R1) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 1$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 10 mm (R10) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 10$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 20 mm (R20) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 20$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 50 mm (R50) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 50$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni consecutivi senza pioggia (CDD) & Numero & Giorni & Numero massimo di giorni consecutivi con precipitazione giornaliera $< 1$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni consecutivi con pioggia (CWD) & Numero & Giorni & Numero massimo di giorni consecutivi con precipitazione giornaliera $\ge 1$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Intensità di pioggia giornaliera (SDII) & Decimale & Millimetri & Totale annuale di precipitazione diviso per il numero di giorni piovosi ($\ge 1$\,mm) nell'anno (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Precipitazione nei giorni molto piovosi (R95P CLINO 1971-2000) & Decimale & Millimetri & Somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Precipitazione nei giorni molto piovosi (R95P CLINO 1981-2010) & Decimale & Millimetri & Somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 9}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 9 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-9}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di regione a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Temperatura media annua & Numero decimale & \dots & Contiene il valore della temperatura media annua \\
+  \midrule
+  Temperatura massima annua & Numero decimale & \dots & Contiene il valore della temperatura massima annua \\
+  \midrule
+  Temperatura minima annua & numero decimale & ... & Contiene il valore della temperatura minma annua\\
+  \bottomrule
+  \end{tabularx}
+\end{table} 
+
+\subsubsection{Tavola 10}
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 9 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-10}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di regione a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Precipitazione totale annua & Numero decimale & \dots & Contiene il valore della temperatura media annua \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 11}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 11 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-11}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Minimo delle temperature minime (TNn) & Decimale & Gradi Celsius & Valore minimo mensile delle temperature minime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Massimo delle temperature minime (TNx) & Decimale & Gradi Celsius & Valore massimo mensile delle temperature minime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Minimo delle temperature massime (TXn) & Decimale & Gradi Celsius & Valore minimo mensile delle temperature massime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Massimo delle temperature massime (TXx) & Decimale & Gradi Celsius & Valore massimo mensile delle temperature massime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con gelo (FD0) & Numero & Giorni & Giorni nell'anno con temperatura minima $< 0\,^\circ\mathrm{C}$ (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni estivi (SU25) & Numero & Giorni & Giorni nell'anno con temperatura massima $> 25\,^\circ\mathrm{C}$ (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Notti tropicali (TR20) & Numero & Notti & Giorni nell'anno con temperatura minima $> 20\,^\circ\mathrm{C}$ (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 12}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 12 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-12}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni caldi (TX90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera superiore al $90^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Notti calde (TN90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera superiore al $90^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni freddi (TX10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera inferiore al $10^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Notti fredde (TN10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera inferiore al $10^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Indice di durata dei periodi di caldo (WSDI) & Numero & Giorni & Numero di giorni nell'anno in cui la temperatura massima è superiore al $90^\circ$ percentile per almeno 6 giorni consecutivi, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 13}
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 13 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-13}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni caldi (TX90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera superiore al $90^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Notti calde (TN90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera superiore al $90^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni freddi (TX10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera inferiore al $10^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Notti fredde (TN10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera inferiore al $10^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Indice di durata dei periodi di caldo (WSDI) & Numero & Giorni & Numero di giorni nell'anno in cui la temperatura massima è superiore al $90^\circ$ percentile per almeno 6 giorni consecutivi (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 14}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 14 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-14}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni senza pioggia (R0) & Numero & Giorni & Giorni nell'anno senza precipitazione (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 1$\,mm (R1) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 1$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 10$\,mm (R10) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 10$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 20$\,mm (R20) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 20$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 50$\,mm (R50) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 50$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 14-segue}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 15 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-15}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni consecutivi con pioggia (CWD) & Numero & Giorni & Numero massimo di giorni consecutivi nell'anno con precipitazione giornaliera $\ge 1$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni consecutivi senza pioggia (CDD) & Numero & Giorni & Numero massimo di giorni consecutivi nell'anno con precipitazione giornaliera $< 1$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Intensità di pioggia giornaliera (SDII) & Decimale & Millimetri & Totale annuale di precipitazione diviso per il numero di giorni piovosi ($\ge 1$\,mm) nell'anno (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Precipitazione nei giorni molto piovosi (R95P) & Decimale & Millimetri & Somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\subsection{Qualit\`a e preparazione dei dati}
+L'analisi del dataset è effettuata mediante lo strumento \textit{PowerBI} e è stato necessario effettuare diverse operazioni di preparazione dei dati. Per prima cosa sono state suddivise le tavole sulla base di tipologia di informazione, 
+in particolare sono stati individuati tre gruppi di tavole: 
+\begin{itemize}
+    \item Le tavole riguardanti l'anadamento delle temperature annuali; 
+    \item le tavole rigurdanti le informazioni relative alle precipatazioni; 
+    \item le tavole rigurdanti le anomalie climatiche relative alle temperature. 
+\end{itemize}
+
+Tra le principali operazioni di preparazione dei dati effettuate, si segnalano le seguenti: 
+\begin{itemize}
+  \item Unpivot di alcune colonne per rendere i dati più facilmente trattabili e confrontabili. In particolare, le tavole riguardanti le anomalie climatiche sono state unificate per anno, per periodo di riferimento e per tipologia di indice di estremi di temperatura o precipitazione.
+  \item Essendo il dataset esteso a livello nazionale, è stato scelto di filtrare, ove consentito dalle informazioni presenti, i dati relativi alla sola Regione Puglia per mantenere una coerenza con le analisi effettuate con gli altri strumenti. Infatti, per determinate tavole le informazioni sono state filtrate per i soli capoluoghi di provincia della Regione Puglia o per il solo capoluogo di regione.
+  \item Inoltre, è stato ncessario effettuare un'operazione di \textit{merge di query} o \textit{accoda query} per unificare le tavole riguardanti le anomalie climatiche, in modo da poter confrontare le anomalie climatiche delle temperature e delle precipitazioni per gli anni 2016-2023, rispetto ai valori climatici di riferimento 1971-2000 e 1981-2010.
+  \end{itemize}
+
+In aggiunta, i valori nulli all'interno delle tavole sono indicati mediante il simbolo \textit{...}, per cui è stato necessario sostituire tali valori con \textit{null} per consentire una corretta gestione dei dati da parte di \textit{PowerBI}.
+Nel caso di righe in cui la presenza dei valori nulli era eccessiva, tali righe sono state eliminate per evitare di introdurre errori nelle analisi successive.
 
 % ---------------------------------------------------------------------
 \chapter{Metodo di analisi comune}
