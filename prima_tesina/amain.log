@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  9 DEC 2026 20:45
+=======
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.28)  9 DEC 2026 16:31
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1071,10 +1075,17 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 [3]
 Capitolo 2.
+<<<<<<< HEAD
 <figure/correzione_bat.png, id=715, 769.87625pt x 44.165pt>
 File: figure/correzione_bat.png Graphic file (type png)
 <use figure/correzione_bat.png>
 Package pdftex.def Info: figure/correzione_bat.png  used on input line 522.
+=======
+<figure/correzione_bat.png, id=647, 769.87625pt x 44.165pt>
+File: figure/correzione_bat.png Graphic file (type png)
+<use figure/correzione_bat.png>
+Package pdftex.def Info: figure/correzione_bat.png  used on input line 513.
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 (pdftex.def)             Requested size: 449.5711pt x 25.79024pt.
 [4
 
@@ -1086,6 +1097,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
+<<<<<<< HEAD
 [5] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
@@ -1307,6 +1319,9 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
 [23]
+=======
+[5]
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 Capitolo 3.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1320,7 +1335,13 @@ Processing 'istruzioni' comment.
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
+<<<<<<< HEAD
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) [24
+=======
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
+
+[6
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 
 ] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1333,7 +1354,13 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
+<<<<<<< HEAD
 [25] [26
+=======
+[7]
+
+[8
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 
 ]
 Capitolo 4.
@@ -1349,7 +1376,13 @@ Processing 'istruzioni' comment.
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
+<<<<<<< HEAD
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) [27
+=======
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
+
+[9
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 
 ]
 
@@ -1359,7 +1392,11 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
+<<<<<<< HEAD
 [28]
+=======
+[10]
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 Capitolo 5.
 Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1373,7 +1410,13 @@ Processing 'istruzioni' comment.
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
+<<<<<<< HEAD
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) [29
+=======
+ Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
+
+[11
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 
 ] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
@@ -1381,12 +1424,6 @@ Processing 'istruzioni' comment.
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
-\openout4 = `comment.cut'.
-
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut)
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
@@ -1395,10 +1432,32 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
+<<<<<<< HEAD
 [30] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
+=======
+[12]
+<figure/dove-general.pdf, id=700, 845.1575pt x 597.23125pt>
+File: figure/dove-general.pdf Graphic file (type pdf)
+<use figure/dove-general.pdf>
+Package pdftex.def Info: figure/dove-general.pdf  used on input line 691.
+(pdftex.def)             Requested size: 442.10233pt x 312.41197pt.
+<figure/n_incendi.png, id=702, 308.15125pt x 151.56625pt>
+File: figure/n_incendi.png Graphic file (type png)
+<use figure/n_incendi.png>
+Package pdftex.def Info: figure/n_incendi.png  used on input line 695.
+(pdftex.def)             Requested size: 449.58673pt x 221.13223pt.
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 
- Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
+
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 21.99997pt, for example:
+(fancyhdr)                \setlength{\headheight}{21.99997pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
+
+[13 <./figure/dove-general.pdf>] Processing 'istruzioni' comment.
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
@@ -1415,7 +1474,11 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-7.99997pt}.
 
+<<<<<<< HEAD
 [31] Processing 'istruzioni' comment.
+=======
+[14 <./figure/n_incendi.png>] Processing 'istruzioni' comment.
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 \openout4 = `comment.cut'.
 
  Comment 'istruzioni' writing to comment.cut. Straight input of comment.cut. (./comment.cut) Processing 'istruzioni' comment.
@@ -1703,6 +1766,7 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-02>
  ***********
 Package rerunfilecheck Info: File `amain.out' has not changed.
+<<<<<<< HEAD
 (rerunfilecheck)             Checksum: 6F5041824654960E1ED067F05CDC7FC1;19738.
  ) 
 Here is how much of TeX's memory you used:
@@ -1720,4 +1784,23 @@ PDF statistics:
  989 compressed objects within 10 object streams
  233 named destinations out of 1000 (max. 500000)
  59834 words of extra memory for PDF output out of 61914 (max. 10000000)
+=======
+(rerunfilecheck)             Checksum: 572A0F7DCEF2383D621D518874246782;18632.
+ ) 
+Here is how much of TeX's memory you used:
+ 38398 strings out of 473190
+ 789455 string characters out of 5715800
+ 1207320 words of memory out of 5000000
+ 60566 multiletter control sequences out of 15000+600000
+ 649771 words of font info for 185 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 98i,13n,101p,1124b,1274s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on amain.pdf (47 pages, 986767 bytes).
+PDF statistics:
+ 955 PDF objects out of 1000 (max. 8388607)
+ 827 compressed objects within 9 object streams
+ 182 named destinations out of 1000 (max. 500000)
+ 53668 words of extra memory for PDF output out of 61914 (max. 10000000)
+>>>>>>> 60021c2 (Descrizione dashboard dove)
 

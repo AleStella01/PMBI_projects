@@ -11,7 +11,7 @@
 % ---------------------------------------------------------------------
 % 1. METADATI -- DA PERSONALIZZARE
 % ---------------------------------------------------------------------
-\newcommand{\titolo}{Business Intelligence applicata ai dati xxx: analisi con Qlik, Tableau e Power~BI}
+\newcommand{\titolo}{Business Intelligence applicata ai dati della Regione Puglia}
 \newcommand{\titolocorto}{Business Intelligence: Qlik, Tableau e Power BI}
 \newcommand{\sottotitolo}{Progetto del corso di Project Management e Business Intelligence}
 \newcommand{\istituzione}{Universit\`a Politecnica delle Marche}
@@ -489,21 +489,13 @@ Il dataset è pubblicato dalla Regione Puglia e l'ente autore del dataset è la 
     \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
     \midrule
     Data & Temporale & Data e ora & Contiene l'indicazione della data in cui si è verificato l'incendio \\
-    \midrule
     Comune & Testo & \dots & Contiene l'indicazione del comune in cui si è verificato l'incendio \\
-    \midrule
     Località & Testo & \dots & Contiene l'indicazione della località relativa al comune in cui si è verificato l'incendio \\
-    \midrule
     Lat & Geografico & \dots & Contiene l'indicazione della latitudine del punto in cui si è verificato l'incendio \\
-    \midrule
     Long & Geografico & \dots & Contiene l'indicazione della longitudine del punto in cui si è verificato l'incendio \\
-    \midrule
     Tipologia & Testo & \dots & Contiene l'indicazione della tipologia di incendio (ad esempio: incendio di macchia, di canneto, di bosco, \dots) \\
-    \midrule
     Codice col & Testo & \dots & Contiene l'indicazione del codice colore relativo alla gravità dell'incendio (Giallo, Arancione, Rosso)\\
-    \midrule
     Prov & Testo & \dots & Contiene l'indicazione della provincia in cui si è verificato l'incendio \\
-    \midrule
     Anno & Numero & Anno & Contiene l'indicazione dell'anno in cui si è verificato l'incendio \\
     \bottomrule
   \end{tabularx}
@@ -525,12 +517,6 @@ Per risolvere i problemi relativi alle posizioni geografiche, è stata necessari
 
 \subsection{Integrazione dei dataset}
 \label{sec:integrazione}
-\begin{istruzioni}
-Spiegare come i dataset si collegano tra loro: chiavi comuni (ad esempio
-comune o provincia e data), eventuale aggregazione a una granularit\`a comune,
-problemi di corrispondenza. Inserire uno schema del modello dei dati come
-figura, valido per tutti e tre gli strumenti.
-\end{istruzioni}
 
 Il dataset \textit{Eventi incendi 2017 - 2024} e le analisi fatte su di esso, tramite lo strumento \qlik, hanno riguardato esclusivamente l'unica tabella presente nel dataset, per cui non è stata necessaria alcuna integrazione con altri dataset.
 
@@ -1257,25 +1243,35 @@ individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
 per i passaggi significativi.
 \end{istruzioni}
 
-\section{Dashboard 2: [titolo]}
+\section{Dashboard 2: Dove si verificano gli incendi?}
 \label{sec:qlik-dash2}
-\begin{istruzioni}
-Stessa struttura della Dashboard 1.
-\end{istruzioni}
 
 \subsection{Scopo e domande}
-\begin{istruzioni}
-Indicare quale decisione o domanda supporta la dashboard, a quali domande della
-Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
-\end{istruzioni}
+
+La presente dashboard ha lo scopo di analizzare la distribuzione geografica degli incendi sul territorio, per individuare quali sono le province e i comuni maggiormente colpiti dagli incendi. 
+L'indicatore principale presente nella dashboard è il numero di incendi, che viene visualizzato tramite indicatore KPI e di cui viene analizzato l'andamento temporale negli anni, nei mesi, nelle Province e nei Comuni.
 
 \subsection{Visualizzazioni e scelte progettuali}
-\begin{istruzioni}
-Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
-dimensioni e le misure usate e i filtri disponibili. Segnalare gli elementi principali riutilizzati tra i fogli (dimensioni e misure).
-\end{istruzioni}
 
-\screenshot{figure/qlik_dashboard_2.png}{Dashboard 2 in \qlik: [titolo].}{fig:qlik-dash2}
+La dashboard è riportata in figura \ref{fig:qlik-dove} e contiene le seguenti visualizzazioni:
+\begin{itemize}
+  \item KPI con il numero totale di incendi, che permette di avere una visione d'insieme del fenomeno;
+  \item Grafico a barre con il numero di incendi raggruppati per Comune, che permette di individuare i primi 10 Comuni maggiormente colpiti dagli incendi;
+  \item Filtro per selezionare la Provincia d'interesse;
+  \item Cartina geografica che illustra la distribuzione degli incendi sulle varie Province. Selezionando la Provincia dall'apposito filtro, la cartina illustra la distribuzione degli incendi sui vari Comuni della Provincia selezionata:
+  \item Grafico a linee per visualizzare l'andamento temporale degli incendi negli anni;
+  \item Grafico a linee per visualizzare l'andamento temporale degli incendi nei mesi.
+\end{itemize}
+
+Sulla cartina geografica e sul grafico a barre, viene utilizzato un gradiente di colori per individuare con più facilità le aree maggiormente colpite dagli incendi.
+
+\screenshot{figure/dove-general.pdf}{Dashboard 2 in \qlik: Dove si verificano gli incendi?}{fig:qlik-dove}
+
+All'interno di questa dashboard viene utilizzata una sola misura, chiamata \textit{Incendi totali}, che viene calcolata tramite il conteggio del numero di comuni presenti nella specifica colonna, come riportato in figura \ref{fig:qlik-n_incendi}
+
+\screenshot{figure/n_incendi.png}{Misura per il conteggio del numero degli incendi}{fig:qlik-n_incendi}
+
+Sui vari grafici, andando a selezionare un determinato Comune, un determinato anno o mese oppure una determinata Provincia, la dashboard viene filtrata in maniera automatica visualizzando i dati relativi.
 
 \subsection{Analisi descrittiva e diagnostica}
 \begin{istruzioni}
@@ -1284,6 +1280,10 @@ Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
 individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
 per i passaggi significativi.
 \end{istruzioni}
+
+\begin{criticita}
+  Benché i dati a disposizione non consentano di trarre conclusioni definitive sulle cause degli incendi, non si esclude che la causa principale possa essere il fattore umano, in quanto i periodi di maggiore incidenza degli incendi coincidono con una maggiore presenza di persone sul territorio e le aree maggiormente colpite sono lungo i litorali costieri, che in quei periodi presentano il maggior afflusso di persone.
+\end{criticita}
 
 \section{Dashboard 3: [titolo]}
 \label{sec:qlik-dash3}
