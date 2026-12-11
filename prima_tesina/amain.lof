@@ -3,32 +3,34 @@
 \contentsline {figure}{\numberline {1}{\ignorespaces Esempio di segnaposto: quando il file esiste, l'immagine viene inserita al suo posto.}}{ii}{figure.caption.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Correzione della provincia BAT su \textcolor {qlik}{\textbf {Qlik}}\xspace }}{4}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Problema geolocalizzazione dell'Area Metropolitana di Bari}}{5}{figure.caption.10}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Modello dei dati in \textcolor {qlik}{\textbf {Qlik}}\xspace .}}{27}{figure.caption.42}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Correzione della provincia BAT su \textcolor {qlik}{\textbf {Qlik}}\xspace }}{27}{figure.caption.42}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Panoramica dell'applicazione in \textcolor {qlik}{\textbf {Qlik}}\xspace .}}{28}{figure.caption.43}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Dashboard 1 in \textcolor {qlik}{\textbf {Qlik}}\xspace : [titolo].}}{29}{figure.caption.44}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Dashboard 2 in \textcolor {qlik}{\textbf {Qlik}}\xspace : Dove si verificano gli incendi?}}{30}{figure.caption.45}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces Misura per il conteggio del numero degli incendi}}{31}{figure.caption.46}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Dashboard 3 in \textcolor {qlik}{\textbf {Qlik}}\xspace : [titolo].}}{32}{figure.caption.47}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Origine dati e relazioni in \textcolor {tableau}{\textbf {Tableau}}\xspace .}}{36}{figure.caption.48}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {8.1}{\ignorespaces Panoramica delle dashboard in \textcolor {tableau}{\textbf {Tableau}}\xspace .}}{37}{figure.caption.49}%
-\contentsline {figure}{\numberline {8.2}{\ignorespaces Dashboard 1 in \textcolor {tableau}{\textbf {Tableau}}\xspace : [titolo].}}{38}{figure.caption.50}%
-\contentsline {figure}{\numberline {8.3}{\ignorespaces Dashboard 2 in \textcolor {tableau}{\textbf {Tableau}}\xspace : [titolo].}}{39}{figure.caption.51}%
-\contentsline {figure}{\numberline {8.4}{\ignorespaces Dashboard 3 in \textcolor {tableau}{\textbf {Tableau}}\xspace : [titolo].}}{40}{figure.caption.52}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Dashboard 1 in \textcolor {qlik}{\textbf {Qlik}}\xspace : [titolo].}}{29}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Dashboard 2 in \textcolor {qlik}{\textbf {Qlik}}\xspace : Dove si verificano gli incendi?}}{30}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Misura per il conteggio del numero degli incendi}}{30}{figure.caption.45}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Visualizzazione dell'applicazione del filtro alla Provincia di Foggia}}{31}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Visualizzazione dell'applicazione del filtro alla Provincia di Lecce}}{32}{figure.caption.47}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Visualizzazione dell'applicazione del filtro alla Provincia di Taranto}}{33}{figure.caption.48}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Dashboard 3 in \textcolor {qlik}{\textbf {Qlik}}\xspace : [titolo].}}{34}{figure.caption.49}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {10.1}{\ignorespaces Vista modello dei dati in \textcolor {powerbi}{\textbf {Power~BI}}\xspace .}}{44}{figure.caption.53}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Origine dati e relazioni in \textcolor {tableau}{\textbf {Tableau}}\xspace .}}{38}{figure.caption.50}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {11.1}{\ignorespaces Panoramica del report in \textcolor {powerbi}{\textbf {Power~BI}}\xspace .}}{45}{figure.caption.54}%
-\contentsline {figure}{\numberline {11.2}{\ignorespaces Dashboard 1 in \textcolor {powerbi}{\textbf {Power~BI}}\xspace : [titolo].}}{46}{figure.caption.55}%
-\contentsline {figure}{\numberline {11.3}{\ignorespaces Dashboard 2 in \textcolor {powerbi}{\textbf {Power~BI}}\xspace : [titolo].}}{47}{figure.caption.56}%
-\contentsline {figure}{\numberline {11.4}{\ignorespaces Dashboard 3 in \textcolor {powerbi}{\textbf {Power~BI}}\xspace : [titolo].}}{48}{figure.caption.57}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Panoramica delle dashboard in \textcolor {tableau}{\textbf {Tableau}}\xspace .}}{39}{figure.caption.51}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Dashboard 1 in \textcolor {tableau}{\textbf {Tableau}}\xspace : [titolo].}}{40}{figure.caption.52}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Dashboard 2 in \textcolor {tableau}{\textbf {Tableau}}\xspace : [titolo].}}{41}{figure.caption.53}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Dashboard 3 in \textcolor {tableau}{\textbf {Tableau}}\xspace : [titolo].}}{42}{figure.caption.54}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces Vista modello dei dati in \textcolor {powerbi}{\textbf {Power~BI}}\xspace .}}{46}{figure.caption.55}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {11.1}{\ignorespaces Panoramica del report in \textcolor {powerbi}{\textbf {Power~BI}}\xspace .}}{47}{figure.caption.56}%
+\contentsline {figure}{\numberline {11.2}{\ignorespaces Dashboard 1 in \textcolor {powerbi}{\textbf {Power~BI}}\xspace : [titolo].}}{48}{figure.caption.57}%
+\contentsline {figure}{\numberline {11.3}{\ignorespaces Dashboard 2 in \textcolor {powerbi}{\textbf {Power~BI}}\xspace : [titolo].}}{49}{figure.caption.58}%
+\contentsline {figure}{\numberline {11.4}{\ignorespaces Dashboard 3 in \textcolor {powerbi}{\textbf {Power~BI}}\xspace : [titolo].}}{50}{figure.caption.59}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

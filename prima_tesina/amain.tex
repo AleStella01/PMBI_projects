@@ -22,7 +22,7 @@
 \newcommand{\autoreB}{Alessandro Stella}
 \newcommand{\matricolaB}{matricola 1137420}
 \newcommand{\autoreC}{Israa Zitouni}
-\newcommand{\matricolaC}{matricola 0000000}
+\newcommand{\matricolaC}{matricola 1140205}
 \newcommand{\docente}{Prof.\ Domenico Ursino}
 \newcommand{\assistente}{Dott.ssa\ Federica Parlapiano}
 \newcommand{\annoaccademico}{2026/2027}
@@ -505,13 +505,11 @@ Il dataset è pubblicato dalla Regione Puglia e l'ente autore del dataset è la 
 Sono stati riscontrati alcuni problemi di qualità dei dati e sono state necessarie alcune operazioni di preparazione dei dati per garantire l'accuratezza e la coerenza dell'analisi. In particolare, sono stati identificati i seguenti problemi:
 \begin{itemize}
     \item Provincia BAT: all'interno del dataset, la provincia di Barletta-Andria-Trani viene indicata come BAT;
-    \item Provincia Bari: lo strumento \qlik, senza apposita indicazione, colloca la provincia di Bari in Somalia, a causa di un'omonimia;
+    \item Provincia Bari: lo strumento \qlik, senza apposita indicazione, colloca la provincia di Bari in Somalia, a causa di un'omonimia, come dimostrato in figura \ref{fig:errore_bari};
     \item Posizione dei Comuni: in alcuni casi, lo strumento \qlik, nonostante l'indicazione di latitudine e longitudine, collocava i Comuni in maniera errata;
 \end{itemize}
 
-Per risolvere il problema relativo alla provincia BAT, è stato necessario sostituire all'interno del dataset la sigla BAT con la dicitura "Barletta-Andria-Trani", come mostrato in figura \ref{fig:correzione_bat}. In questo modo, lo strumento \qlik è stato in grado di riconoscere la posizione geografica corretta della Provincia. 
-
-\screenshot{figure/correzione_bat.png}{Correzione della provincia BAT su \qlik}{fig:correzione_bat}
+\screenshot{figure/errore_bari.pdf}{Problema geolocalizzazione dell'Area Metropolitana di Bari}{fig:errore_bari}
 
 Per risolvere i problemi relativi alle posizioni geografiche, è stata necessario importare il tipo di posizione relativo alle Province come "Area amministrativa (livello 2)" e per i Comuni come "Area amministrativa (livello 3)". In questo modo, lo strumento \qlik è stato in grado di collocare correttamente le province e i comuni sulla mappa.
 
@@ -1163,54 +1161,35 @@ usati nel confronto del Capitolo~\ref{cap:conclusioni}.
 \label{cap:qlik-dati}
 \redattoda{\autoreA, \autoreB\ e \autoreC}
 
-\begin{istruzioni}
-Descrivere come i dati sono stati portati dentro \qlik e organizzati. Non
-ripetere le descrizioni dei dataset del Capitolo~\ref{cap:dataset}.
-\end{istruzioni}
+\qlik è stato utilizzato per effettuare le analisi sul dataset \textit{Eventi incendi}. 
+Come dichiarato nel capitolo \ref{cap:dataset}, il dataset è costituito da una sola tabella contenente l'elenco degli incendi verificatisi nel lasso di tempo compreso tra il 2017 e il 2024 e viene fornito in formato CSV. 
+
+Per quest'analisi, in particolare, viene utilizzato \textbf{Qlik Sense}, piattaforma per la "\textit{Self-service Analytics}", che permette all'utente finale di esplorare i dati, con i quali può creare report personalizzati e dashboard dinamiche. 
 
 \section{Connessione e caricamento}
-\begin{istruzioni}
-Indicare quale prodotto e versione avete usato (ad esempio Qlik Sense), come
-sono stati caricati i file (editor di caricamento dati o gestore dati) e quali
-problemi sono emersi. Lo script di caricamento va nell'Appendice~\ref{app:script}.
-\end{istruzioni}
+Il caricamento dei dati su \textbf{Qlik Sense} è avvenuto tramite la funzione \textit{File e altre sorgenti}, che consente il caricamento dei dati direttamente dal PC. 
+In questo caso, essendo il dataset composto da un unico file e un'unica tabella, non è stato necessario ricorrere alla \textit{Gestione Dati} per il collegamento delle tabelle. 
 
 \section{Trasformazioni}
-\begin{istruzioni}
-Descrivere le trasformazioni fatte nello script (pulizia, calcolo di campi,
-calendario). Mostrare un breve estratto di script solo se serve a capire una
-scelta.
-\end{istruzioni}
+Come detto nel capitolo \ref{cap:dataset}, è stato necessario dover effettuare una trasformazione dei dati nella colla \textit{Provicia} per fare in modo che la Provincia "BAT" possa risultare come "Barletta-Andria-Trani", ome mostrato in figura \ref{fig:correzione_bat}. In questo modo, lo strumento \qlik è stato in grado di riconoscere la posizione geografica corretta della Provincia. 
 
-\section{Modello dei dati}
-\begin{istruzioni}
-\qlik associa le tabelle tramite i campi con lo stesso nome: spiegare quali
-campi collegano i dataset e come avete evitato chiavi sintetiche e riferimenti
-circolari. Inserire una schermata del visualizzatore del modello dati.
-\end{istruzioni}
+\screenshot{figure/correzione_bat.png}{Correzione della provincia BAT su \qlik}{fig:correzione_bat}
 
-\screenshot{figure/qlik_modello_dati.png}{Modello dei dati in \qlik.}{fig:qlik-modello}
 
 % ---------------------------------------------------------------------
 \chapter{Qlik: dashboard e visualizzazioni}
 \label{cap:qlik-dashboard}
 \redattoda{\autoreA, \autoreB\ e \autoreC}
 
-\begin{istruzioni}
-Il capitolo presenta le tre dashboard realizzate con \qlik. Prima la struttura
-generale, poi una sezione per ciascuna dashboard con screenshot, scopo, domande
-e analisi. Collegare ogni dashboard alle domande della Tabella~\ref{tab:domande}
-e alle dashboard previste nella Sezione~\ref{sec:dashboard}.
-\end{istruzioni}
-
 \section{Struttura generale}
-\begin{istruzioni}
-Descrivere i fogli dell'app (uno per dashboard, pi\`u un'eventuale pagina iniziale), la logica di navigazione tra le tre dashboard e le scelte
-grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
-come figura.
-\end{istruzioni}
+In quest'analisi si prova a rispondere a 3 domande:
+\begin{enumerate}
+  \item Quando si verificano gli incendi?
+  \item Dove si verificano gli incendi?
+  \item Di che tipo sono gli incendi che si verificano?
+\end{enumerate}
 
-\screenshot{figure/qlik_panoramica.png}{Panoramica dell'applicazione in \qlik.}{fig:qlik-panoramica}
+Lo scopo che ci si pone è quello di arrivare ad individuare eventuali cause per arrivare a limitare il numero degli incendi o, per lo meno, limitarne gravità e impatto. 
 
 \section{Dashboard 1: [titolo]}
 \label{sec:qlik-dash1}
@@ -1222,10 +1201,7 @@ Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli stru
 \end{istruzioni}
 
 \subsection{Scopo e domande}
-\begin{istruzioni}
-Indicare quale decisione o domanda supporta la dashboard, a quali domande della
-Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
-\end{istruzioni}
+
 
 \subsection{Visualizzazioni e scelte progettuali}
 \begin{istruzioni}
@@ -1280,6 +1256,25 @@ Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
 individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
 per i passaggi significativi.
 \end{istruzioni}
+
+Lavorando con i filtri, si riesce ad osservare che la Provincia che, nel lasso di tempo osservato, ha bruciato di più è la Provincia di Foggia, come illustrato in figura \ref{fig:qlik-foggia}.
+
+\screenshot{figure/dove-foggia.pdf}{Visualizzazione dell'applicazione del filtro alla Provincia di Foggia}{fig:qlik-foggia}
+
+La Provincia di Lecce che, come riportato in figura \ref{fig:qlik-fig:qlik-dove}, presenta il Comune che ha bruciato di più nell'intera Regione, è la seconda per numero d'incendi. 
+Essendo la Provincia che si trova tra due mari, risulta più evidente osservare che le zone più colpite sono quelle dei litorali costieri. Inoltre, l'andamento mensile generale delle Province dimostra una distribuzione degli incendi tra i mesi di giugno e settembre. 
+Unendo queste due osservazioni, si potrebbero individuare due possibili cause:
+
+\begin{enumerate}
+  \item Le temperature elevate: i mesi tra giugno e settembre sono quelli in cui le temperature sono più elevate e i litorali costieri sono più esposti all'aumento delle temperature;
+  \item Fattore umano: tra i mesi di giugno e settembre la Regione Puglia registra un notevole aumento delle presenze sul territorio e i litorali costieri sono quelli che ne risentono maggiormente.
+\end{enumerate}
+
+\screenshot{figure/dove-lecce.pdf}{Visualizzazione dell'applicazione del filtro alla Provincia di Lecce}{fig:qlik-foggia}
+
+La Provincia di Taranto risulta essere la terza Provincia per numero d'incendi. Come riportato in figura \ref{fig:qlik-taranto}, anche in questo caso si può vedere che i litorali costieri risultano essere quelli maggiormente colpiti, ma un'altra possibile causa, in questo contesto, può anche essere considerata la preseza dell'acciaieria
+
+\screenshot{figure/dove-taranto.pdf}{Visualizzazione dell'applicazione del filtro alla Provincia di Taranto}{fig:qlik-taranto}
 
 \begin{criticita}
   Benché i dati a disposizione non consentano di trarre conclusioni definitive sulle cause degli incendi, non si esclude che la causa principale possa essere il fattore umano, in quanto i periodi di maggiore incidenza degli incendi coincidono con una maggiore presenza di persone sul territorio e le aree maggiormente colpite sono lungo i litorali costieri, che in quei periodi presentano il maggior afflusso di persone.
