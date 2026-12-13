@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.2.28)  11 DEC 2026 13:23
+=======
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  9 DEC 2026 20:49
+>>>>>>> Stashed changes
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1828,6 +1832,7 @@ Package rerunfilecheck Info: File `amain.out' has not changed.
 (rerunfilecheck)             Checksum: 4BC36CA83363EC9011DCA2C5CD77CF35;19732.
  ) 
 Here is how much of TeX's memory you used:
+<<<<<<< Updated upstream
  38818 strings out of 473190
  796542 string characters out of 5715800
  1268083 words of memory out of 5000000
@@ -1842,4 +1847,20 @@ PDF statistics:
  1025 compressed objects within 11 object streams
  242 named destinations out of 1000 (max. 500000)
  59856 words of extra memory for PDF output out of 61914 (max. 10000000)
+=======
+ 39656 strings out of 466879
+ 820081 string characters out of 5405524
+ 1292302 words of memory out of 5000000
+ 67958 multiletter control sequences out of 15000+600000
+ 732634 words of font info for 240 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 106i,12n,108p,1537b,1338s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb>
+Output written on amain.pdf (64 pages, 422029 bytes).
+PDF statistics:
+ 1119 PDF objects out of 1200 (max. 8388607)
+ 986 compressed objects within 10 object streams
+ 233 named destinations out of 1000 (max. 500000)
+ 57786 words of extra memory for PDF output out of 61914 (max. 10000000)
+>>>>>>> Stashed changes
 

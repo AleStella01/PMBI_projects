@@ -516,6 +516,14 @@ OUTPUT comment.cut
 INPUT ./comment.cut
 INPUT ./comment.cut
 INPUT comment.cut
+<<<<<<< Updated upstream
+=======
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc
+INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr9.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri9.tfm
+>>>>>>> Stashed changes
 OUTPUT comment.cut
 INPUT ./comment.cut
 INPUT ./comment.cut
@@ -765,6 +773,7 @@ INPUT comment.cut
 INPUT amain.aux
 INPUT ./amain.out
 INPUT ./amain.out
+<<<<<<< Updated upstream
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb
@@ -780,3 +789,19 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy7.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt10.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb
+=======
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri9.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb
+>>>>>>> Stashed changes
