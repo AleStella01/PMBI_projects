@@ -1094,6 +1094,92 @@ Tra le principali operazioni di preparazione dei dati effettuate, si segnalano l
 In aggiunta, i valori nulli all'interno delle tavole sono indicati mediante il simbolo \textit{...}, per cui è stato necessario sostituire tali valori con \textit{null} per consentire una corretta gestione dei dati da parte di \textit{PowerBI}.
 Nel caso di righe in cui la presenza dei valori nulli era eccessiva, tali righe sono state eliminate per evitare di introdurre errori nelle analisi successive.
 
+\section{Il dataset Rifiuti urbani in Puglia (serie regionale)}
+\subsection{Fonti e perimetro}
+Il file \texttt{rsu\_puglia.xlsx} contiene \num{20} record e \num{6} variabili: un record per anno, dal 2007 al 2026, per l'intera Regione. La granularità temporale è annuale, quella territoriale regionale. Il 2026 è parziale (gennaio--maggio). Ente, indirizzo e licenza: \dots
+
+\subsection{Dizionario delle variabili}
+I pesi sono interpretati come chilogrammi (unità non indicata nel file) e convertiti in tonnellate nel testo.
+
+\begin{table}[htbp]\centering
+\caption{Variabili del dataset regionale.}\label{tab:dz_regione}
+\begin{tabularx}{\textwidth}{llX}\toprule
+Variabile & Tipo & Descrizione\\ \midrule
+\texttt{anno} & Intero & Anno di riferimento\\
+\texttt{tot\_diff\_anno} & Decimale & Rifiuti raccolti in modo differenziato (kg)\\
+\texttt{tot\_indiff\_anno} & Decimale & Rifiuti indifferenziati (kg)\\
+\texttt{tot\_rsu\_anno} & Decimale & Rifiuti urbani totali (kg)\\
+\texttt{tot\_scarti\_anno} & Decimale & Scarti (kg)\\
+\texttt{tot\_percent\_diff\_anno} & Decimale & Percentuale di raccolta differenziata\\ \bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Qualità e preparazione dei dati}
+Non risultano valori nulli né duplicati. Il 2007 è anomalo (\SI{95.44}{\percent} di differenziata, contro \SI{12.35}{\percent} nel 2008) e il 2026 è incompleto: entrambi vanno esclusi dai confronti. In alcuni anni differenziata e indifferenziata non sommano esattamente al totale.
+
+\section{Il dataset Rifiuti per provincia}
+\subsection{Fonti e perimetro}
+Il file \texttt{rifiuti\_x\_tipologia.xlsx} contiene \num{127} record e \num{7} variabili, per le sei province, con anni dal 2006 al 2026. Ente, indirizzo e licenza: \dots
+
+\subsection{Dizionario delle variabili}
+\begin{table}[htbp]\centering
+\caption{Variabili del dataset provinciale.}\label{tab:dz_prov}
+\begin{tabularx}{\textwidth}{llX}\toprule
+Variabile & Tipo & Descrizione\\ \midrule
+\texttt{anno} & Intero & Anno di riferimento\\
+\texttt{provincia} & Geografico & Provincia\\
+\texttt{tot\_diff} & Decimale & Raccolta differenziata (kg)\\
+\texttt{tot\_indiff} & Decimale & Raccolta indifferenziata (kg)\\
+\texttt{tot\_rsu} & Decimale & Rifiuti urbani totali (kg)\\
+\texttt{tot\_scarti} & Decimale & Scarti (kg)\\
+\texttt{tot\_percent\_diff\_anno} & Decimale & Percentuale di raccolta differenziata\\ \bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Qualità e preparazione dei dati}
+È presente un record con anno 2050 (Foggia, valori nulli a zero), da escludere. La somma delle province non coincide sempre con la serie regionale: nel 2025 è di \num{1613909} t contro \num{1554529} t.
+
+\section{Il dataset Raccolta differenziata per frazione}
+\subsection{Fonti e perimetro}
+Il file \texttt{rsu\_diff\_x\_gruppi.xlsx} contiene \num{46} record e \num{25} variabili, dal 2010 al 2022 (manca il 2013). Tutte le sei province sono presenti solo dal 2020. Ente, indirizzo e licenza: \dots
+
+\subsection{Dizionario delle variabili}
+\begin{table}[htbp]\centering
+\caption{Variabili del dataset per frazione.}\label{tab:dz_frazioni}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.42\textwidth}lX}\toprule
+Variabile & Tipo & Descrizione\\ \midrule
+\texttt{denominazione} & Geografico & Provincia\\
+\texttt{cod\_provincia} & Intero & Codice della provincia\\
+\texttt{anno} & Intero & Anno di riferimento\\
+\texttt{tot\_diff} & Decimale & Totale differenziato (kg)\\
+organica, giardini, carta, vetro, plastica, legno, metallo, tessili & Decimale & Peso per frazione (kg)\\
+beni durevoli, multimateriale, farmaci, contenitori T/FC, accumulatori & Decimale & Peso per frazione (kg)\\
+vernici, oli vegetali e minerali, pneumatici & Decimale & Peso per frazione (kg)\\
+urbani misti, ingombranti a recupero, inerti, altro & Decimale & Peso per frazione (kg)\\ \bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Qualità e preparazione dei dati}
+Vi sono valori mancanti in quattro frazioni (contenitori T/FC, vernici, oli minerali, urbani misti) e la somma delle frazioni non sempre coincide con \texttt{tot\_diff}. Il 2022 appare parziale: il totale è di circa \num{299753} t, contro \num{1058008} t nella serie regionale.
+
+\section{Il dataset Elenco degli impianti}
+\subsection{Fonti e perimetro}
+Il file \texttt{elenco\_impianti.csv} contiene \num{6307} record e \num{4} variabili, relativi a impianti delle sei province. Non contiene una dimensione temporale. Ente, indirizzo e licenza: \dots
+
+\subsection{Dizionario delle variabili}
+\begin{table}[htbp]\centering
+\caption{Variabili del dataset degli impianti.}\label{tab:dz_impianti}
+\begin{tabularx}{\textwidth}{llX}\toprule
+Variabile & Tipo & Descrizione\\ \midrule
+\texttt{impianto} & Testo & Denominazione dell'impianto\\
+\texttt{comune\_ubicazione} & Geografico & Comune\\
+\texttt{provincia\_ubicazione} & Geografico & Provincia\\
+\texttt{rifiuto\_trattato} & Testo & Codice e descrizione del rifiuto\\ \bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Qualità e preparazione dei dati}
+Eliminando gli spazi iniziali e finali emergono \num{1161} righe duplicate; ne restano \num{5146} distinte, con \num{849} denominazioni di impianto, \num{154} comuni e \num{278} voci di rifiuto. Alcune ubicazioni sono da verificare (ad esempio un impianto denominato \emph{Bari Est} associato a Ostuni).
+
+\section{Integrazione dei dataset}
+I dataset condividono la provincia e, tranne l'elenco degli impianti, l'anno. Poiché il livello di dettaglio è diverso, è opportuno collegarli con relazioni, evitando join che duplicherebbero le misure. L'elenco degli impianti non è usato nella dashboard. La classifica dei comuni e l'andamento mensile richiedono inoltre una fonte a livello comunale e mensile: \dots
+
 % ---------------------------------------------------------------------
 \chapter{Metodo di analisi comune}
 \label{cap:metodo}
@@ -1381,9 +1467,12 @@ grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
 come figura.
 \end{istruzioni}
 
+L'analisi presentata consiste in una dashboard, \emph{Rifiuti urbani in Puglia (2008--2025)}, che procede dal generale al particolare: indicatori sintetici, evoluzione temporale, territorio, composizione e stagionalità.
+
+
 \screenshot{figure/tableau_panoramica.png}{Panoramica delle dashboard in \tableau.}{fig:tableau-panoramica}
 
-\section{Dashboard 1: [titolo]}
+\section{Dashboard 1: Rifiuti urbani in Puglia (2008--2025)}
 \label{sec:tableau-dash1}
 \begin{istruzioni}
 Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
@@ -1398,13 +1487,29 @@ Indicare quale decisione o domanda supporta la dashboard, a quali domande della
 Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
 \end{istruzioni}
 
+La dashboard supporta il monitoraggio della gestione dei rifiuti urbani ed è rivolta ad amministratori e tecnici. Risponde alle domande: quanti rifiuti si producono? Come è cambiata la raccolta differenziata? Quali territori sono più virtuosi? Di che cosa si compone la raccolta? Esiste una stagionalità?
+
+
 \subsection{Visualizzazioni e scelte progettuali}
 \begin{istruzioni}
 Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
 dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
 \end{istruzioni}
 
-\screenshot{figure/tableau_dashboard_1.png}{Dashboard 1 in \tableau: [titolo].}{fig:tableau-dash1}
+\begin{itemize}
+  \item Tre KPI per il 2025: rifiuti urbani totali, tasso di raccolta differenziata e rifiuti non differenziati.
+  \item Grafico a linee del tasso di raccolta differenziata dal 2008 al 2025, con etichette dei valori.
+  \item Grafico a linee delle tonnellate differenziate (blu) e indifferenziate (arancione).
+  \item Mappa per provincia nel 2025: il colore va dal rosso (tasso più basso) al blu (tasso più alto).
+  \item Barre orizzontali ordinate per i dieci comuni con il tasso più alto nel 2025.
+  \item Barre impilate per frazione e provincia nel 2022.
+  \item Linee mensili dei rifiuti urbani, una per anno dal 2022 al 2025.
+\end{itemize}
+
+
+% TODO: rifare gli screenshot dopo aver filtrato i tre KPI sul 2025
+\screenshot{figure/tableau_dashboard_1.png}{Dashboard 1 in \tableau: indicatori ed evoluzione.}{fig:tableau-dash1}
+\screenshot{figure/tableau_dashboard_1b.png}{Dashboard 1 in \tableau: territorio, composizione e stagionalità.}{fig:tableau-dash1b}
 
 \subsection{Analisi descrittiva e diagnostica}
 \begin{istruzioni}
@@ -1413,6 +1518,23 @@ Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
 individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
 per i passaggi significativi.
 \end{istruzioni}
+
+\begin{evidenza}
+Nel 2025 la Puglia ha prodotto \num{1554529} t di rifiuti urbani, con il \SI{62.02}{\percent} di raccolta differenziata e \num{588807} t di indifferenziato.
+\end{evidenza}
+
+\paragraph{Evoluzione.} Il tasso sale da \SI{12.35}{\percent} nel 2008 a \SI{62.02}{\percent} nel 2025 ($+49{,}67$ punti). Nello stesso periodo il totale diminuisce del \SI{25.3}{\percent}, l'indifferenziato del \SI{67.7}{\percent}, mentre la differenziata cresce di circa \num{3.8} volte. Rispetto al 2024 il totale cala del \SI{6.8}{\percent} e il tasso cresce di \num{0.72} punti: la crescita è più lenta che in passato.
+
+\paragraph{Territorio.} Nel 2025 i tassi provinciali sono: Barletta-Andria-Trani \SI{71.12}{\percent}, Bari \SI{66.24}{\percent}, Lecce \SI{65.03}{\percent}, Brindisi \SI{62.41}{\percent}, Taranto \SI{53.15}{\percent} e Foggia \SI{48.08}{\percent}. Tra i comuni primeggiano Leporano (\SI{92.1}{\percent}) e Sammichele di Bari (\SI{91.9}{\percent}), nettamente sopra Noicattaro (\SI{83.7}{\percent}); il decimo, Bitritto, raggiunge l'\SI{80.6}{\percent}.
+
+\paragraph{Composizione (2022).} Nei dati disponibili prevalgono frazione organica (\SI{37.2}{\percent}), carta (\SI{16.9}{\percent}), multimateriale (\SI{9.7}{\percent}) e vetro (\SI{9.3}{\percent}). Taranto si distingue per il peso degli inerti (circa \num{12900} t).
+
+\paragraph{Stagionalità.} I mesi estivi (luglio e agosto) mostrano i valori più alti e febbraio quelli più bassi o tra i più bassi; la curva del 2025 è quasi sempre inferiore a quelle degli anni precedenti. Il picco estivo potrebbe dipendere dalle presenze turistiche, ipotesi non verificabile con i dati forniti.
+
+\begin{criticita}
+La composizione si ferma al 2022 e sembra coprire solo una parte dell'anno: va letta come ripartizione indicativa, non come totale annuo.
+\end{criticita}
+
 
 \section{Dashboard 2: [titolo]}
 \label{sec:tableau-dash2}
@@ -1480,6 +1602,9 @@ per i passaggi significativi.
 Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \tableau,
 con numeri e rimandi alle figure.
 \end{istruzioni}
+
+La raccolta differenziata è fortemente cresciuta e l'indifferenziato si è ridotto. Restano divari territoriali, con Foggia e Taranto sotto il tasso regionale.
+
 
 \section{Punti di forza e limiti dello strumento}
 \begin{istruzioni}
