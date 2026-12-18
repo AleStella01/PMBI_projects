@@ -1280,33 +1280,54 @@ La Provincia di Taranto risulta essere la terza Provincia per numero d'incendi. 
   Benché i dati a disposizione non consentano di trarre conclusioni definitive sulle cause degli incendi, non si esclude che la causa principale possa essere il fattore umano, in quanto i periodi di maggiore incidenza degli incendi coincidono con una maggiore presenza di persone sul territorio e le aree maggiormente colpite sono lungo i litorali costieri, che in quei periodi presentano il maggior afflusso di persone.
 \end{criticita}
 
-\section{Dashboard 3: [titolo]}
+\section{Analisi 3: Di che tipo sono gli incendi che si verificano?}
 \label{sec:qlik-dash3}
-\begin{istruzioni}
-Stessa struttura della Dashboard 1.
-\end{istruzioni}
+In questa sezione viene descritta l'analisi relativa alla distribuzione degli incendi a livello temporale e geografico sulla base della tipologia di incendio. A tale scopo, 
+sono state realizzate due dashboard: 
+\begin{itemize}
+  \item una dashboard serve ad evidenziare l'andamento nel tempo degli incendi sulla base della tipologia; 
+  \item la seconda dashboard, la distribuzione geografica degli incendi sulla base della tipologia.
+\end{itemize}
 
-\subsection{Scopo e domande}
-\begin{istruzioni}
-Indicare quale decisione o domanda supporta la dashboard, a quali domande della
-Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
-\end{istruzioni}
+\subsection{Dashboard 1}
 
-\subsection{Visualizzazioni e scelte progettuali}
-\begin{istruzioni}
-Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
-dimensioni e le misure usate e i filtri disponibili. Segnalare gli elementi principali riutilizzati tra i fogli (dimensioni e misure).
-\end{istruzioni}
+\subsubsection{Scopo e domande}
+La presente dashboard ha lo scopo di evidenziare la distribuzione degli incendi sulla base della tipologia di incendi. Nel dataset gli incendi possono essere suddivisi sulla base: 
 
-\screenshot{figure/qlik_dashboard_3.png}{Dashboard 3 in \qlik: [titolo].}{fig:qlik-dash3}
+\begin{itemize}
+  \item del codice colore: {rosso, arancione, giallo, verde, bianco}; 
+  \item della zona colpita: {bosco, macchina, canneto}. 
+\end{itemize} 
 
-\subsection{Analisi descrittiva e diagnostica}
-\begin{istruzioni}
-Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
-(analisi descrittiva). Poi descrivere come le selezioni e i filtri incrociati di \qlik permettono di
-individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
-per i passaggi significativi.
-\end{istruzioni}
+Il codice colore indica la gravità degli incendi, con il rosso che indica la gravità massima.
+
+\subsubsection{Visualizzazioni e scelte progettuali}
+La prima dashboard viene riportata in Figura \ref{fig:qlik-dash3-1} e contiene le seguenti visualizzazioni: 
+\begin{itemize}
+  \item La tabella serve per mostrare la media di incendi per mese.
+  \item \textit{Distribuzione per tipologia e gravità}. Il grafico a barre raggruppate mostra per ogni tipologia di incendio \textit{Bosco, Canneto, Macchia} la distribuzione di incendi suddivisi per gravità, ovvero il codice colore \textit{Rosso, Arancione, Giallo, Verde, Bianco}.
+  \item \textit{Distribuzione incendi per tipologia}. Il grafico a torta mostra la distribuzione degli incendi per tipologia \textit{Bosco, Macchia, Canneto}. 
+  \item \textit{Confronto quantità incendi per mese e gravità}. Il grafico combinato mostra la distribuzione degli incendi durante i mesi dell'anno tramite le barre che indicato il numero di incendi in determinato mese. 
+La linea rossa rappresenta l'andamento percentuale degli incendi di codice colore rosso in diversi mesi dell'anno. La linea arancione mostra l'andamento percentuale degli incendi di codice colore arancione nei mesi dell'anno. 
+In tal modo, è possibile confrontare direttamente il quantitativo di incendi in mese e quale sia stata la percentuale di incendi di codice colore più grave (rosso e arancione) maggiormente rilevante per quel mese. 
+Il grafico serve a mettere in evidenza il fenomeno di: \textit{maggiore percentuale di incendi con gravità più elevate durante i mesi dell'anno più caldi}, invece, come è possibile 
+osservare anche grazie ai filtri per anno e provincia, questo fenomeno si osserva principalmente in alcuni anni o per alcune province, invertendo di tendenza in determinati altre situazioni (ad esempio per il 2023; per il 2024; per la provincia di Foggia che ha mostrato un picco di incendi arancioni nei mesi di marzo e gennaio). 
+Il maggior numero di incendi si concentra nei mesi più caldi, come atteso (giugno, luglio, agosto e settembre). 
+\item \textit{Andamento gravità incendi per mese}. Il grafico mostra l'andamento temporale (nei mesi) degli incendi, dove ogni linea rappresenta un codice colore differente.
+\item Filtro per la selezione della tipologia. 
+\item Filtro per la selezione della provincia. 
+\item Filtro per la selezione dell'anno. 
+\end{itemize}
+
+\screenshot{Qlik/dashboardQlik1.png}{Dashboard 1 in \qlik: Distribuzione degli incidenti per tipologia e andamento nel tempo.}{fig:qlik-dash3-1}
+
+Il filtro per tipologia serve per evidenziare qual è il codice colore dominante sulla tipologia di incendio. Il filtro provincia permette di comprendere quale sia la tipologia di incendio maggiore per una determinata provincia e anche il codice colore dominante. 
+Inoltre, il filtro provincia permette di osservare l'andamento nell'anno degli incendi. Il filtro anno permette di osservare il fenomeno degli incendi per tiopologia e codice colore in un determinato anno. 
+
+\subsubsection{Analisi descrittiva e diagnostica}
+
+Tramite il filtro tipologia è possibile osservare che per la tipologia \textit{Bosco} gli incendi che si sono verificati maggiormente sono quelli di codice colore arancione. La concentrazione di incendi di tipo \textit{Bosco} è maggiore durante i mesi estivi. 
+
 
 % ---------------------------------------------------------------------
 \chapter{Qlik: risultati e considerazioni}
