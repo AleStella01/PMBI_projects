@@ -1,0 +1,118 @@
+\chapter{Introduzione e istruzioni per l'uso del modello}
+\label{cap:introduzione}
+
+Questo capitolo descrive come utilizzare il modello della tesina per il corso di
+\textit{\nomecorso}. Il lavoro riguarda l'analisi di serie temporali, il
+forecasting, la classificazione e il clustering. Una volta presa confidenza con la
+struttura, il capitolo va sostituito con l'introduzione vera della tesina.
+
+\section{Struttura del progetto}
+
+Il progetto è organizzato nel modo seguente:
+
+\begin{lstlisting}[numbers=none,language={}]
+tesina/
+|-- main.tex                  % file principale
+|-- capitoli/
+|   `-- 00_introduzione.tex   % questo capitolo
+`-- figure/
+    `-- logo_univpm.png       % logo (facoltativo)
+\end{lstlisting}
+
+\begin{itemize}
+  \item \texttt{main.tex}: contiene preambolo, dati della tesina, frontespizio e
+        inclusione dei capitoli. Non contiene testo dei capitoli.
+  \item \texttt{capitoli/}: un file \texttt{.tex} per ogni capitolo.
+  \item \texttt{figure/}: tutte le immagini (grafici, schemi, screenshot).
+\end{itemize}
+
+\section{Compilazione}
+
+Dalla cartella principale si compila con:
+
+\begin{lstlisting}[numbers=none,language={}]
+pdflatex main.tex
+pdflatex main.tex     % seconda passata per indici e riferimenti
+\end{lstlisting}
+
+oppure, più comodamente, con \texttt{latexmk -pdf main.tex}. Con Overleaf basta
+caricare l'intera cartella e impostare \texttt{main.tex} come documento principale.
+
+\section{Frontespizio}
+
+Il frontespizio si personalizza esclusivamente nella sezione \emph{Dati della
+tesina} di \texttt{main.tex}, modificando i comandi:
+
+\begin{itemize}
+  \item \verb|\titolotesina| e \verb|\sottotitolotesina|: titolo e sottotitolo;
+  \item \verb|\nomecorso| e \verb|\annoaccademico|: corso e anno accademico;
+  \item \verb|\docenteuno| e \verb|\docentedue|: i due docenti del corso;
+  \item \verb|\studenteuno|, \verb|\studentedue|, \verb|\studentetre| con le
+        rispettive matricole \verb|\matricolauno|, \verb|\matricoladue|,
+        \verb|\matricolatre|.
+\end{itemize}
+
+Per inserire il logo dell'università basta salvare l'immagine come
+\texttt{figure/logo\_univpm.png}: viene rilevata automaticamente. Se il file non
+esiste, il frontespizio viene composto senza logo.
+
+\section{Aggiungere un nuovo capitolo}
+
+\begin{enumerate}
+  \item Creare in \texttt{capitoli/} un file, ad esempio
+        \texttt{01\_serie\_temporali.tex}.
+  \item Scrivere come prima riga \verb|\chapter{Titolo del capitolo}|, seguita da
+        un'etichetta \verb|\label{cap:serie_temporali}|.
+  \item Includerlo in \texttt{main.tex}, dopo l'introduzione, con
+        \verb|\input{capitoli/01_serie_temporali}|.
+\end{enumerate}
+
+Si suggerisce di numerare i file in modo che l'ordine alfabetico coincida con
+l'ordine nel documento, e di tenere un capitolo per ciascun tema (serie temporali,
+forecasting, classificazione, clustering) più eventuali capitoli di introduzione
+ai dati e di conclusioni.
+
+\section{Figure, tabelle ed equazioni}
+
+Le immagini vanno copiate in \texttt{figure/} e richiamate senza il percorso,
+perché la cartella è già dichiarata con \verb|\graphicspath|. Il modello offre il
+comando \verb|\figura{nomefile}{didascalia}{etichetta}|:
+
+\begin{lstlisting}[numbers=none,language={}]
+\figura{previsione_arima.png}{Previsione ARIMA a 12 mesi}{arima}
+\end{lstlisting}
+
+Per richiamarla nel testo si usa \verb|\cref{fig:arima}|, che genera
+automaticamente la dicitura corretta. Per figure affiancate si usa l'ambiente
+\texttt{subfigure}; per le tabelle si usano \texttt{booktabs} (\verb|\toprule|,
+\verb|\midrule|, \verb|\bottomrule|) in un ambiente \texttt{table} con didascalia.
+Elenchi delle figure e delle tabelle sono generati automaticamente.
+
+Le equazioni si scrivono con gli ambienti di \texttt{amsmath}, ad esempio:
+
+\begin{equation}
+  \hat{y}_{t+1} = \alpha\, y_t + (1-\alpha)\,\hat{y}_t .
+  \label{eq:exp_smoothing}
+\end{equation}
+
+\section{Codice sorgente}
+
+Per inserire frammenti di codice (Python, R, SQL) si usa l'ambiente
+\texttt{lstlisting}, indicando il linguaggio:
+
+\begin{lstlisting}[language=Python,caption={Esempio di frammento di codice.}]
+import pandas as pd
+serie = pd.read_csv("dati.csv", parse_dates=["data"], index_col="data")
+\end{lstlisting}
+
+\section{Bibliografia}
+
+Per la bibliografia creare un file \texttt{bibliografia.bib}, citare con
+\verb|\cite{chiave}| e togliere i commenti alle righe \verb|\backmatter|,
+\verb|\bibliographystyle| e \verb|\bibliography| in fondo a \texttt{main.tex}.
+
+\section{Lavoro in gruppo}
+
+Con tre persone conviene assegnare un file di capitolo a ciascun membro, così da
+ridurre i conflitti se si usa Git o Overleaf. Le modifiche al preambolo e ai dati
+del frontespizio vanno concordate e fatte da una sola persona.

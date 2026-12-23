@@ -1,0 +1,209 @@
+% =====================================================================
+%  Template tesina - Project Management e Business Intelligence
+%  Serie temporali, forecasting, classificazione e clustering
+%  Compilare con: pdflatex (o latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[a4paper,11pt,twoside,openright]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,inner=3cm,outer=2.5cm,top=3cm,bottom=3cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------------
+%  Percorsi
+% ---------------------------------------------------------------------
+\graphicspath{{figure/}}
+
+% ---------------------------------------------------------------------
+%  DATI DELLA TESINA  -> modificare solo questa sezione
+% ---------------------------------------------------------------------
+\newcommand{\titolotesina}{Titolo della tesina}
+\newcommand{\sottotitolotesina}{Serie temporali, forecasting, classificazione e clustering}
+\newcommand{\nomecorso}{Project Management e Business Intelligence}
+\newcommand{\annoaccademico}{2026/2027}
+
+% Docenti (due)
+\newcommand{\docenteuno}{Prof. Domenico Ursino}
+\newcommand{\docentedue}{Dott.ssa Federica Parlapiano}
+
+% Studenti (tre): nome e matricola
+\newcommand{\studenteuno}{Alessandro Stella}
+\newcommand{\matricolauno}{1137420}
+\newcommand{\studentedue}{Lucrezia Letizia Mulieri}
+\newcommand{\matricoladue}{1140665}
+\newcommand{\studentetre}{Israa Zitouni}
+\newcommand{\matricolatre}{1140205}
+
+% ---------------------------------------------------------------------
+%  Stile
+% ---------------------------------------------------------------------
+\definecolor{univblue}{RGB}{0,51,102}
+\definecolor{univaccent}{RGB}{230,126,34}
+
+% Etichetta arrotondata per le parole chiave del frontespizio
+\newcommand{\chip}[1]{\tikz[baseline=(c.base)]\node[draw=univblue,fill=univblue!8,rounded corners=6pt,inner xsep=7pt,inner ysep=3pt,font=\small] (c) {#1};}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{univblue}}
+  {\chaptertitlename\ \thechapter}{15pt}{\Huge}
+\titleformat{\section}{\normalfont\Large\bfseries\color{univblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\nouppercase{\leftmark}}
+\fancyhead[RO]{\nouppercase{\rightmark}}
+\fancyfoot[LE,RO]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{univblue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  showstringspaces=false
+}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+% Comando di comodo per inserire figure
+% Uso: \figura{nomefile}{didascalia}{etichetta}
+\newcommand{\figura}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}}
+
+\begin{document}
+
+% =====================================================================
+%  FRONTESPIZIO
+% =====================================================================
+\frontmatter
+\begin{titlepage}
+  \centering
+  % Fascia superiore a tutta pagina
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[univblue] (current page.north west) rectangle
+      ([yshift=-4.4cm]current page.north east);
+    \fill[univaccent] ([yshift=-4.4cm]current page.north west) rectangle
+      ([yshift=-4.55cm]current page.north east);
+    \node[text=white,align=center,text width=11cm] at ([yshift=-2.2cm]current page.north)
+      {{\Large\scshape Università Politecnica delle Marche}\\[0.4em]
+       {\normalsize Dipartimento di Ingegneria dell'Informazione}\\[0.2em]
+       {\small Laurea Magistrale in Ingegneria Informatica e dell'Automazione}};
+    \IfFileExists{figure/logo_univpm.png}{%
+      \node[fill=white,rounded corners=4pt,inner sep=4pt]
+        at ([xshift=2.4cm,yshift=-2.2cm]current page.north west)
+        {\includegraphics[width=2cm]{logo_univpm.png}};}{}
+  \end{tikzpicture}
+
+  \vspace*{2.6cm}
+  {\large\scshape\color{univblue} Corso di \nomecorso}\\[1.2em]
+
+  % Grafica a tema: serie storica, previsione con intervallo, cluster
+  \begin{tikzpicture}[x=1.2cm,y=1.55cm,>=stealth]
+    % previsione: intervallo di confidenza
+    \fill[univaccent!22]
+      plot[domain=6.6:9.6,samples=30] (\x,{2.3+0.13*\x+0.5*sin(\x*150)+0.10*(\x-6.6)*(\x-6.6)/3})
+      -- plot[domain=9.6:6.6,samples=30] (\x,{2.3+0.13*\x+0.5*sin(\x*150)-0.10*(\x-6.6)*(\x-6.6)/3});
+    % serie osservata
+    \draw[univblue,very thick,smooth,samples=90,domain=0:6.6]
+      plot (\x,{2.3+0.13*\x+0.5*sin(\x*150)+0.08*sin(\x*620)});
+    % previsione
+    \draw[univaccent,very thick,dashed,samples=40,domain=6.6:9.6]
+      plot (\x,{2.3+0.13*\x+0.5*sin(\x*150)});
+    \draw[gray,dotted] (6.6,0.2) -- (6.6,4.6);
+    \node[gray,font=\scriptsize] at (6.6,4.85) {$t_0$};
+    \node[univblue,font=\scriptsize] at (3.3,4.65) {osservato};
+    \node[univaccent,font=\scriptsize] at (8.1,4.65) {previsione};
+    % assi
+    \draw[->,thick,gray] (0,0.1) -- (0,4.4) node[above,font=\scriptsize]{$y_t$};
+    \draw[->,thick,gray] (0,0.1) -- (9.9,0.1) node[right,font=\scriptsize]{$t$};
+    % cluster
+    \foreach \x/\y in {1.0/0.7,1.3/0.95,0.8/1.0,1.2/0.55,1.55/0.75}
+      \fill[univblue] (\x,\y) circle (1.6pt);
+    \foreach \x/\y in {3.2/1.0,3.5/0.75,3.0/0.65,3.45/1.15,3.75/0.9}
+      \fill[univaccent] (\x,\y) circle (1.6pt);
+    \foreach \x/\y in {5.3/0.6,5.6/0.9,5.05/0.9,5.55/0.55,5.9/0.8}
+      \fill[teal] (\x,\y) circle (1.6pt);
+    \draw[univblue,dashed] (1.22,0.78) ellipse (0.65 and 0.5);
+    \draw[univaccent,dashed] (3.38,0.9) ellipse (0.65 and 0.5);
+    \draw[teal,dashed] (5.5,0.75) ellipse (0.65 and 0.5);
+  \end{tikzpicture}
+
+  \vspace{3em}
+  {\Huge\bfseries\color{univblue} \titolotesina}\\[0.8em]
+  {\large\itshape \sottotitolotesina}\\[2.2em]
+
+  \chip{Serie temporali}\ \chip{Forecasting}\ \chip{Classificazione}\ \chip{Clustering}
+
+  \vfill
+
+  \textcolor{univblue}{\rule{\textwidth}{0.6pt}}\\[1em]
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    {\small\scshape\color{univaccent}\bfseries Docenti}\\[0.4em]
+    \docenteuno\\
+    \docentedue
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedleft
+    {\small\scshape\color{univaccent}\bfseries Studenti}\\[0.4em]
+    \studenteuno\ (matr.\ \matricolauno)\\
+    \studentedue\ (matr.\ \matricoladue)\\
+    \studentetre\ (matr.\ \matricolatre)
+  \end{minipage}\\[1.6em]
+  {\normalsize\color{univblue} Anno Accademico \annoaccademico}
+\end{titlepage}
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+
+% =====================================================================
+%  CORPO DEL DOCUMENTO
+% =====================================================================
+\mainmatter
+
+% Introduzione con le istruzioni per l'uso del modello.
+% Una volta letta, si può rimuovere o sostituire con l'introduzione vera.
+\input{capitoli/00_introduzione}
+
+% Aggiungere qui i nuovi capitoli, ad esempio:
+% \input{capitoli/01_nomecapitolo}
+
+% =====================================================================
+%  BIBLIOGRAFIA (opzionale)
+% =====================================================================
+% \backmatter
+% \bibliographystyle{plain}
+% \bibliography{bibliografia}
+
+\end{document}

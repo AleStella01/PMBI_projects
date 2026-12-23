@@ -1,0 +1,93 @@
+\chapter{Come usare il template}
+\label{cap:guida}
+Questo capitolo serve solo al gruppo: prima della consegna va rimosso cancellando la riga \verb|\input{capitoli/00_guida}| in \texttt{main.tex}.
+
+\section{Struttura dei file}
+\begin{description}
+  \item[\texttt{main.tex}] File principale, l'unico da compilare.
+  \item[\texttt{preambolo.tex}] Pacchetti, colori e stili.
+  \item[\texttt{frontespizio.tex}] Copertina e dati del gruppo.
+  \item[\texttt{capitoli/}] Un file \texttt{.tex} per ogni capitolo.
+  \item[\texttt{figure/}] Immagini, grafici e logo.
+  \item[\texttt{codice/}] Script Python da includere.
+  \item[\texttt{bibliografia.bib}] Riferimenti bibliografici.
+\end{description}
+
+\section{Compilazione}
+Su Overleaf: \emph{New Project} $\rightarrow$ \emph{Upload Project}, caricare lo zip, scegliere \texttt{main.tex} come documento principale e \texttt{pdfLaTeX} come compilatore. In locale: \verb|latexmk -pdf main.tex|. La copertina richiede due compilazioni per posizionarsi correttamente.
+
+\section{Frontespizio}
+I nomi, il titolo, il sottotitolo, l'oggetto dell'analisi e l'anno accademico si modificano nelle prime righe del file \texttt{frontespizio.tex}.\sloppy{} Per aggiungere il logo dell'ateneo, salvarlo come \texttt{figure/logo.png} (o \texttt{logo.pdf}): compare automaticamente.
+
+\section{Aggiungere un capitolo}
+Creare ad esempio \texttt{capitoli/01\_nome.tex}, iniziare con \verb|\chapter{Titolo}| e aggiungere in \texttt{main.tex} la riga \verb|\input{capitoli/01_nome}|. Con più autori conviene che ognuno lavori su file diversi, per evitare conflitti.
+
+\section{Figure}
+Esportare i grafici da Python in formato vettoriale:
+\begin{lstlisting}
+plt.savefig("figure/rete.pdf", bbox_inches="tight")
+\end{lstlisting}
+Poi inserirli nel capitolo così:
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{rete.pdf}
+  \caption{Descrizione della figura.}
+  \label{fig:rete}
+\end{figure}
+\end{lstlisting}
+Per richiamarla nel testo: \verb|Figura~\ref{fig:rete}|.
+
+\section{Codice Python}
+Il codice si può scrivere direttamente nel capitolo (Codice~\ref{lst:esempio}) oppure importare da file con \verb|\lstinputlisting{codice/script.py}|.
+\begin{lstlisting}[caption={Esempio con NetworkX.},label={lst:esempio}]
+import networkx as nx
+
+G = nx.karate_club_graph()
+centralita = nx.degree_centrality(G)  # centralità di grado
+\end{lstlisting}
+
+\section{Tabelle ed equazioni}
+La Tabella~\ref{tab:esempio} e l'Equazione~\ref{eq:densita} sono esempi da copiare.
+\begin{table}[htbp]
+  \centering
+  \caption{Esempio di tabella (valori fittizi).}
+  \label{tab:esempio}
+  \begin{tabular}{lrr}
+    \toprule
+    Nodo & Grado & Betweenness \\
+    \midrule
+    A & 12 & 0,31 \\
+    B & 7 & 0,08 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{equation}
+  \delta = \frac{2|E|}{|V|\,(|V|-1)}
+  \label{eq:densita}
+\end{equation}
+
+\section{Riquadri per i risultati}
+Sono disponibili quattro riquadri, numerati in automatico. Il primo argomento è il titolo, il secondo un'etichetta per i richiami (può restare vuoto):
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{evidenza}{Titolo}{etichetta}
+  Testo del riquadro.
+\end{evidenza}
+\end{lstlisting}
+
+\begin{evidenza}{Un risultato che emerge dall'analisi}{esempio}
+  Usare \texttt{evidenza} per una proprietà della rete, ad esempio densità o diametro.
+\end{evidenza}
+\begin{nodochiave}{Un attore centrale}{}
+  Usare \texttt{nodochiave} per commentare i nodi con centralità elevata.
+\end{nodochiave}
+\begin{community}{Un gruppo coeso}{}
+  Usare \texttt{community} per descrivere community, clique o ego network.
+\end{community}
+\begin{sintesi}{Cosa abbiamo imparato}{}
+  Usare \texttt{sintesi} per chiudere una sezione con le conclusioni.
+\end{sintesi}
+Per richiamare un riquadro: \verb|Evidenza~\ref{ev:esempio}|, che produce Evidenza~\ref{ev:esempio}.
+
+\section{Bibliografia}
+Inserire le voci in \texttt{bibliografia.bib}, citarle con \verb|\cite{chiave}| (per esempio la chiave \texttt{networkx}, già presente) e scommentare le due righe della bibliografia in \texttt{main.tex}.

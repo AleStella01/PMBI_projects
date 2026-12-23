@@ -1,0 +1,76 @@
+% ===== DATI DA COMPILARE =====
+\newcommand{\titolotesina}{Social Network Analysis}
+\newcommand{\sottotitolo}{Analisi di reti complesse con Python}
+\newcommand{\oggettoanalisi}{Inserire l'oggetto dell'analisi}
+\newcommand{\studenteuno}{Nome Cognome}
+\newcommand{\studentedue}{Nome Cognome}
+\newcommand{\studentetre}{Nome Cognome}
+\newcommand{\annoaccademico}{2026/2027}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay,
+  shift={(current page.south west)},
+  nodo/.style={circle,draw=white,line width=1pt,inner sep=0pt},
+  arco/.style={white,opacity=.28,line width=.6pt}]
+
+  % Fondo
+  \fill[blunotte] (0,14.2) rectangle (21,29.7);
+
+  % Nodi: nome/x/y/diametro(mm)/colore  (tre comunita')
+  \foreach \n/\x/\y/\d/\c in {
+    a/4.2/19.6/13/ciano,    b/1.6/21.2/5/ciano,   c/2.0/18.0/6/ciano,
+    d/5.0/17.0/4/ciano,     e/6.4/20.8/5/ciano,   f/3.4/22.0/4/ciano,
+    g/16.6/20.4/14/corallo, h/19.3/21.8/6/corallo,i/19.0/18.4/5/corallo,
+    j/15.4/17.6/6/corallo,  k/14.4/22.0/4/corallo,l/17.8/16.6/4/corallo,
+    m/10.6/17.6/11/ambra,   n/8.4/16.0/5/ambra,   o/12.6/15.8/6/ambra,
+    p/10.0/15.0/3.5/ambra,  q/8.0/18.8/4/ambra,   r/13.0/18.8/4/ambra}
+    \node[nodo,fill=\c,minimum size=\d mm] (\n) at (\x,\y) {};
+
+  % Archi interni alle comunita' e ponti tra comunita'
+  \foreach \u/\v in {a/b,a/c,a/d,a/e,a/f,b/f,c/d,e/f,b/c,
+    g/h,g/i,g/j,g/k,g/l,h/i,j/l,i/l,
+    m/n,m/o,m/p,m/q,m/r,n/p,o/p,
+    e/q,d/n,r/k,r/j,o/l,a/m,g/m}
+    \draw[arco] (\u) -- (\v);
+
+  % Ridisegno dei nodi sopra gli archi
+  \foreach \n/\c in {a/ciano,b/ciano,c/ciano,d/ciano,e/ciano,f/ciano,
+    g/corallo,h/corallo,i/corallo,j/corallo,k/corallo,l/corallo,
+    m/ambra,n/ambra,o/ambra,p/ambra,q/ambra,r/ambra}
+    \fill[\c] (\n.center) circle (1.4mm);
+  \foreach \n in {a,g,m}
+    \draw[white,opacity=.45,line width=.8pt] (\n.center) circle (10mm);
+
+  % Intestazione e titolo
+  \node[white,align=center] at (10.5,27.9)
+    {\large\bfseries UNIVERSIT\`A POLITECNICA DELLE MARCHE\\[2pt]
+     \normalsize Dipartimento di Ingegneria dell'Informazione\\
+     \small Corso di Laurea Magistrale in Ingegneria Informatica e dell'Automazione};
+  \node[white] at (10.5,25.3)
+    {\fontsize{32}{38}\selectfont\bfseries\titolotesina};
+  \node[ciano] at (10.5,24.0) {\Large\sottotitolo};
+  \node[white,align=center,text width=17cm] at (10.5,23.0)
+    {\large\textbf{\color{ambra}Analisi rivolta a:} \oggettoanalisi};
+
+  % Corso
+  \node[blunotte] at (10.5,12.6)
+    {\Large\bfseries Project Management e Business Intelligence};
+  \draw[ciano,line width=2pt] (7,11.9) -- (14,11.9);
+
+  % Logo (se presente in figure/logo.png o logo.pdf)
+  \IfFileExists{figure/logo.pdf}
+    {\node at (10.5,9.6) {\includegraphics[height=3cm]{logo.pdf}};}
+    {\IfFileExists{figure/logo.png}
+      {\node at (10.5,9.6) {\includegraphics[height=3cm]{logo.png}};}{}}
+
+  % Docenti e studenti
+  \node[anchor=north west,align=left,blunotte] at (2.5,6.8)
+    {\textbf{\color{corallo}Docenti}\\[4pt]
+     Prof. Domenico Ursino\\ Dott.ssa Federica Parlapiano};
+  \node[anchor=north east,align=right,blunotte] at (18.5,6.8)
+    {\textbf{\color{corallo}Studenti}\\[4pt]
+     \studenteuno\\ \studentedue\\ \studentetre};
+
+  \node[blunotte] at (10.5,2.2) {Anno Accademico \annoaccademico};
+\end{tikzpicture}
+\end{titlepage}

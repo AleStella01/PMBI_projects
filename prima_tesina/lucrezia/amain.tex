@@ -1,0 +1,1763 @@
+% =====================================================================
+% Modello LaTeX (classe book) per tesina di Business Intelligence
+% Analisi dei dati con Qlik, Tableau e Power BI -- progetto di gruppo
+%
+% Il documento contiene SOLO indicazioni su come usare il modello.
+% Compilare con pdflatex (due volte, per indici e riferimenti).
+% Per la versione finale: vedere il capitolo "Come usare questo modello".
+% =====================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+% ---------------------------------------------------------------------
+% 1. METADATI -- DA PERSONALIZZARE
+% ---------------------------------------------------------------------
+\newcommand{\titolo}{Business Intelligence applicata ai dati della Regione Puglia}
+\newcommand{\titolocorto}{Business Intelligence: Qlik, Tableau e Power BI}
+\newcommand{\sottotitolo}{Progetto del corso di Project Management e Business Intelligence}
+\newcommand{\istituzione}{Universit\`a Politecnica delle Marche}
+\newcommand{\dipartimento}{Laurea Magistrale in Ingegneria Informatica e dell'Automazione}
+\newcommand{\corso}{Project Management e Business Intelligence}
+\newcommand{\autoreA}{Lucrezia Letizia Mulieri}
+\newcommand{\matricolaA}{matricola 1140665}
+\newcommand{\autoreB}{Alessandro Stella}
+\newcommand{\matricolaB}{matricola 1137420}
+\newcommand{\autoreC}{Israa Zitouni}
+\newcommand{\matricolaC}{matricola 1140205}
+\newcommand{\docente}{Prof.\ Domenico Ursino}
+\newcommand{\assistente}{Dott.ssa\ Federica Parlapiano}
+\newcommand{\annoaccademico}{2026/2027}
+
+% Interruttore: \istruzionitrue mostra le indicazioni, \istruzionifalse le nasconde
+\newif\ifistruzioni
+\istruzionitrue
+
+% ---------------------------------------------------------------------
+% 2. PACCHETTI
+% ---------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.8cm,bottom=2.5cm,left=2.7cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{microtype}
+\usepackage{xspace}
+
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator={.}, output-decimal-marker={,}}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+
+\usepackage[most]{tcolorbox}
+\usepackage{comment}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\titolo}, pdfauthor={\autoreA, \autoreB, \autoreC}}
+
+% ---------------------------------------------------------------------
+% 3. COLORI
+% ---------------------------------------------------------------------
+\definecolor{primario}{HTML}{1F3A5F}
+\definecolor{secondario}{HTML}{2A9D8F}
+\definecolor{accento}{HTML}{E76F51}
+\definecolor{grigiochiaro}{HTML}{F2F4F7}
+\definecolor{grigioscuro}{HTML}{4A5568}
+% Colori distintivi dei tre strumenti
+\definecolor{qlik}{HTML}{009845}
+\definecolor{tableau}{HTML}{4E79A7}
+\definecolor{powerbi}{HTML}{C99700}
+% Colore della parte corrente (cambia con \nuovaparte)
+\colorlet{colparte}{primario}
+
+% ---------------------------------------------------------------------
+% 4. COMANDI E AMBIENTI DEL MODELLO
+% ---------------------------------------------------------------------
+% Nomi degli strumenti, con il colore distintivo
+\newcommand{\qlik}{\textcolor{qlik}{\textbf{Qlik}}\xspace}
+\newcommand{\tableau}{\textcolor{tableau}{\textbf{Tableau}}\xspace}
+\newcommand{\powerbi}{\textcolor{powerbi}{\textbf{Power~BI}}\xspace}
+
+% Nuova parte con colore: \nuovaparte{colore}{Titolo}
+\newcommand{\nuovaparte}[2]{\colorlet{colparte}{#1}\part{#2}}
+
+% Autore del capitolo: \redattoda{Nome}
+\newcommand{\redattoda}[1]{\noindent{\small\color{grigioscuro}\textit{Redatto da:} #1}\par\medskip}
+
+% Evidenza e criticit\`a
+\newtcolorbox{evidenza}[1][]{
+  enhanced, breakable, colback=grigiochiaro, colframe=primario,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, title={#1}, coltitle=primario, colbacktitle=grigiochiaro,
+  attach title to upper={\par\smallskip}
+}
+\newtcolorbox{criticita}[1][]{
+  enhanced, breakable, colback=accento!8, colframe=accento,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, title={#1}, coltitle=accento!80!black, colbacktitle=accento!8,
+  attach title to upper={\par\smallskip}
+}
+
+% Scheda KPI: \kpi{valore}{etichetta}{nota}
+\newcommand{\kpi}[3]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=primario!30, boxrule=0.6pt,
+    arc=2pt, width=\linewidth, halign=center, top=4pt, bottom=4pt]
+    {\Large\bfseries\color{primario}#1}\\[-1pt]
+    {\small\color{grigioscuro}#2}\\[-1pt]
+    {\footnotesize #3}
+  \end{tcolorbox}}
+
+% Screenshot con segnaposto automatico: \screenshot{file}{didascalia}{etichetta}
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{#1}}{%
+      \begin{tcolorbox}[enhanced, frame hidden, colback=grigiochiaro, arc=2pt,
+        height=5.5cm, valign=center, halign=center,
+        overlay={\draw[dashed, grigioscuro!60, line width=0.6pt]
+          (frame.south west) rectangle (frame.north east);}]
+        \color{grigioscuro}\small Segnaposto screenshot\\[2pt]\texttt{\detokenize{#1}}
+      \end{tcolorbox}}%
+    \caption{#2}\label{#3}
+  \end{figure}}
+
+% Riquadro "Come usare questa sezione" (nascosto con \istruzionifalse)
+\ifistruzioni
+  \specialcomment{istruzioni}{%
+    \begin{tcolorbox}[enhanced, breakable, colback=secondario!8, colframe=secondario,
+      boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+      title={Come usare questa sezione}, fonttitle=\bfseries,
+      coltitle=secondario!70!black, colbacktitle=secondario!8,
+      attach title to upper={\par\smallskip}]}{\end{tcolorbox}}
+\else
+  \excludecomment{istruzioni}
+\fi
+
+% Scorciatoia per scrivere i comandi nelle istruzioni
+\newcommand{\cmd}[1]{\texttt{\textbackslash #1}}
+
+% ---------------------------------------------------------------------
+% 5. FORMATTAZIONE
+% ---------------------------------------------------------------------
+\captionsetup{font=small, labelfont={bf,color=primario}, labelsep=period}
+\renewcommand{\arraystretch}{1.2}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize, language={},
+  keywordstyle=\color{primario}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{accento!80!black}, numbers=left, numberstyle=\tiny\color{gray},
+  backgroundcolor=\color{grigiochiaro}, frame=none, breaklines=true,
+  showstringspaces=false, xleftmargin=1.5em
+}
+
+% Titoli
+\titleformat{\part}[display]
+  {\normalfont\centering\bfseries\color{colparte}}
+  {\Large\partname\ \thepart}{1em}{\Huge}[\vspace{1em}{\color{colparte}\titlerule[2pt]}]
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{colparte}}
+  {\Large\chaptertitlename\ \thechapter}{0.4em}{\Huge}[\vspace{0.3em}{\color{colparte}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-20pt}{26pt}
+\titleformat{\section}{\Large\bfseries\color{primario}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{secondario}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{grigioscuro}}{\thesubsubsection}{0.8em}{}
+
+% Intestazione e pi\`e di pagina
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primario!40}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancyhead[L]{\small\color{grigioscuro}\titolocorto}
+\fancyhead[R]{\small\color{grigioscuro}\leftmark}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+% =====================================================================
+\begin{document}
+\frontmatter
+
+% ---------------------------------------------------------------------
+% FRONTESPIZIO
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setlength{\parindent}{0pt}
+  % Fascia colorata in alto (due compilazioni per posizionarla)
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[primario] (current page.north west) rectangle ([yshift=-6.4cm]current page.north east);
+    \fill[secondario] ([yshift=-6.4cm]current page.north west) rectangle ([yshift=-6.55cm]current page.north east);
+  \end{tikzpicture}
+  % Testo e logo nella fascia
+  {\color{white}
+   \begin{minipage}[t]{0.68\textwidth}
+     {\large\bfseries\istituzione\par}\vspace{4pt}
+     {\small\dipartimento\par}\vspace{3pt}
+     {\small Corso di \corso\par}
+   \end{minipage}\hfill
+   \begin{minipage}[t]{0.28\textwidth}\raggedleft
+     %\IfFileExists{figure/logo.png}{\colorbox{white}{\includegraphics[height=2.2cm]{figure/logo.png}}}{}
+   \end{minipage}}\par
+  \vspace{2.6cm}
+  {\small\bfseries\color{secondario}DATA SCIENCE\ \ \textbullet\ \ BUSINESS INTELLIGENCE\ \ \textbullet\ \ DATA VISUALIZATION\par}
+  \vspace{0.5cm}
+  {\raggedright\hyphenpenalty=10000\huge\bfseries\color{primario}\titolo\par}
+  \vspace{0.4cm}
+  {\Large\color{grigioscuro}\sottotitolo\par}
+  \vspace{0.5cm}
+  {\color{secondario}\rule{0.25\textwidth}{2.5pt}}
+  \vspace{0.3cm}
+  % Motivo grafico: istogramma con linea di tendenza
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \y in {1,2,3,4}{\draw[gray!30, line width=0.4pt] (-0.1,\y) -- (15.7,\y);}
+    \foreach \h [count=\i from 0] in {1.2,1.7,1.5,2.2,2.6,2.3,3.0,3.4,3.1,3.7,3.3,4.0,4.3,3.9,4.5,4.7}{
+      \pgfmathtruncatemacro{\p}{\i*100/15}
+      \fill[secondario!\p!primario!88!white, rounded corners=1pt] (\i*0.98,0) rectangle (\i*0.98+0.7,\h);
+    }
+    \draw[primario, line width=0.8pt] (-0.1,0) -- (15.7,0);
+    \draw[accento, line width=1.4pt, line cap=round, line join=round] plot[smooth] coordinates
+      {(0.35,1.6) (1.33,1.9) (2.31,2.0) (3.29,2.4) (4.27,2.7) (5.25,2.8) (6.23,3.2) (7.21,3.4)
+       (8.19,3.5) (9.17,3.8) (10.15,3.8) (11.13,4.1) (12.11,4.3) (13.09,4.4) (14.07,4.6) (15.05,4.9)};
+    \foreach \x/\y in {0.35/1.6, 2.31/2.0, 4.27/2.7, 6.23/3.2, 8.19/3.5, 10.15/3.8, 12.11/4.3, 15.05/4.9}{
+      \filldraw[fill=white, draw=accento, line width=1pt] (\x,\y) circle (0.1);
+    }
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.2cm}
+  \begin{center}\large
+    \textcolor{qlik}{$\bullet$}\ \qlik \quad
+    \textcolor{tableau}{$\bullet$}\ \tableau \quad
+    \textcolor{powerbi}{$\bullet$}\ \powerbi
+  \end{center}
+  \vfill
+  \noindent{\color{primario}\rule{\textwidth}{0.6pt}}\\[6pt]
+  \noindent\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+    Studenti:          & \autoreA\ (\matricolaA) \\
+                     & \autoreB\ (\matricolaB) \\
+                     & \autoreC\ (\matricolaC) \\[4pt]
+    \textbf{Docente:} & \docente \\
+                      & \assistente \\[4pt]
+    Anno accademico: & \annoaccademico
+  \end{tabularx}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+% COME USARE QUESTO MODELLO (da eliminare nella versione finale)
+% ---------------------------------------------------------------------
+\ifistruzioni
+\chapter*{Come usare questo modello}
+\markboth{Come usare questo modello}{}
+\addcontentsline{toc}{chapter}{Come usare questo modello}
+
+Questo capitolo spiega come usare il modello e scompare dalla versione finale
+(vedere la Sezione~\textit{Versione finale}). Il documento non contiene testo
+della tesina: ogni sezione ha solo indicazioni su che cosa scrivere.
+
+\section*{Struttura del documento}
+Il modello \`e organizzato in quattro parti, pi\`u un capitolo conclusivo:
+\begin{enumerate}
+  \item \textbf{Introduzione ai dataset}: contesto, obiettivi, organizzazione del lavoro, fonti, qualit\`a dei dati e metodo comune.
+  \item \textbf{Analisi con \qlik}: caricamento e modello dei dati, le tre dashboard, risultati.
+  \item \textbf{Analisi con \tableau}: stessa struttura della parte su \qlik.
+  \item \textbf{Analisi con \powerbi}: stessa struttura della parte su \qlik.
+  \item \textbf{Confronto e conclusioni}: confronto tra gli strumenti e considerazioni finali.
+\end{enumerate}
+Le tre parti sugli strumenti hanno volutamente la stessa struttura, cos\`i da
+rendere il confronto finale diretto. Ogni parte ha un colore distintivo
+(verde per \qlik, azzurro per \tableau, oro per \powerbi).
+
+\section*{Compilazione}
+Compilare con \texttt{pdflatex} \emph{due volte} (la seconda serve per indici e
+riferimenti incrociati). Su Overleaf scegliere come compilatore pdfLaTeX e
+TeX Live 2022 o successivo. Pacchetti usati: \texttt{tcolorbox},
+\texttt{titlesec}, \texttt{fancyhdr}, \texttt{comment}, \texttt{listings},
+\texttt{siunitx}, \texttt{booktabs}, \texttt{tabularx}, \texttt{enumitem}.
+
+\section*{Personalizzazione iniziale}
+\begin{itemize}
+  \item Modificare i metadati in cima al file: titolo, autori, matricole, docente, anno accademico, dipartimento.
+  \item Facoltativo: salvare il logo come \texttt{figure/logo.png}; compare automaticamente nel frontespizio.
+  \item Copiare la cartella \texttt{figure/} accanto al file \texttt{.tex} per le immagini.
+  \item Il frontespizio usa i metadati e disegna da solo fascia colorata e grafico a barre con TikZ: non servono immagini. Per cambiare i colori, modificare \texttt{primario}, \texttt{secondario} e \texttt{accento} nella sezione Colori.
+\end{itemize}
+
+\section*{Comandi e ambienti disponibili}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{7cm} X@{}}
+  \toprule
+  \textbf{Comando} & \textbf{Uso} \\
+  \midrule
+  \cmd{nuovaparte}\texttt{\{colore\}\{Titolo\}} & Apre una nuova parte con il colore indicato (\texttt{primario}, \texttt{qlik}, \texttt{tableau}, \texttt{powerbi}). \\
+  \cmd{redattoda}\texttt{\{Nome\}} & Indica chi ha scritto il capitolo; utile per documentare il contributo di ciascuno. \\
+  \cmd{screenshot}\texttt{\{file\}\{testo\}\{etichetta\}} & Inserisce uno screenshot (\texttt{testo} \`e la didascalia) a larghezza piena; se il file non esiste mostra un segnaposto. \\
+  \texttt{evidenza} & Riquadro blu per un risultato chiave. \\
+  \texttt{criticita} & Riquadro arancio per un problema, limite o anomalia. \\
+  \cmd{kpi}\texttt{\{valore\}\{etichetta\}\{nota\}} & Scheda con un indicatore; si possono affiancare tre schede con \texttt{minipage}. \\
+  \cmd{qlik}, \cmd{tableau}, \cmd{powerbi} & Scrivono il nome dello strumento con il suo colore. \\
+  \texttt{istruzioni} & Riquadro verde ``Come usare questa sezione'': \`e quello che state leggendo. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{evidenza}[Esempio di riquadro di evidenza]
+Qui si riporta in una frase il risultato chiave di una sezione, con il numero
+che lo supporta.
+\end{evidenza}
+\medskip
+\begin{criticita}[Esempio di riquadro di criticit\`a]
+Qui si segnala un limite dei dati o dello strumento che il lettore deve conoscere.
+\end{criticita}
+
+\screenshot{figure/esempio.png}{Esempio di segnaposto: quando il file esiste, l'immagine viene inserita al suo posto.}{fig:esempio}
+
+\section*{Lavorare in gruppo}
+\begin{itemize}
+  \item Per scrivere in parallelo senza conflitti, creare una cartella \texttt{capitoli/} con un file per capitolo (per esempio \texttt{qlik.tex}) e includerlo con \cmd{input}\texttt{\{capitoli/qlik\}}. Ognuno lavora sui propri file.
+  \item Su Overleaf, condividere il progetto con i compagni; con Git, committare i file \texttt{.tex} e non quelli generati (\texttt{.aux}, \texttt{.log}, \texttt{.pdf}).
+  \item Ogni capitolo inizia con \cmd{redattoda}: concordare chi firma che cosa e lasciarlo aggiornato.
+  \item Concordare all'inizio i nomi di KPI, dimensioni e colori, in modo che le tre analisi siano confrontabili.
+\end{itemize}
+
+\section*{Figure, tabelle e riferimenti}
+\begin{itemize}
+  \item Salvare gli screenshot in \texttt{figure/} con nomi parlanti (\texttt{qlik\_dashboard\_1.png}, \texttt{qlik\_dashboard\_2.png}, \dots), in PNG o PDF, con buona risoluzione e testo leggibile.
+  \item Ogni figura e tabella ha didascalia e \cmd{label} con prefisso: \texttt{fig:}, \texttt{tab:}, \texttt{sec:}, \texttt{cap:}. Nel testo citare sempre con \texttt{Figura\textasciitilde\textbackslash ref\{fig:\dots\}}.
+  \item Tabelle con \texttt{booktabs} (\cmd{toprule}, \cmd{midrule}, \cmd{bottomrule}), senza linee verticali.
+  \item Numeri con \cmd{num}\texttt{\{12450\}} e percentuali con \cmd{SI}\texttt{\{3.2\}\{\textbackslash percent\}}: separatori e virgola decimale sono gi\`a in formato italiano.
+  \item Codice e script nelle appendici con \texttt{lstlisting}, con didascalia e etichetta.
+  \item Bibliografia e sitografia in fondo: citare con \cmd{cite}\texttt{\{chiave\}}, ad esempio~\cite{esempio1}.
+\end{itemize}
+
+\section*{Versione finale}
+\begin{enumerate}
+  \item Impostare \cmd{istruzionifalse} nei metadati: nasconde tutti i riquadri verdi e questo capitolo.
+  \item Sostituire i segnaposto (\texttt{\textbackslash dots}, screenshot, celle delle tabelle).
+  \item Compilare due volte e controllare che non restino riferimenti non definiti (\texttt{??}).
+  \item Controllare indice, elenco delle figure e delle tabelle, intestazioni e numerazione.
+  \item Esportare il PDF e rileggere le prime pagine, in particolare il frontespizio.
+\end{enumerate}
+\fi
+
+% ---------------------------------------------------------------------
+% SINTESI
+% ---------------------------------------------------------------------
+\chapter*{Sintesi}
+\markboth{Sintesi}{}
+\addcontentsline{toc}{chapter}{Sintesi}
+\begin{istruzioni}
+Scrivere questa sezione \emph{per ultima}, in 200--300 parole: problema
+affrontato, dataset usati, i tre strumenti confrontati, principali risultati
+analitici e conclusione sul confronto. Non inserire figure e riferimenti
+bibliografici.
+\end{istruzioni}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+
+% =====================================================================
+% PARTE I -- INTRODUZIONE AI DATASET
+% =====================================================================
+\nuovaparte{primario}{Introduzione ai dataset}
+
+% ---------------------------------------------------------------------
+\chapter{Contesto e obiettivi del progetto}
+\label{cap:contesto}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Capitolo introduttivo di 3--5 pagine: deve permettere a chi non conosce il
+progetto di capire che cosa si analizza, perch\'e e con quale organizzazione.
+Evitare in questo capitolo i dettagli tecnici degli strumenti, che hanno la
+loro parte.
+\end{istruzioni}
+
+\section{Contesto e motivazione}
+\begin{istruzioni}
+Descrivere il fenomeno studiato (ad esempio incendi e andamento delle
+temperature nel territorio pugliese), perch\'e \`e rilevante e quale decisione
+o conoscenza l'analisi vuole supportare. Indicare brevemente che cosa \`e la
+Business Intelligence e perch\'e si confrontano tre strumenti.
+\end{istruzioni}
+
+\section{Obiettivi e domande di analisi}
+\label{sec:obiettivi}
+\begin{istruzioni}
+Elencare 4--8 domande di analisi, ognuna con un identificativo (D1, D2, \dots)
+e il tipo: \emph{descrittiva} (che cosa \`e successo?) o \emph{diagnostica}
+(perch\'e \`e successo?). Le stesse domande verranno riprese nelle tre parti
+sugli strumenti e nelle conclusioni: scriverle una volta sola e citarle per ID.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Domande di analisi del progetto.}
+  \label{tab:domande}
+  \begin{tabularx}{\textwidth}{@{}l l X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Tipo} & \textbf{Domanda} \\
+    \midrule
+    D1 & Descrittiva & \dots \\
+    D2 & Descrittiva & \dots \\
+    D3 & Diagnostica & \dots \\
+    D4 & Diagnostica & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Organizzazione del lavoro}
+\label{sec:organizzazione}
+\begin{istruzioni}
+Sezione di Project Management: documenta come avete lavorato in gruppo.
+Includere le tre parti seguenti, di una o due pagine in tutto.
+\end{istruzioni}
+
+\subsection{Ruoli e responsabilit\`a}
+\begin{istruzioni}
+Dire chi si \`e occupato di che cosa (parti, strumenti, revisione) e come avete
+coordinato il lavoro (riunioni, strumenti di condivisione).
+\end{istruzioni}
+
+\subsection{Pianificazione}
+\begin{istruzioni}
+Riportare le attivit\`a principali con responsabile, scadenza e stato.
+Se utile, aggiungere una scomposizione del lavoro o un diagramma di Gantt come figura.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Piano delle attivit\`a.}
+  \label{tab:piano}
+  \begin{tabularx}{\textwidth}{@{}X l l l@{}}
+    \toprule
+    \textbf{Attivit\`a} & \textbf{Responsabile} & \textbf{Scadenza} & \textbf{Stato} \\
+    \midrule
+    \dots & \dots & \dots & \dots \\
+    \dots & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Rischi e gestione}
+\begin{istruzioni}
+Indicare 3--5 rischi del progetto (ad esempio dati incompleti, licenze degli
+strumenti, tempi) con probabilit\`a, impatto e azione di mitigazione, e dire
+come sono andate le cose.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{I dataset}
+\label{cap:dataset}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Il dataset \textit{Eventi incendi 2017 - 2024}}
+
+\subsection{Fonti e perimetro}
+Il dataset è pubblicato dalla Regione Puglia e l'ente autore del dataset è la Protezione Civile, reperibile al seguente indirizzo: \url{https://www.regione.puglia.it/web/ambiente-e-territorio/eventi-incendi-2017-2024},
+ e ricopre il periodo dal 2017 al 2024. La granularità temporale è giornaliera, mentre quella territoriale è al livello dei Comuni della Regione. 
+ In particolare, il dataset contiene 3853 record e 9 variabili, ed è fornito in formato CSV. La licenza del dataset è aperta e consente l'uso per scopi di analisi e ricerca.
+ Questo particolare dataset contiene informazioni dettagliate relative agli incendi che si sono verificati sul territorio regionale a partire dall'anno 2017 fino all'anno 2024, con riferimento alla scala colore relativa alla gravità degli incendi, al comune interessato (indicandone anche la località) e la tipologia di incendio (ad esempio: incendio di macchia, di canneto, di bosco).
+
+\subsection{Dizionario delle variabili}
+\label{sec:dizionario}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili del dataset \textit{Eventi incendi 2017 - 2024}}
+  \label{tab:dizionario}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    Data & Temporale & Data e ora & Contiene l'indicazione della data in cui si è verificato l'incendio \\
+    Comune & Testo & \dots & Contiene l'indicazione del comune in cui si è verificato l'incendio \\
+    Località & Testo & \dots & Contiene l'indicazione della località relativa al comune in cui si è verificato l'incendio \\
+    Lat & Geografico & \dots & Contiene l'indicazione della latitudine del punto in cui si è verificato l'incendio \\
+    Long & Geografico & \dots & Contiene l'indicazione della longitudine del punto in cui si è verificato l'incendio \\
+    Tipologia & Testo & \dots & Contiene l'indicazione della tipologia di incendio (ad esempio: incendio di macchia, di canneto, di bosco, \dots) \\
+    Codice col & Testo & \dots & Contiene l'indicazione del codice colore relativo alla gravità dell'incendio (Giallo, Arancione, Rosso)\\
+    Prov & Testo & \dots & Contiene l'indicazione della provincia in cui si è verificato l'incendio \\
+    Anno & Numero & Anno & Contiene l'indicazione dell'anno in cui si è verificato l'incendio \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Qualit\`a e preparazione dei dati}
+Sono stati riscontrati alcuni problemi di qualità dei dati e sono state necessarie alcune operazioni di preparazione dei dati per garantire l'accuratezza e la coerenza dell'analisi. In particolare, sono stati identificati i seguenti problemi:
+\begin{itemize}
+    \item Provincia BAT: all'interno del dataset, la provincia di Barletta-Andria-Trani viene indicata come BAT;
+    \item Provincia Bari: lo strumento \qlik, senza apposita indicazione, colloca la provincia di Bari in Somalia, a causa di un'omonimia, come dimostrato in figura \ref{fig:errore_bari};
+    \item Posizione dei Comuni: in alcuni casi, lo strumento \qlik, nonostante l'indicazione di latitudine e longitudine, collocava i Comuni in maniera errata;
+\end{itemize}
+
+\screenshot{figure/errore_bari.pdf}{Problema geolocalizzazione dell'Area Metropolitana di Bari}{fig:errore_bari}
+
+Per risolvere i problemi relativi alle posizioni geografiche, è stata necessario importare il tipo di posizione relativo alle Province come "Area amministrativa (livello 2)" e per i Comuni come "Area amministrativa (livello 3)". In questo modo, lo strumento \qlik è stato in grado di collocare correttamente le province e i comuni sulla mappa.
+
+\subsection{Integrazione dei dataset}
+\label{sec:integrazione}
+
+Il dataset \textit{Eventi incendi 2017 - 2024} e le analisi fatte su di esso, tramite lo strumento \qlik, hanno riguardato esclusivamente l'unica tabella presente nel dataset, per cui non è stata necessaria alcuna integrazione con altri dataset.
+
+
+\section{Il dataset \textit{Temperatura e precipitazione dei comuni capoluogo di provincia - Anno 2023 e serie storica 2006-2023}}
+
+\subsection{Fonti e perimetro}
+Il dataset è pubblicato dall'ISTAT e reperibile al seguente indirizzo: \url{https://www.istat.it/tavole-di-dati/temperatura-e-precipitazione-dei-comuni-capoluogo-di-provincia-anno-2023-e-serie-storica-2006-2023/}, e ricopre il periodo dal 2006 al 2023. 
+La granularità temporale è annuale, mentre quella territoriale è al livello delle province del territorio italiano e in particolare relativo ai capoluoghi di regione. Per tutti i capoluoghi gli indicatori annuali sono confrontati con i valori medi del decennio 2006-2015, 
+invece, per i capoluoghi di regione gli indicatori sono confrontati anche con i valori medi del trentennio 1981-2010, di cui sono calcolate anche le anomalie climatiche. 
+Nel dataset sono riportati i valori secondo gli indici di estremi meteoclimatici, definiti dall'Organizzazione Meteorologica Mondiale (WMO) per la descrizione di particolari fenomeni. 
+Essi sono espressi in termini fisici (gradi Celsius, millimetri numero di giorni) e classificati sulla base del fenomeno osservato, relativo alla temperature oppure alla precipitazione. 
+Nel presente dataset sono riportati i seguenti indici di estremi meteoclimatici:
+
+
+\noindent\textbf{A. Indici di estremi di precipitazione:}
+\begin{itemize}
+  \item \textbf{Giorni senza pioggia (indice R0):} giorni nell'anno senza precipitazione.
+  \item \textbf{Giorni con pioggia (indice R1):} giorni nell'anno con precipitazione giornaliera $\ge 1$\,mm.
+  \item \textbf{Giorni con pioggia (indice R10):} giorni nell'anno con precipitazione giornaliera $\ge 10$\,mm.
+  \item \textbf{Numero di giorni con precipitazione molto intensa (indice R20):} giorni nell'anno con precipitazione giornaliera $\ge 20$\,mm.
+  \item \textbf{Numero di giorni con precipitazione estremamente intensa (indice R50):} giorni nell'anno con precipitazione giornaliera $\ge 50$\,mm.
+  \item \textbf{Giorni consecutivi senza pioggia (indice CDD -- \textit{Consecutive Dry Days}):} numero massimo di giorni con precipitazione giornaliera $< 1$\,mm.
+  \item \textbf{Giorni piovosi consecutivi (indice CWD -- \textit{Consecutive Wet Days}):} numero massimo di giorni con precipitazione giornaliera $\ge 1$\,mm.
+  \item \textbf{Intensità di pioggia giornaliera (SDII):} totale annuale di precipitazione diviso per il numero di giorni piovosi nell'anno (definiti come giorni con precipitazione $\ge 1$\,mm).
+  \item \textbf{Precipitazione nei giorni molto piovosi (indice R95P):} giorni molto piovosi -- somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile.
+\end{itemize}
+
+\medskip
+
+\noindent\textbf{B. Indici di estremi di temperatura:}
+\begin{itemize}
+  \item \textbf{Giorni con gelo (indice FD0):} numero dei giorni nell'anno con temperatura minima $< 0\,^\circ\mathrm{C}$.
+  \item \textbf{Giorni estivi (indice SU25):} numero di giorni nell'anno con temperatura massima $> 25\,^\circ\mathrm{C}$.
+  \item \textbf{Notti tropicali (indice TR20):} numero di giorni con temperatura minima $> 20\,^\circ\mathrm{C}$.
+  \item \textbf{Minimo delle temperature minime (indice TNn):} valore minimo mensile delle temperature minime giornaliere.
+  \item \textbf{Massimo delle temperature minime (indice TNx):} valore massimo mensile delle temperature minime giornaliere.
+  \item \textbf{Minimo delle temperature massime (indice TXn):} valore minimo mensile delle temperature massime giornaliere.
+  \item \textbf{Massimo delle temperature massime (indice TXx):} valore massimo mensile delle temperature massime giornaliere.
+  \item \textbf{Indice di durata dei periodi di caldo (indice WSDI, \textit{Warm Spell Duration Index}):} numero di giorni nell'anno in cui la temperatura massima è superiore al $90^\circ$ percentile per almeno 6 giorni consecutivi.
+  \item \textbf{Notti calde (indice TN90p):} numero di giorni in cui la temperatura minima giornaliera è superiore al $90^\circ$ percentile.
+  \item \textbf{Giorni caldi (indice TX90P):} numero di giorni in cui la temperatura massima giornaliera è superiore al $90^\circ$ percentile.
+  \item \textbf{Notti fredde (indice TN10p):} numero di giorni in cui la temperatura minima giornaliera è inferiore al $10^\circ$ percentile.
+  \item \textbf{Giorni freddi (indice TX10P):} numero di giorni in cui la temperatura massima giornaliera è inferiore al $10^\circ$ percentile.
+\end{itemize}
+
+Inoltre, il dataset tiene riferimento della normale climatologica, in base a quanto  nel 1935 dalla World Meteorological Organization (WMO) delle Nazioni Unite (UN), le medie climatologiche di riferimento sono calcolate in tutto il mondo su un intervallo di 30 anni, denominato Normale Climatologica (CLImaticNOrmal CLINO).
+I valori medi di riferimento vengono chiamati valori normali o valori climatici. Nel presente dataset, gli indicatoti annuali vengono confrontati 
+con i valori climatici delle Normali Climatologiche 1971-2000 e 1981-2010.
+
+\subsection{Dizionario delle variabili}
+\label{sec:dizionario2}
+Le tavole presenti nel dataset sono 15 e sono le seguenti: 
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}
+  l
+  >{\hsize=1.6\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.8\hsize\raggedright\arraybackslash}X
+  >{\hsize=0.6\hsize\raggedright\arraybackslash}X
+@{}}
+  % --- Intestazione prima pagina ---
+  \caption{Dizionario delle tavole del dataset \textit{Temperatura e precipitazione dei comuni capoluogo di provincia -- Anno 2023 e serie storica 2006--2023}}
+  \label{tab:descrizione_tavole} \\
+  \toprule
+  \textbf{Tavola} & \textbf{Descrizione} & \textbf{Anno di riferimento} & \textbf{Unità di misura} \\
+  \midrule
+  \endfirsthead
+
+  % --- Intestazione pagine successive ---
+  \multicolumn{4}{@{}l}{\footnotesize\textit{Continua dalla pagina precedente}} \\
+  \toprule
+  \textbf{Tavola} & \textbf{Descrizione} & \textbf{Anno di riferimento} & \textbf{Unità di misura} \\
+  \midrule
+  \endhead
+
+  % --- Piè di tabella intermedio ---
+  \midrule
+  \multicolumn{4}{r@{}}{\footnotesize\textit{Continua nella pagina successiva}} \\
+  \endfoot
+
+  % --- Chiusura finale ---
+  \bottomrule
+  \endlastfoot
+
+  % --- Contenuto ---
+  Tavola 1 & Temperatura media annua per comune capoluogo di provincia. & Anni 2006--2023 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 2 & Precipitazione totale annua per comune capoluogo di provincia. & Anni 2006--2023 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 3 & Differenza della temperatura media annua 2023 dal valore medio del periodo 2006--2015 e rispettive anomalie dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anno 2023, periodo 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 4 & Differenza della temperatura media annua per gli anni 2016--2023 dal valore medio del periodo 2006--2015 e rispettive anomalie dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anni 2016--2023, periodo 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 5 & Differenza della precipitazione totale annua 2023 dal valore medio del periodo 2006--2015 e rispettive anomalie dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anno 2023, valore medio 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 6 & Differenza della precipitazione totale annua per gli anni 2016--2023 dal valore medio del periodo 2006--2015 e rispettive anomalie dal valore climatico 1981--2010 e 1971--2000 per comune capoluogo di provincia e di regione (NUTS2). & Anni 2016--2023, valore medio periodo 2006--2015, valore climatico 1981--2010 e 1971--2000 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 7 & Indici di estremi di temperatura calcolati su valori soglia per comune capoluogo di provincia. & Anno 2023, valore medio periodo 2006--2015 & Valori assoluti in gradi Celsius e numero di giorni o notti \\
+  \addlinespace
+  Tavola 8 & Indici di estremi di precipitazione calcolati su valori soglia e basati sui percentili per comune capoluogo di provincia. & Anno 2023, valore medio periodo 2006--2015 & Valori assoluti in numero di giorni e millimetri \\
+  \addlinespace
+  Tavola 9 & Temperatura media, Temperatura massima e Temperatura minima annue per comune capoluogo di regione (NUTS2). & Anni 2006--2023 & Valori assoluti in gradi Celsius \\
+  \addlinespace
+  Tavola 10 & Precipitazione totale annua per comune capoluogo di regione (NUTS2). & Anni 2006--2023 & Valori assoluti in millimetri \\
+  \addlinespace
+  Tavola 11 & Indici di estremi di temperatura calcolati su valori soglia per comune capoluogo di regione (NUTS2). Anomalie 2016--2023 dal valore climatico 1981--2010 e 1971--2000. & Anni 2016--2023 & Valori assoluti in gradi Celsius e numero di giorni \\
+  \addlinespace
+  Tavola 12 & Indici di estremi di temperatura di durata basati sui percentili per comune capoluogo di regione (NUTS2). & Anno 2023, differenza 2023 dal valore medio 2006--2015 e valore medio dell'indice 2006--2015 & Valori assoluti in numero di giorni \\
+  \addlinespace
+  Tavola 13 & Indici di estremi di temperatura di durata basati sui percentili per comune capoluogo di regione (NUTS2). & Anomalie 2016--2023 dal valore climatico 1971--2000 e 1981--2010 & Valori assoluti in numero di giorni \\
+  \addlinespace
+  Tavola 14 & Indici di estremi di precipitazione calcolati su valori soglia per comune capoluogo di regione (NUTS2). Anomalie 2016--2023 dal valore climatico 1971--2000 e 1981--2010. & Anni 2016--2023 & Valori assoluti in numero di giorni \\
+  \addlinespace
+  Tavola 15 & Indici di estremi di precipitazione calcolati su valori soglia basati sui percentili per comune capoluogo di regione (NUTS2). Anomalie 2016--2023 dal valore climatico 1971--2000 e 1981--2010. & Anni 2016--2023 & Valori assoluti in numero di giorni e millimetri \\
+\end{xltabular}
+}
+
+\subsubsection{Tavola 1}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 1 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-1}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Temperatura media annua & Numero decimale & \dots & Contiene il valore della temperatura media annua \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 2}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 2 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-2}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Precipitazione totale annua & Numero decimale & \dots & Contiene il valore della precipitazione totale annua \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 3}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 3 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-3}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  Differenza 2023 dal valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore della differenza della temperatura media annua 2023 dal valore medio del periodo 2006--2015 \\
+  \midrule
+  valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore della temperatura media annua del periodo 2006--2015 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore dell'anomalia della temperatura media annua 2023 dal valore climatico 1981--2010 \\
+  \midrule
+  valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore della temperatura media annua del periodo 1981--2010 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore dell'anomalia della temperatura media annua 2023 dal valore climatico 1971--2000 \\
+  \midrule
+  valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore della temperatura media annua del periodo 1971--2000 \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 4}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 4 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-4}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura (109 comuni; i valori climatici e le relative anomalie sono riferiti ai 21 comuni capoluogo di regione NUTS2). \\
+    \addlinespace
+    Valore medio 2006--2015 & Decimale & Gradi Celsius & Valore medio della temperatura media annua nel periodo di riferimento 2006--2015. \\
+    \addlinespace
+    Differenze 2016--2023 dal valore medio 2006--2015 & Decimale & Gradi Celsius & 8 variabili annuali (2016, 2017, \dots, 2023) con la differenza della temperatura media annua rispetto al valore medio del periodo 2006--2015. \\
+    \addlinespace
+    Valore climatico 1981--2010 & Decimale & Gradi Celsius & Valore normale di riferimento della temperatura media annua nel trentennio climatico 1981--2010 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1981--2010 & Decimale & Gradi Celsius & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della temperatura media annua rispetto al trentennio 1981--2010. \\
+    \addlinespace
+    Valore climatico 1971--2000 & Decimale & Gradi Celsius & Valore normale di riferimento della temperatura media annua nel trentennio climatico 1971--2000 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1971--2000 & Decimale & Gradi Celsius & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della temperatura media annua rispetto al trentennio 1971--2000. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 5}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 5 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-5}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di provincia a cui fa riferimento la misura \\
+  \midrule
+  differenza 2023 dal valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore della differenza della precipitazione totale annua 2023 dal valore medio del periodo 2006--2015 \\
+  \midrule
+  valore medio 2006--2015 & Numero decimale & \dots & Contiene il valore medio della precipitazione totale annua del periodo 2006--2015 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore dell'anomalia della precipitazione totale annua 2023 dal valore climatico 1981--2010 \\
+  \midrule
+  valore climatico 1981--2010 & Numero decimale & \dots & Contiene il valore climatico della precipitazione totale annua del periodo 1981--2010 \\
+  \midrule
+  anomalia 2023 dal valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore dell'anomalia della precipitazione totale annua 2023 dal valore climatico 1971--2000 \\
+  \midrule
+  valore climatico 1971--2000 & Numero decimale & \dots & Contiene il valore climatico della precipitazione totale annua del periodo 1971--2000 \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 6}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 6 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-6}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura (109 comuni; i valori climatici e le relative anomalie sono riferiti ai 21 comuni capoluogo di regione NUTS2). \\
+    \addlinespace
+    Valore medio 2006--2015 & Decimale & Millimetri & Valore medio della precipitazione totale annua nel periodo di riferimento 2006--2015. \\
+    \addlinespace
+    Differenze 2016--2023 dal valore medio 2006--2015 & Decimale & Millimetri & 8 variabili annuali (2016, 2017, \dots, 2023) con la differenza della precipitazione totale annua rispetto al valore medio del periodo 2006--2015. \\
+    \addlinespace
+    Valore climatico 1981--2010 & Decimale & Millimetri & Valore normale di riferimento della precipitazione totale annua nel trentennio climatico 1981--2010 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1981--2010 & Decimale & Millimetri & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della precipitazione totale annua rispetto al trentennio 1981--2010. \\
+    \addlinespace
+    Valore climatico 1971--2000 & Decimale & Millimetri & Valore normale di riferimento della precipitazione totale annua nel trentennio climatico 1971--2000 (capoluoghi di regione NUTS2). \\
+    \addlinespace
+    Anomalie 2016--2023 dal valore climatico 1971--2000 & Decimale & Millimetri & 8 variabili annuali (2016, 2017, \dots, 2023) con l'anomalia della precipitazione totale annua rispetto al trentennio 1971--2000. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 7}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 7 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-7}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura. \\
+    \addlinespace
+    Minimo delle temperature minime (TNn) & Numero decimale & Gradi Celsius & Valore minimo mensile delle temperature minime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Massimo delle temperature minime (TNx) & Numero decimale & Gradi Celsius & Valore massimo mensile delle temperature minime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Minimo delle temperature massime (TXn) & Numero decimale & Gradi Celsius & Valore minimo mensile delle temperature massime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Massimo delle temperature massime (TXx) & Numero decimale & Gradi Celsius & Valore massimo mensile delle temperature massime giornaliere (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con gelo (FD0) & Numero & Giorni & Giorni nell'anno con temperatura minima $< 0\,^\circ\mathrm{C}$ (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni estivi (SU25) & Numero & Giorni & Giorni nell'anno con temperatura massima $> 25\,^\circ\mathrm{C}$ (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Notti tropicali (TR20) & Numero & Notti & Giorni nell'anno con temperatura minima $> 20\,^\circ\mathrm{C}$ (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+ 
+\subsubsection{Tavola 8}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 8 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-8}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di provincia a cui fa riferimento la misura. \\
+    \addlinespace
+    Giorni senza pioggia (R0) & Numero & Giorni & Giorni nell'anno senza precipitazione (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 1 mm (R1) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 1$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 10 mm (R10) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 10$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 20 mm (R20) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 20$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni con precipitazione > 50 mm (R50) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $\ge 50$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni consecutivi senza pioggia (CDD) & Numero & Giorni & Numero massimo di giorni consecutivi con precipitazione giornaliera $< 1$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni consecutivi con pioggia (CWD) & Numero & Giorni & Numero massimo di giorni consecutivi con precipitazione giornaliera $\ge 1$\,mm (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Intensità di pioggia giornaliera (SDII) & Decimale & Millimetri & Totale annuale di precipitazione diviso per il numero di giorni piovosi ($\ge 1$\,mm) nell'anno (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Precipitazione nei giorni molto piovosi (R95P CLINO 1971-2000) & Decimale & Millimetri & Somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Precipitazione nei giorni molto piovosi (R95P CLINO 1981-2010) & Decimale & Millimetri & Somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 9}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 9 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-9}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di regione a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Temperatura media annua & Numero decimale & \dots & Contiene il valore della temperatura media annua \\
+  \midrule
+  Temperatura massima annua & Numero decimale & \dots & Contiene il valore della temperatura massima annua \\
+  \midrule
+  Temperatura minima annua & numero decimale & ... & Contiene il valore della temperatura minma annua\\
+  \bottomrule
+  \end{tabularx}
+\end{table} 
+
+\subsubsection{Tavola 10}
+\begin{table}[htbp]
+  \centering
+  \caption{Dizionario delle variabili della tavola 9 \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-10}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unit\`a} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capolugo di regione a cui fa riferimento la misura \\
+  \midrule
+  Anno & Numero & Anno & Contiene l'indicazione dell'anno a cui fa riferimento la misura \\
+  \midrule
+  Precipitazione totale annua & Numero decimale & \dots & Contiene il valore della temperatura media annua \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 11}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 11 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-11}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Minimo delle temperature minime (TNn) & Decimale & Gradi Celsius & Valore minimo mensile delle temperature minime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Massimo delle temperature minime (TNx) & Decimale & Gradi Celsius & Valore massimo mensile delle temperature minime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Minimo delle temperature massime (TXn) & Decimale & Gradi Celsius & Valore minimo mensile delle temperature massime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Massimo delle temperature massime (TXx) & Decimale & Gradi Celsius & Valore massimo mensile delle temperature massime giornaliere (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con gelo (FD0) & Numero & Giorni & Giorni nell'anno con temperatura minima $< 0\,^\circ\mathrm{C}$ (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni estivi (SU25) & Numero & Giorni & Giorni nell'anno con temperatura massima $> 25\,^\circ\mathrm{C}$ (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Notti tropicali (TR20) & Numero & Notti & Giorni nell'anno con temperatura minima $> 20\,^\circ\mathrm{C}$ (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 12}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 12 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-12}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni caldi (TX90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera superiore al $90^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Notti calde (TN90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera superiore al $90^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Giorni freddi (TX10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera inferiore al $10^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Notti fredde (TN10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera inferiore al $10^\circ$ percentile, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \addlinespace
+    Indice di durata dei periodi di caldo (WSDI) & Numero & Giorni & Numero di giorni nell'anno in cui la temperatura massima è superiore al $90^\circ$ percentile per almeno 6 giorni consecutivi, calcolato sia su CLINO 1971--2000 sia su CLINO 1981--2010 (Valore 2023; Differenza 2023 dal valore medio 2006--2015; Valore medio 2006--2015). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 13}
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 13 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-13}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni caldi (TX90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera superiore al $90^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Notti calde (TN90P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera superiore al $90^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni freddi (TX10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura massima giornaliera inferiore al $10^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Notti fredde (TN10P) & Numero & Giorni & Numero di giorni nell'anno con temperatura minima giornaliera inferiore al $10^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Indice di durata dei periodi di caldo (WSDI) & Numero & Giorni & Numero di giorni nell'anno in cui la temperatura massima è superiore al $90^\circ$ percentile per almeno 6 giorni consecutivi (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 14}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 14 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-14}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni senza pioggia (R0) & Numero & Giorni & Giorni nell'anno senza precipitazione (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 1$\,mm (R1) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 1$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 10$\,mm (R10) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 10$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 20$\,mm (R20) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 20$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni con precipitazione $> 50$\,mm (R50) & Numero & Giorni & Giorni nell'anno con precipitazione giornaliera $> 50$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Tavola 14-segue}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Dizionario delle variabili della Tavola 15 -- \textit{Temperatura e precipitazione dei comuni capoluogo di provincia}}
+  \label{tab:tavola-15}
+  \begin{tabularx}{\textwidth}{@{}
+    >{\hsize=0.85\hsize\raggedright\arraybackslash}X
+    l
+    l
+    >{\hsize=1.15\hsize\raggedright\arraybackslash}X
+  @{}}
+    \toprule
+    \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+    \midrule
+    COMUNI & Geografico & \dots & Contiene l'indicazione del comune capoluogo di regione (NUTS2) a cui fa riferimento la misura (21 comuni, inclusi Bolzano e Trento). \\
+    \addlinespace
+    Giorni consecutivi con pioggia (CWD) & Numero & Giorni & Numero massimo di giorni consecutivi nell'anno con precipitazione giornaliera $\ge 1$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Giorni consecutivi senza pioggia (CDD) & Numero & Giorni & Numero massimo di giorni consecutivi nell'anno con precipitazione giornaliera $< 1$\,mm (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Intensità di pioggia giornaliera (SDII) & Decimale & Millimetri & Totale annuale di precipitazione diviso per il numero di giorni piovosi ($\ge 1$\,mm) nell'anno (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \addlinespace
+    Precipitazione nei giorni molto piovosi (R95P) & Decimale & Millimetri & Somma in mm nell'anno delle precipitazioni giornaliere superiori al $95^\circ$ percentile (Anomalie annuali 2016--2023 e valore climatico per i trentenni 1971--2000 e 1981--2010). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\subsection{Qualit\`a e preparazione dei dati}
+L'analisi del dataset è effettuata mediante lo strumento \textit{PowerBI} e è stato necessario effettuare diverse operazioni di preparazione dei dati. Per prima cosa sono state suddivise le tavole sulla base di tipologia di informazione, 
+in particolare sono stati individuati tre gruppi di tavole: 
+\begin{itemize}
+    \item Le tavole riguardanti l'anadamento delle temperature annuali; 
+    \item le tavole rigurdanti le informazioni relative alle precipatazioni; 
+    \item le tavole rigurdanti le anomalie climatiche relative alle temperature. 
+\end{itemize}
+
+Tra le principali operazioni di preparazione dei dati effettuate, si segnalano le seguenti: 
+\begin{itemize}
+  \item Unpivot di alcune colonne per rendere i dati più facilmente trattabili e confrontabili. In particolare, le tavole riguardanti le anomalie climatiche sono state unificate per anno, per periodo di riferimento e per tipologia di indice di estremi di temperatura o precipitazione.
+  \item Essendo il dataset esteso a livello nazionale, è stato scelto di filtrare, ove consentito dalle informazioni presenti, i dati relativi alla sola Regione Puglia per mantenere una coerenza con le analisi effettuate con gli altri strumenti. Infatti, per determinate tavole le informazioni sono state filtrate per i soli capoluoghi di provincia della Regione Puglia o per il solo capoluogo di regione.
+  \item Inoltre, è stato ncessario effettuare un'operazione di \textit{merge di query} o \textit{accoda query} per unificare le tavole riguardanti le anomalie climatiche, in modo da poter confrontare le anomalie climatiche delle temperature e delle precipitazioni per gli anni 2016-2023, rispetto ai valori climatici di riferimento 1971-2000 e 1981-2010.
+  \end{itemize}
+
+In aggiunta, i valori nulli all'interno delle tavole sono indicati mediante il simbolo \textit{...}, per cui è stato necessario sostituire tali valori con \textit{null} per consentire una corretta gestione dei dati da parte di \textit{PowerBI}.
+Nel caso di righe in cui la presenza dei valori nulli era eccessiva, tali righe sono state eliminate per evitare di introdurre errori nelle analisi successive.
+
+% ---------------------------------------------------------------------
+\chapter{Metodo di analisi comune}
+\label{cap:metodo}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Capitolo breve (2--3 pagine) che fissa le regole condivise dalle tre analisi,
+in modo che il confronto tra strumenti sia equo.
+\end{istruzioni}
+
+\section{Indicatori e misure}
+\begin{istruzioni}
+Definire gli indicatori (KPI) usati, con formula e unit\`a di misura. Usare gli
+stessi nomi e le stesse definizioni in tutte e tre le parti.
+\end{istruzioni}
+
+\section{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Spiegare come sono state impostate le due analisi: quale tipo di visualizzazione
+risponde a quale domanda tra quelle della Tabella~\ref{tab:domande}, e con
+quali tecniche si cercano le cause (confronti tra periodi e territori,
+correlazioni, scomposizioni, filtri incrociati).
+\end{istruzioni}
+
+\section{Le tre dashboard}
+\label{sec:dashboard}
+\begin{istruzioni}
+Presentare le tre dashboard previste per ciascuno strumento: titolo, scopo,
+domande della Tabella~\ref{tab:domande} a cui rispondono e indicatori mostrati.
+Se le tre dashboard sono le stesse nei tre strumenti, descriverle qui una sola
+volta: i capitoli dei singoli strumenti ne mostreranno la realizzazione. Se
+differiscono, indicare qui le differenze.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Le tre dashboard previste per ciascuno strumento.}
+  \label{tab:dashboard}
+  \begin{tabularx}{\textwidth}{@{}l X X l@{}}
+    \toprule
+    \textbf{ID} & \textbf{Titolo} & \textbf{Scopo} & \textbf{Domande} \\
+    \midrule
+    Dashboard 1 & \dots & \dots & \dots \\
+    Dashboard 2 & \dots & \dots & \dots \\
+    Dashboard 3 & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Criteri di confronto tra gli strumenti}
+\label{sec:criteri}
+\begin{istruzioni}
+Elencare i criteri con cui valuterete \qlik, \tableau e \powerbi (ad esempio
+curva di apprendimento, preparazione dei dati, qualit\`a delle visualizzazioni,
+interattivit\`a, prestazioni, condivisione, costi). Gli stessi criteri verranno
+usati nel confronto del Capitolo~\ref{cap:conclusioni}.
+\end{istruzioni}
+
+% =====================================================================
+% PARTE II -- QLIK
+% =====================================================================
+\nuovaparte{qlik}{Analisi con Qlik}
+
+\chapter{Qlik: caricamento e modello dei dati}
+\label{cap:qlik-dati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\qlik è stato utilizzato per effettuare le analisi sul dataset \textit{Eventi incendi}. 
+Come dichiarato nel capitolo \ref{cap:dataset}, il dataset è costituito da una sola tabella contenente l'elenco degli incendi verificatisi nel lasso di tempo compreso tra il 2017 e il 2024 e viene fornito in formato CSV. 
+
+Per quest'analisi, in particolare, viene utilizzato \textbf{Qlik Sense}, piattaforma per la "\textit{Self-service Analytics}", che permette all'utente finale di esplorare i dati, con i quali può creare report personalizzati e dashboard dinamiche. 
+
+\section{Connessione e caricamento}
+Il caricamento dei dati su \textbf{Qlik Sense} è avvenuto tramite la funzione \textit{File e altre sorgenti}, che consente il caricamento dei dati direttamente dal PC. 
+In questo caso, essendo il dataset composto da un unico file e un'unica tabella, non è stato necessario ricorrere alla \textit{Gestione Dati} per il collegamento delle tabelle. 
+
+\section{Trasformazioni}
+Come detto nel capitolo \ref{cap:dataset}, è stato necessario dover effettuare una trasformazione dei dati nella colla \textit{Provicia} per fare in modo che la Provincia "BAT" possa risultare come "Barletta-Andria-Trani", ome mostrato in figura \ref{fig:correzione_bat}. In questo modo, lo strumento \qlik è stato in grado di riconoscere la posizione geografica corretta della Provincia. 
+
+\screenshot{figure/correzione_bat.png}{Correzione della provincia BAT su \qlik}{fig:correzione_bat}
+
+
+% ---------------------------------------------------------------------
+\chapter{Qlik: dashboard e visualizzazioni}
+\label{cap:qlik-dashboard}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Struttura generale}
+In quest'analisi si prova a rispondere a 3 domande:
+\begin{enumerate}
+  \item Quando si verificano gli incendi?
+  \item Dove si verificano gli incendi?
+  \item Di che tipo sono gli incendi che si verificano?
+\end{enumerate}
+
+Lo scopo che ci si pone è quello di arrivare ad individuare eventuali cause per arrivare a limitare il numero degli incendi o, per lo meno, limitarne gravità e impatto. 
+
+\section{Dashboard 1: [titolo]}
+\label{sec:qlik-dash1}
+\begin{istruzioni}
+Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
+segue la stessa struttura: scopo e domande, visualizzazioni e scelte
+progettuali, analisi. Usare titoli e ordine coerenti con la
+Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli strumenti.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare gli elementi principali riutilizzati tra i fogli (dimensioni e misure).
+\end{istruzioni}
+
+\screenshot{figure/qlik_dashboard_1.png}{Dashboard 1 in \qlik: [titolo].}{fig:qlik-dash1}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come le selezioni e i filtri incrociati di \qlik permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 2: Dove si verificano gli incendi?}
+\label{sec:qlik-dash2}
+
+\subsection{Scopo e domande}
+
+La presente dashboard ha lo scopo di analizzare la distribuzione geografica degli incendi sul territorio, per individuare quali sono le province e i comuni maggiormente colpiti dagli incendi. 
+L'indicatore principale presente nella dashboard è il numero di incendi, che viene visualizzato tramite indicatore KPI e di cui viene analizzato l'andamento temporale negli anni, nei mesi, nelle Province e nei Comuni.
+
+\subsection{Visualizzazioni e scelte progettuali}
+
+La dashboard è riportata in figura \ref{fig:qlik-dove} e contiene le seguenti visualizzazioni:
+\begin{itemize}
+  \item KPI con il numero totale di incendi, che permette di avere una visione d'insieme del fenomeno;
+  \item Grafico a barre con il numero di incendi raggruppati per Comune, che permette di individuare i primi 10 Comuni maggiormente colpiti dagli incendi;
+  \item Filtro per selezionare la Provincia d'interesse;
+  \item Cartina geografica che illustra la distribuzione degli incendi sulle varie Province. Selezionando la Provincia dall'apposito filtro, la cartina illustra la distribuzione degli incendi sui vari Comuni della Provincia selezionata:
+  \item Grafico a linee per visualizzare l'andamento temporale degli incendi negli anni;
+  \item Grafico a linee per visualizzare l'andamento temporale degli incendi nei mesi.
+\end{itemize}
+
+Sulla cartina geografica e sul grafico a barre, viene utilizzato un gradiente di colori per individuare con più facilità le aree maggiormente colpite dagli incendi.
+
+\screenshot{figure/dove-general.pdf}{Dashboard 2 in \qlik: Dove si verificano gli incendi?}{fig:qlik-dove}
+
+All'interno di questa dashboard viene utilizzata una sola misura, chiamata \textit{Incendi totali}, che viene calcolata tramite il conteggio del numero di comuni presenti nella specifica colonna, come riportato in figura \ref{fig:qlik-n_incendi}
+
+\screenshot{figure/n_incendi.png}{Misura per il conteggio del numero degli incendi}{fig:qlik-n_incendi}
+
+Sui vari grafici, andando a selezionare un determinato Comune, un determinato anno o mese oppure una determinata Provincia, la dashboard viene filtrata in maniera automatica visualizzando i dati relativi.
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come le selezioni e i filtri incrociati di \qlik permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+Lavorando con i filtri, si riesce ad osservare che la Provincia che, nel lasso di tempo osservato, ha bruciato di più è la Provincia di Foggia, come illustrato in figura \ref{fig:qlik-foggia}.
+
+\screenshot{figure/dove-foggia.pdf}{Visualizzazione dell'applicazione del filtro alla Provincia di Foggia}{fig:qlik-foggia}
+
+La Provincia di Lecce che, come riportato in figura \ref{fig:qlik-fig:qlik-dove}, presenta il Comune che ha bruciato di più nell'intera Regione, è la seconda per numero d'incendi. 
+Essendo la Provincia che si trova tra due mari, risulta più evidente osservare che le zone più colpite sono quelle dei litorali costieri. Inoltre, l'andamento mensile generale delle Province dimostra una distribuzione degli incendi tra i mesi di giugno e settembre. 
+Unendo queste due osservazioni, si potrebbero individuare due possibili cause:
+
+\begin{enumerate}
+  \item Le temperature elevate: i mesi tra giugno e settembre sono quelli in cui le temperature sono più elevate e i litorali costieri sono più esposti all'aumento delle temperature;
+  \item Fattore umano: tra i mesi di giugno e settembre la Regione Puglia registra un notevole aumento delle presenze sul territorio e i litorali costieri sono quelli che ne risentono maggiormente.
+\end{enumerate}
+
+\screenshot{figure/dove-lecce.pdf}{Visualizzazione dell'applicazione del filtro alla Provincia di Lecce}{fig:qlik-foggia}
+
+La Provincia di Taranto risulta essere la terza Provincia per numero d'incendi. Come riportato in figura \ref{fig:qlik-taranto}, anche in questo caso si può vedere che i litorali costieri risultano essere quelli maggiormente colpiti, ma un'altra possibile causa, in questo contesto, può anche essere considerata la preseza dell'acciaieria
+
+\screenshot{figure/dove-taranto.pdf}{Visualizzazione dell'applicazione del filtro alla Provincia di Taranto}{fig:qlik-taranto}
+
+\begin{criticita}
+  Benché i dati a disposizione non consentano di trarre conclusioni definitive sulle cause degli incendi, non si esclude che la causa principale possa essere il fattore umano, in quanto i periodi di maggiore incidenza degli incendi coincidono con una maggiore presenza di persone sul territorio e le aree maggiormente colpite sono lungo i litorali costieri, che in quei periodi presentano il maggior afflusso di persone.
+\end{criticita}
+
+\section{Analisi 3: Di che tipo sono gli incendi che si verificano?}
+\label{sec:qlik-dash3}
+In questa sezione viene descritta l'analisi relativa alla distribuzione degli incendi a livello temporale e geografico sulla base della tipologia di incendio. A tale scopo, 
+sono state realizzate due dashboard: 
+\begin{itemize}
+  \item una dashboard serve ad evidenziare l'andamento nel tempo degli incendi sulla base della tipologia; 
+  \item la seconda dashboard, la distribuzione geografica degli incendi sulla base della tipologia.
+\end{itemize}
+
+\subsection{Dashboard 1}
+
+\subsubsection{Scopo e domande}
+La presente dashboard ha lo scopo di evidenziare la distribuzione degli incendi sulla base della tipologia di incendi. Nel dataset gli incendi possono essere suddivisi sulla base: 
+
+\begin{itemize}
+  \item del codice colore: {rosso, arancione, giallo, verde, bianco}; 
+  \item della zona colpita: {bosco, macchina, canneto}. 
+\end{itemize} 
+
+Il codice colore indica la gravità degli incendi, con il rosso che indica la gravità massima.
+
+\subsubsection{Visualizzazioni e scelte progettuali}
+La prima dashboard viene riportata in Figura \ref{fig:qlik-dash3-1} e contiene le seguenti visualizzazioni: 
+\begin{itemize}
+  \item La tabella serve per mostrare la media di incendi per mese.
+  \item \textit{Distribuzione per tipologia e gravità}. Il grafico a barre raggruppate mostra per ogni tipologia di incendio \textit{Bosco, Canneto, Macchia} la distribuzione di incendi suddivisi per gravità, ovvero il codice colore \textit{Rosso, Arancione, Giallo, Verde, Bianco}.
+  \item \textit{Distribuzione incendi per tipologia}. Il grafico a torta mostra la distribuzione degli incendi per tipologia \textit{Bosco, Macchia, Canneto}. 
+  \item \textit{Confronto quantità incendi per mese e gravità}. Il grafico combinato mostra la distribuzione degli incendi durante i mesi dell'anno tramite le barre che indicato il numero di incendi in determinato mese. 
+La linea rossa rappresenta l'andamento percentuale degli incendi di codice colore rosso in diversi mesi dell'anno. La linea arancione mostra l'andamento percentuale degli incendi di codice colore arancione nei mesi dell'anno. 
+In tal modo, è possibile confrontare direttamente il quantitativo di incendi in mese e quale sia stata la percentuale di incendi di codice colore più grave (rosso e arancione) maggiormente rilevante per quel mese. 
+ 
+\item \textit{Andamento gravità incendi per mese}. Il grafico mostra l'andamento temporale (nei mesi) degli incendi, dove ogni linea rappresenta un codice colore differente.
+\item Filtro per la selezione della tipologia. 
+\item Filtro per la selezione della provincia. 
+\item Filtro per la selezione dell'anno. 
+\end{itemize}
+
+\screenshot{Qlik/dashboardQlik1.png}{Dashboard 1 in \qlik: Distribuzione degli incidenti per tipologia e andamento nel tempo.}{fig:qlik-dash3-1}
+
+Il filtro per tipologia serve per evidenziare qual è il codice colore dominante sulla tipologia di incendio. Il filtro provincia permette di comprendere quale sia la tipologia di incendio maggiore per una determinata provincia e anche il codice colore dominante. 
+Inoltre, il filtro provincia permette di osservare l'andamento nell'anno degli incendi. Il filtro anno permette di osservare il fenomeno degli incendi per tipologia e codice colore in un determinato anno. 
+
+\subsubsection{Analisi descrittiva e diagnostica}
+
+Tramite il filtro tipologia è possibile osservare che per la tipologia \textit{Bosco} gli incendi che si sono verificati maggiormente sono quelli di codice colore arancione. La concentrazione di incendi di tipo \textit{Bosco} è maggiore durante i mesi estivi. 
+Il grafico \textit{Confronto quantità incendi per mese e percentuali gravità} serve a mettere in evidenza il fenomeno di: \textit{maggiore percentuale di incendi con gravità più elevate durante i mesi dell'anno più caldi}, invece, come è possibile 
+osservare anche grazie ai filtri per anno e provincia, questo fenomeno si osserva principalmente in alcuni anni o per alcune province, invertendo di tendenza in determinati altre situazioni (ad esempio per il 2023; per il 2024; per la provincia di Foggia che ha mostrato un picco di incendi arancioni nei mesi di marzo e gennaio). 
+Il maggior numero di incendi si concentra nei mesi più caldi, come atteso (giugno, luglio, agosto e settembre).
+
+
+% ---------------------------------------------------------------------
+\chapter{Qlik: risultati e considerazioni}
+\label{cap:qlik-risultati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Principali risultati}
+\begin{istruzioni}
+Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \qlik.
+Citare i numeri e rimandare alle figure.
+\end{istruzioni}
+
+\section{Punti di forza e limiti dello strumento}
+\begin{istruzioni}
+Valutare \qlik con i criteri della Sezione~\ref{sec:criteri}, basandosi su
+quanto avete effettivamente sperimentato. Usare il riquadro \texttt{criticita}
+per i limiti pi\`u rilevanti.
+\end{istruzioni}
+
+% =====================================================================
+% PARTE III -- TABLEAU
+% =====================================================================
+\nuovaparte{tableau}{Analisi con Tableau}
+
+\chapter{Tableau: connessione e modello dei dati}
+\label{cap:tableau-dati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Stessa struttura della parte su \qlik. Descrivere come i dati sono stati
+collegati a \tableau e organizzati, senza ripetere i dataset del
+Capitolo~\ref{cap:dataset}.
+\end{istruzioni}
+
+\section{Connessione ai dati}
+\begin{istruzioni}
+Indicare prodotto e versione usati (ad esempio Tableau Desktop o Public),
+il tipo di connessione (file, estratto o connessione dal vivo) e le eventuali
+difficolt\`a.
+\end{istruzioni}
+
+\section{Preparazione e campi calcolati}
+\begin{istruzioni}
+Descrivere pulizia, cambi di tipo di dato, gerarchie, campi calcolati e
+parametri creati. Mostrare un esempio di calcolo solo se rilevante.
+\end{istruzioni}
+
+\section{Modello dei dati}
+\begin{istruzioni}
+Spiegare come sono state collegate le tabelle (relazioni, join o unioni nella
+scheda dell'origine dati) e con quali chiavi. Inserire una schermata del modello.
+\end{istruzioni}
+
+\screenshot{figure/tableau_modello_dati.png}{Origine dati e relazioni in \tableau.}{fig:tableau-modello}
+
+% ---------------------------------------------------------------------
+\chapter{Tableau: dashboard e visualizzazioni}
+\label{cap:tableau-dashboard}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Il capitolo presenta le tre dashboard realizzate con \tableau. Prima la struttura
+generale, poi una sezione per ciascuna dashboard con screenshot, scopo, domande
+e analisi. Collegare ogni dashboard alle domande della Tabella~\ref{tab:domande}
+e alle dashboard previste nella Sezione~\ref{sec:dashboard}.
+\end{istruzioni}
+
+\section{Struttura generale}
+\begin{istruzioni}
+Descrivere i fogli di lavoro e le tre dashboard (ed eventuali storie), la logica di navigazione tra le tre dashboard e le scelte
+grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
+come figura.
+\end{istruzioni}
+
+\screenshot{figure/tableau_panoramica.png}{Panoramica delle dashboard in \tableau.}{fig:tableau-panoramica}
+
+\section{Dashboard 1: [titolo]}
+\label{sec:tableau-dash1}
+\begin{istruzioni}
+Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
+segue la stessa struttura: scopo e domande, visualizzazioni e scelte
+progettuali, analisi. Usare titoli e ordine coerenti con la
+Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli strumenti.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
+\end{istruzioni}
+
+\screenshot{figure/tableau_dashboard_1.png}{Dashboard 1 in \tableau: [titolo].}{fig:tableau-dash1}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le azioni, i parametri e il drill-down di \tableau permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 2: [titolo]}
+\label{sec:tableau-dash2}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
+\end{istruzioni}
+
+\screenshot{figure/tableau_dashboard_2.png}{Dashboard 2 in \tableau: [titolo].}{fig:tableau-dash2}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le azioni, i parametri e il drill-down di \tableau permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 3: [titolo]}
+\label{sec:tableau-dash3}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare i campi calcolati e i parametri usati.
+\end{istruzioni}
+
+\screenshot{figure/tableau_dashboard_3.png}{Dashboard 3 in \tableau: [titolo].}{fig:tableau-dash3}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le azioni, i parametri e il drill-down di \tableau permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{Tableau: risultati e considerazioni}
+\label{cap:tableau-risultati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Principali risultati}
+\begin{istruzioni}
+Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \tableau,
+con numeri e rimandi alle figure.
+\end{istruzioni}
+
+\section{Punti di forza e limiti dello strumento}
+\begin{istruzioni}
+Valutare \tableau con i criteri della Sezione~\ref{sec:criteri}, sulla base
+dell'esperienza diretta.
+\end{istruzioni}
+
+% =====================================================================
+% PARTE IV -- POWER BI
+% =====================================================================
+\nuovaparte{powerbi}{Analisi con Power BI}
+
+\chapter{Power BI: trasformazione e modello dei dati}
+\label{cap:powerbi-dati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Stessa struttura delle parti precedenti. Descrivere come i dati sono stati
+importati in \powerbi e organizzati, senza ripetere i dataset del
+Capitolo~\ref{cap:dataset}.
+\end{istruzioni}
+
+\section{Importazione dei dati}
+\begin{istruzioni}
+Indicare prodotto e versione usati (ad esempio Power BI Desktop), le fonti
+importate e la modalit\`a di connessione.
+\end{istruzioni}
+
+\section{Trasformazioni}
+\begin{istruzioni}
+Descrivere i passaggi di pulizia e trasformazione svolti con Power Query:
+tipi di dato, colonne aggiunte, unioni e aggregazioni.
+\end{istruzioni}
+
+\section{Modello dei dati e misure}
+\begin{istruzioni}
+Descrivere le relazioni tra le tabelle (chiavi, cardinalit\`a, direzione dei
+filtri), la eventuale tabella calendario e le misure DAX create. Riportare
+le formule pi\`u significative nell'Appendice~\ref{app:script}.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_modello_dati.png}{Vista modello dei dati in \powerbi.}{fig:powerbi-modello}
+
+% ---------------------------------------------------------------------
+\chapter{Power BI: dashboard e visualizzazioni}
+\label{cap:powerbi-dashboard}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Il capitolo presenta le tre dashboard realizzate con \powerbi. Prima la struttura
+generale, poi una sezione per ciascuna dashboard con screenshot, scopo, domande
+e analisi. Collegare ogni dashboard alle domande della Tabella~\ref{tab:domande}
+e alle dashboard previste nella Sezione~\ref{sec:dashboard}.
+\end{istruzioni}
+
+\section{Struttura generale}
+\begin{istruzioni}
+Descrivere le pagine del report (una per dashboard, pi\`u un'eventuale pagina iniziale), la logica di navigazione tra le tre dashboard e le scelte
+grafiche comuni (colori, layout, filtri globali). Aggiungere una panoramica
+come figura.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_panoramica.png}{Panoramica del report in \powerbi.}{fig:powerbi-panoramica}
+
+\section{Dashboard 1: [titolo]}
+\label{sec:powerbi-dash1}
+\begin{istruzioni}
+Sostituire \texttt{[titolo]} con il nome della dashboard. Ogni dashboard
+segue la stessa struttura: scopo e domande, visualizzazioni e scelte
+progettuali, analisi. Usare titoli e ordine coerenti con la
+Tabella~\ref{tab:dashboard}, per rendere le dashboard confrontabili tra gli strumenti.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare le misure DAX usate e i filtri o gli slicer presenti.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_dashboard_1.png}{Dashboard 1 in \powerbi: [titolo].}{fig:powerbi-dash1}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le interazioni tra visualizzazioni e il drill-through di \powerbi permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 2: [titolo]}
+\label{sec:powerbi-dash2}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare le misure DAX usate e i filtri o gli slicer presenti.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_dashboard_2.png}{Dashboard 2 in \powerbi: [titolo].}{fig:powerbi-dash2}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le interazioni tra visualizzazioni e il drill-through di \powerbi permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+\section{Dashboard 3: [titolo]}
+\label{sec:powerbi-dash3}
+\begin{istruzioni}
+Stessa struttura della Dashboard 1.
+\end{istruzioni}
+
+\subsection{Scopo e domande}
+\begin{istruzioni}
+Indicare quale decisione o domanda supporta la dashboard, a quali domande della
+Tabella~\ref{tab:domande} risponde, a chi \`e destinata e quali indicatori mostra.
+\end{istruzioni}
+
+\subsection{Visualizzazioni e scelte progettuali}
+\begin{istruzioni}
+Elencare le visualizzazioni presenti, il motivo del tipo di grafico scelto, le
+dimensioni e le misure usate e i filtri disponibili. Segnalare le misure DAX usate e i filtri o gli slicer presenti.
+\end{istruzioni}
+
+\screenshot{figure/powerbi_dashboard_3.png}{Dashboard 3 in \powerbi: [titolo].}{fig:powerbi-dash3}
+
+\subsection{Analisi descrittiva e diagnostica}
+\begin{istruzioni}
+Riportare in una frase, con il riquadro \texttt{evidenza}, che cosa \`e successo
+(analisi descrittiva). Poi descrivere come i filtri, le interazioni tra visualizzazioni e il drill-through di \powerbi permettono di
+individuare le cause (analisi diagnostica), passo per passo, con uno screenshot
+per i passaggi significativi.
+\end{istruzioni}
+
+% ---------------------------------------------------------------------
+\chapter{Power BI: risultati e considerazioni}
+\label{cap:powerbi-risultati}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\section{Principali risultati}
+\begin{istruzioni}
+Riassumere, dashboard per dashboard e domanda per domanda, che cosa ha mostrato l'analisi con \powerbi,
+con numeri e rimandi alle figure.
+\end{istruzioni}
+
+\section{Punti di forza e limiti dello strumento}
+\begin{istruzioni}
+Valutare \powerbi con i criteri della Sezione~\ref{sec:criteri}, sulla base
+dell'esperienza diretta.
+\end{istruzioni}
+
+% =====================================================================
+% CONFRONTO E CONCLUSIONI
+% =====================================================================
+\colorlet{colparte}{primario}
+\chapter{Confronto tra gli strumenti e conclusioni}
+\label{cap:conclusioni}
+\redattoda{\autoreA, \autoreB\ e \autoreC}
+
+\begin{istruzioni}
+Capitolo finale che chiude il lavoro: non introdurre nuovi risultati, ma
+metterli a confronto e trarre le conclusioni. Dato che segue la quarta parte,
+non ha una parte propria.
+\end{istruzioni}
+
+\section{Confronto tra \qlik, \tableau e \powerbi}
+\begin{istruzioni}
+Compilare la tabella con i criteri della Sezione~\ref{sec:criteri}, usando
+una scala (ad esempio da 1 a 5) o un breve giudizio, e commentare le differenze
+pi\`u significative.
+\end{istruzioni}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Confronto tra gli strumenti.}
+  \label{tab:confronto}
+  \begin{tabularx}{\textwidth}{@{}X c c c@{}}
+    \toprule
+    \textbf{Criterio} & \qlik & \tableau & \powerbi \\
+    \midrule
+    Curva di apprendimento & \dots & \dots & \dots \\
+    Preparazione e modellazione dei dati & \dots & \dots & \dots \\
+    Qualit\`a delle visualizzazioni & \dots & \dots & \dots \\
+    Interattivit\`a e analisi diagnostica & \dots & \dots & \dots \\
+    Realizzazione delle tre dashboard & \dots & \dots & \dots \\
+    Condivisione e costi & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Risposte alle domande di analisi}
+\begin{istruzioni}
+Rispondere a ciascuna domanda della Tabella~\ref{tab:domande} in una o due frasi,
+dicendo se i tre strumenti portano alle stesse conclusioni.
+\end{istruzioni}
+
+\section{Considerazioni di project management}
+\begin{istruzioni}
+Fare un bilancio dell'organizzazione del lavoro (Sezione~\ref{sec:organizzazione}):
+che cosa ha funzionato, che cosa cambiereste, difficolt\`a incontrate.
+\end{istruzioni}
+
+\section{Limiti e sviluppi futuri}
+\begin{istruzioni}
+Indicare i limiti dell'analisi (qualit\`a e copertura dei dati, scelte
+metodologiche) e possibili sviluppi, come nuove fonti di dati o analisi predittive.
+\end{istruzioni}
+
+% =====================================================================
+% APPENDICI E BIBLIOGRAFIA
+% =====================================================================
+\appendix
+\colorlet{colparte}{primario}
+
+\chapter{Script e codice}
+\label{app:script}
+\begin{istruzioni}
+Raccogliere qui script di caricamento, formule e calcoli citati nel testo, uno
+per strumento, con didascalia e riferimento alla sezione in cui sono commentati.
+\end{istruzioni}
+
+\begin{lstlisting}[caption={Esempio di blocco di codice con didascalia.},label={lst:esempio}]
+// Incollare qui lo script o la formula, sostituendo questo testo.
+\end{lstlisting}
+
+\chapter{Materiale aggiuntivo}
+\begin{istruzioni}
+Inserire screenshot aggiuntivi, tabelle estese e link al repository o ai file
+delle applicazioni. Evitare materiale che non viene citato nel testo.
+\end{istruzioni}
+
+\backmatter
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Bibliografia e sitografia}
+\bibitem{esempio1}
+Cognome, N., \emph{Titolo dell'opera}, Editore, Anno.
+\bibitem{esempio2}
+Ente, \emph{Titolo del dataset o della pagina}, URL, data di consultazione.
+\end{thebibliography}
+
+\end{document}

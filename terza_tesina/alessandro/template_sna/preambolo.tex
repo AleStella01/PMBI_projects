@@ -1,0 +1,54 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,tikz,booktabs,caption,subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage{listings,fancyhdr,titlesec}
+\graphicspath{{figure/}}
+
+% ===== Palette (modificabile) =====
+\definecolor{blunotte}{HTML}{0B1F3A}
+\definecolor{ciano}{HTML}{1FB5C9}
+\definecolor{corallo}{HTML}{F2665B}
+\definecolor{ambra}{HTML}{F5B32E}
+
+% ===== Titoli dei capitoli =====
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{blunotte}}
+  {\large\color{ciano}\MakeUppercase{\chaptertitlename}~\thechapter}
+  {6pt}{\Huge}[\vspace{4pt}{\color{ciano}\titlerule[1.5pt]}]
+
+% ===== Intestazioni =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+
+% ===== Codice Python =====
+\lstdefinestyle{python}{
+  language=Python, basicstyle=\ttfamily\small,
+  keywordstyle=\color{blunotte}\bfseries,
+  stringstyle=\color{corallo}, commentstyle=\color{gray}\itshape,
+  numbers=left, numberstyle=\tiny\color{gray},
+  frame=leftline, framerule=2pt, rulecolor=\color{ciano},
+  breaklines=true, showstringspaces=false, captionpos=b,
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+}
+\lstset{style=python}
+\renewcommand{\lstlistingname}{Codice}
+
+% ===== Riquadri per evidenziare i risultati =====
+\usepackage[most]{tcolorbox}
+\tcbset{riquadro/.style={enhanced, breakable, colback=#1!7, colframe=#1,
+  boxrule=0pt, leftrule=4pt, arc=2pt, fonttitle=\bfseries,
+  coltitle=blunotte, colbacktitle=#1!22,
+  before skip=10pt, after skip=10pt}}
+% Uso: \begin{nome}{Titolo}{etichetta} ... \end{nome}
+\newtcbtheorem[number within=chapter]{evidenza}{Evidenza}{riquadro=ciano}{ev}
+\newtcbtheorem[number within=chapter]{nodochiave}{Nodo chiave}{riquadro=corallo}{nk}
+\newtcbtheorem[number within=chapter]{community}{Community}{riquadro=ambra}{com}
+\newtcbtheorem[number within=chapter]{sintesi}{In sintesi}{riquadro=blunotte}{sin}
+
+\usepackage[hidelinks]{hyperref} % caricare per ultimo

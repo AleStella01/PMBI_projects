@@ -1,0 +1,10 @@
+\babel@toc {nil}{}\relax 
+\contentsline {chapter}{\numberline {1}Come usare il template}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Struttura dei file}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Compilazione}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Frontespizio}{1}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Aggiungere un capitolo}{1}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Figure}{2}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Codice Python}{2}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Tabelle ed equazioni}{2}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Bibliografia}{2}{section.1.8}%
